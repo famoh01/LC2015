@@ -19,6 +19,23 @@ def unesc_sheet(t):
 def brs(s):
     return re.findall(r'\r\n|\n\r|\r|\n', s)
 
+# precompiled guards (no backslashes inside f-string expressions; py3.11-safe)
+GUARD_DBL = re.compile(r'\\[rn]')          # literal backslash+r/n = double-escaped junk
+
+def max_break_run(s):
+    """Longest run of ADJACENT line breaks; \\r\\n / \\n\\r count atomically as 1.
+    (A quantified regex would backtrack and split pairs -> false positives.)"""
+    best = cur = i = 0
+    while i < len(s):
+        if s.startswith('\r\n', i) or s.startswith('\n\r', i):
+            cur += 1; i += 2
+        elif s[i] in '\r\n':
+            cur += 1; i += 1
+        else:
+            if cur > best: best = cur
+            cur = 0; i += 1
+    return max(best, cur)
+
 start, end = int(sys.argv[1]), int(sys.argv[2])
 lines = [l for l in open('work/squest_sheet.tsv', encoding='utf-8').read().split('\n') if l]
 d = {}
@@ -32,15 +49,23 @@ for i in range(start, end):
     if k not in d: continue
     src = unesc_sheet(lines[i].partition('\t')[2])
     th = d[k]
-    if isinstance(th, str) and '\\r' in th and '\r' not in th:
-        errs.append(f'{i}: literal-backslash escapes (not real CR)')
+    # GUARD 1 (fatal, abort now): single-backslash \r\n only — never double-escaped \\r\\n.
+    # After json.load a double-escaped value contains literal backslash+'r'/'n' chars;
+    # sheet sources contain zero literal backslashes, so any hit is corruption.
+    if isinstance(th, str) and re.search(r'\\[rn]', th):
+        print(f'ABORT {i}: double-escaped \\r\\n (must be single-backslash real CR/LF in JSON)')
+        sys.exit(2)
+    # GUARD 2 (fatal, abort now): no run of >3 consecutive line breaks (sheet max is 3).
+    if isinstance(th, str) and max_break_run(th) > 3:
+        print(f'ABORT {i}: break-run of {max_break_run(th)} consecutive line breaks (>3)')
+        sys.exit(2)
     sb, tb = brs(src), brs(th)
-    if len(sb) != len(tb):
+    if len(tb) > len(sb):
+        errs.append(f'{i}: EXCEEDS expected line breaks th={len(tb)} > src={len(sb)}')
+    elif len(sb) != len(tb):
         errs.append(f'{i}: brs src={len(sb)} th={len(tb)}')
     if re.findall(r'\{N\}', src) != re.findall(r'\{N\}', th):
         errs.append(f'{i}: {{N}} mismatch')
-    if re.findall(r'\{N\}', src) != re.findall(r'\{N\}', th):
-        pass
     if re.search(r'[一-鿿가-힯Ѐ-ӿ]', th):
         errs.append(f'{i}: CJK/Hangul/Cyrillic')
     lat = re.findall(r'[A-Za-z]{3,}', th)
