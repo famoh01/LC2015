@@ -27,6 +27,7 @@ jobs:
       - name: Adapt makefile to system boost / mariadb paths
         working-directory: famoh/source/server-june2015
         run: |
+          grep -rl -- '-j32' --include='Makefile*' . | xargs -r sed -i 's/-j32/-j4/g'
           sed -i 's|^BOOST_INCLUDE = .*|BOOST_INCLUDE = /usr/include|' makefile.inc
           sed -i 's|^BOOST_LIB_VER = .*|BOOST_LIB_VER =|' makefile.inc
           sed -i 's|/usr/local/include/botan-1.10|/usr/include/botan-2|' makefile.inc
@@ -51,7 +52,7 @@ jobs:
         shell: bash
         run: |
           if [ -f build.log ]; then
-            grep -E 'error:|fatal error|Error [0-9]|undefined reference' build.log | sort -u | head -30 | while IFS= read -r line; do
+            grep -E 'error:|fatal error|Error [0-9]|undefined reference|Killed|signal|terminated|cannot find -l' build.log | sort -u | head -30 | while IFS= read -r line; do
               echo "::error::${line}"
             done
             echo "--- last 15 lines ---"
