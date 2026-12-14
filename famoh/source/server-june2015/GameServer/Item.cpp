@@ -1236,13 +1236,13 @@ CItem* CItemList::CreateItem(int idx, char wearPos, int plus, int flag, LONGLONG
 	{
 #ifdef SYSTEM_MONSTER_MERCENARY_CARD_EX
 		if( !gserver->m_MonsterMercenary.SetMercenaryData( item ) )
-			return false;
+			return NULL;
 #else
 		MonsterMercenaryInfo * mmd = gserver->m_MonsterMercenary.GetClassInfo();
 		if( mmd == NULL )
 		{
 			GAMELOG << init("MOSTER MERCENARY FAIL : get MercenaryInfo") << end;
-			return false;
+			return NULL;
 		}
 
 		item->setUsed(-1);
@@ -1267,7 +1267,7 @@ CItem* CItemList::CreateItem(int idx, char wearPos, int plus, int flag, LONGLONG
 		if( item->getUsed_2() == -1 )
 		{
 			GAMELOG << init("MOSTER MERCENARY FAIL : get MercenaryNpcIndex") << end;
-			return false;
+			return NULL;
 		}
 #endif
 	}
