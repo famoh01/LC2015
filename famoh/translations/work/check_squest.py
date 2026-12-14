@@ -51,9 +51,9 @@ for i in range(start, end):
     th = d[k]
     # GUARD 1 (fatal, abort now): single-backslash \r\n only — never double-escaped \\r\\n.
     # After json.load a double-escaped value contains literal backslash+'r'/'n' chars;
-    # sheet sources contain zero literal backslashes, so any hit is corruption.
-    if isinstance(th, str) and re.search(r'\\[rn]', th):
-        print(f'ABORT {i}: double-escaped \\r\\n (must be single-backslash real CR/LF in JSON)')
+    # sheet sources contain zero literal backslashes, so ANY backslash is corruption.
+    if isinstance(th, str) and '\\' in th:
+        print(f'ABORT {i}: literal backslash in value (double-escape junk; sheet has none)')
         sys.exit(2)
     # GUARD 2 (fatal, abort now): no run of >3 consecutive line breaks (sheet max is 3).
     if isinstance(th, str) and max_break_run(th) > 3:
