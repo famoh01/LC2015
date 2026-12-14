@@ -38,7 +38,7 @@ CXXFLAGS =  -D_THREAD_SAFE -finline-functions \
 			-fdefer-pop \
 			-fstrength-reduce \
 			-Wno-write-strings \
-			-Wno-char-subscripts \
+			-Wno-char-subscripts -fpermissive \
 			$(OPT_BIGENDIAN) \
 			$(OPT_LANG) \
 			$(OPT_DEBUG) \
