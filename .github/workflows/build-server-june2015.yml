@@ -37,8 +37,23 @@ jobs:
         working-directory: famoh/source/server-june2015
         shell: bash
         run: |
-          set -o pipefail
-          make -j$(nproc) usa 2>&1 | tee build.log
+          make -j$(nproc) usa > build.log 2>&1
+          ec=$?
+          echo "make exit=$ec"
+          exit $ec
+
+      - name: Surface errors as annotations
+        if: always()
+        working-directory: famoh/source/server-june2015
+        shell: bash
+        run: |
+          if [ -f build.log ]; then
+            grep -E 'error:|fatal error|Error [0-9]|undefined reference' build.log | head -10 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            echo "--- last 15 lines ---"
+            tail -15 build.log
+          fi
 
       - name: Show log tail + collect binaries
         if: always()
