@@ -1,0 +1,6 @@
+subNum=1 count=0 len=9 hex=cac7d2203120283029
+subNum=2 count=0 len=9 hex=cac7d2203220283029
+subNum=3 count=0 len=9 hex=cac7d2203320283029
+subNum=1 count<7> len=9 hex=cac7d2203120283729
+subNum=2 count<123> len=11 hex=cac7d22032202831323329
+subNum=3 count<4567> len=12 hex=cac7d2203320283435363729

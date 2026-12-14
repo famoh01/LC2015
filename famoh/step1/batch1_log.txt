@@ -1,0 +1,19 @@
+sha256 eb35aba35675c5bbf3d0746236d87c9217eb7da594a427963fc153d6c3514222
+labels written: 253 | template rows written: 133 | template audit fails: 0
+labels quarantined: 2493
+template keys not matching any instance: []
+remainder ids: 5570
+verify: ids/order/counts intact, end-exact
+10 sample written rows (bytes = visual order convention):
+  43: 'Titan' -> ไททัน
+  44: 'Knight' -> อัศวิน
+  45: 'Healer' -> นักบวช
+  46: 'Mage' -> นักเวท
+  48: 'Sorcerer' -> พ่อมด
+  55: '%s' -> %s
+  56: ', %s\r\n' -> , %s
+
+  86: 'Magic Attack' -> การโจมตีเวทมนตร์
+  89: 'EXP' -> EXP
+  127: 'Trade' -> แลกเปลี่ยน
+BATCH_DONE

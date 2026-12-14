@@ -1,0 +1,71 @@
+== /home/user/famoh/server/Connector/Connector
+   t_string: 77
+      @843784: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @850053: ..................N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost16exception_detail10clone_implI
+      @850421: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......14CBillingClient......
+      @852848: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @858728: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/LoginServer/LoginServer
+   t_string: 72
+      @774728: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @781605: ..................N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @781845: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......N5boost2io22basic_oalt
+      @785248: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @7551799: S7_._ZNSt5dequeI12SessionEventSaIS0_EE6rbeginEv.as_short_string.destroy_functor_tag._ZNKSt7__cxx1112basic_stringIwSt11ch
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/Helper/Helper
+   t_string: 79
+      @1221280: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @1227781: d_alloc_EEE.......N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @1228133: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......................N5boos
+      @1233224: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @1238552: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/SubHelper/SubHelper
+   t_string: 80
+      @933680: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @941509: ..................N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @941797: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......................N5boos
+      @945760: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @954616: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/Messenger/Messenger
+   t_string: 72
+      @772792: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @782085: d_alloc_EEE.......N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @782437: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......................N5boos
+      @787304: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @7535753: 1_ISt8equal_toIiENS0_9null_typeEEEEEEEEaSERKSF_.as_short_string.int_adapter<long int>._ZN5boost6tuples4consINS_4hashINSt
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/GameServer/ch1/GameServer_d
+   t_string: 121
+      @5701264: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @5707813: ..................N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @5707989: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......N5boost2io22basic_oalt
+      @5717032: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @5763184: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+== /home/user/famoh/server/GameServer/ch1/GameServer
+   t_string: 121
+      @5701264: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @5707813: ..................N5boost10wrapexceptINS_2io17bad_format_stringEEE................N5boost2io18basic_altstringbufIcSt11ch
+      @5707989: ..N5boost2io12too_few_argsE.......N5boost2io17bad_format_stringE..N5boost2io12format_errorE.......N5boost2io22basic_oalt
+      @5717032: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+      @5763184: rmat_error: format generic failure.....boost::bad_format_string: format-string is ill-formed...boost::too_few_args: form
+   a_string_thai: 0
+   a_string: 0
+   t_string_index: 0
+SCAN_DONE
