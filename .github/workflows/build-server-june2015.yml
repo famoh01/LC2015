@@ -1,0 +1,68 @@
+name: build-server-june2015
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-server-june2015.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ccache subversion \
+            libboost-thread-dev libboost-system-dev \
+            libmariadb-dev libmariadb-dev-compat \
+            liblog4cxx-dev libapr1-dev libaprutil1-dev \
+            libexpat1-dev libjsoncpp-dev libssl-dev zlib1g-dev
+
+      - name: Adapt makefile to system boost / mariadb paths
+        working-directory: famoh/source/server-june2015
+        run: |
+          sed -i 's|^BOOST_INCLUDE = .*|BOOST_INCLUDE = /usr/include|' makefile.inc
+          sed -i 's|^BOOST_LIB_VER = .*|BOOST_LIB_VER =|' makefile.inc
+          if [ ! -d /usr/include/mysql ]; then
+            sed -i 's|-I/usr/include/mysql|-I/usr/include/mariadb|' makefile.inc
+          fi
+          grep -n 'BOOST\|mysql' makefile.inc | head -8
+
+      - name: Build (make usa)
+        working-directory: famoh/source/server-june2015
+        shell: bash
+        run: |
+          set -o pipefail
+          make -j$(nproc) usa 2>&1 | tee build.log
+
+      - name: Show log tail + collect binaries
+        if: always()
+        run: |
+          cd famoh/source/server-june2015
+          echo "=== build.log tail ==="
+          tail -60 build.log || true
+          mkdir -p /tmp/server-bin
+          find . -type f -executable -size +100k ! -name '*.sh' -exec cp -t /tmp/server-bin {} + 2>/dev/null || true
+          echo "=== binaries found ==="
+          ls -la /tmp/server-bin/ || true
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: famoh/source/server-june2015/build.log
+          if-no-files-found: ignore
+
+      - name: Upload binaries
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-binaries
+          path: /tmp/server-bin/
+          if-no-files-found: warn
