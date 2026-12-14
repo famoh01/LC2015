@@ -1,0 +1,28 @@
+FAMOH branding patch for the LC2015 client — channel rows "ห้อง 1/2/3"
+====================================================================
+Target file: Engine/Interface/UISelectServer.cpp   (client source tree
+  LC2015/Client/Sources.VS2019.DX9.NoAsm.x64.Z.15.VK.5/)
+Module rebuilt: the client DLL that compiles Engine/Interface (GameMP/Engine per the .sln).
+Encoding of the literal below: TIS-620 (same codepage as Local/th/String/*.lod strings).
+
+In CUISelectServer::SetServerList(), the G_THAI branch ends with:
+
+    strServerName.PrintF("%s-%d%s", GetServerGroupName(iGroupNo), iServerNo, strServer);
+
+Replace that line with (TIS-620 bytes; "ห้อง %d" = 6 chars incl. space):
+
+    strServerName.PrintF("\xca\xc7\xd2 %d", iServerNo);   // "ห้อง %d"
+
+(hex TIS-620: CA C7 D2 20 25 64 = ห ้ อ ง SP % d)
+
+Effect with the FAMOH string tables already applied:
+  - Server-group list (left box)  -> "คริส"        (strClient_th.lod ids 796-805)
+  - Channel list (right box)      -> "ห้อง 1", "ห้อง 2", "ห้อง 3"
+  - Status column (col 1)         -> "ปกติ/หนาแน่น/เต็ม/ปิดปรับปรุง" (ids 371-374)
+  - Counts remain REAL: status derives from MSG_LOGINSERV_PLAYER playerNum
+    vs cci_iFullUsers / cci_iBusyUsers thresholds (client code, unchanged).
+
+Alternative zero-patch state (already in effect): rows show "คริส-1(ฟรี)", "คริส-2", "คริส-3"
+(G_THAI branch format "%s-%d%s"), i.e. brand + channel numbers, dash-separated.
+
+Do NOT touch any Item/NPC/Skill/Quest IDs or packet layouts in this patch.
