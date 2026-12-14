@@ -1,5 +1,6 @@
 #ifndef WIN32
 
+#include <unistd.h>
 #include "LCHttps.h"
 #include "logsystem.h"
 
@@ -12,7 +13,8 @@ CURLcode CLCHttps::sslctxfun(CURL *curl, SSL_CTX *sslctx, void *parm)
 int CLCHttps::verify_callback(int preverify_ok, X509_STORE_CTX *x509_ctx)
 {
 	X509*	cert = X509_STORE_CTX_get_current_cert(x509_ctx);
-	if( cert->valid == 0 || cert->ex_xkusage == 0 )
+	/* OpenSSL 1.1+: X509 is opaque — emulate old cert->valid / cert->ex_xkusage checks */
+	if( cert == NULL || preverify_ok == 0 || X509_get_ext_by_NID(cert, NID_ext_key_usage, -1) < 0 )
 		return 1;
 
 	int j;
