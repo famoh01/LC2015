@@ -1,4 +1,8 @@
 # LC-FAMOH 2015-EP4 repo — exclude heavy runtime/install artifacts
+/google_drive/
+/.git-credentials
+/.netrc
+/.ssh/
 /famoh/server/
 /famoh/swapfile
 /famoh/dbdata/
