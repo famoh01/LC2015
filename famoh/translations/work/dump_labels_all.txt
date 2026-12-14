@@ -1,0 +1,2862 @@
+1	      15 correct answers: 10 Moonstones
+1	      18 correct answers: 5 Heaven Stones
+1	      20 correct answers: 10 Heaven Stones
+1	 (General Non-PvP)
+1	 (General PvP)
+1	 (Non-PvP)
+1	 (Raid/Cube)
+1	 Register guild emblem
+1	 Select background
+1	 Start Processing
+1	"World festival event" information
+1	# Items : %I64d
+1	# items
+1	%I64d
+1	%I64d gold
+1	%d
+1	%d Gold %d Points
+1	%d Reputation Required
+1	%d SOCKET SUCCESS!
+1	%d d.
+1	%d day
+1	%d days
+
+1	%d days ago
+1	%d gold
+1	%d grade
+1	%d hour %d min
+1	%d hours ago
+1	%d hr.
+1	%d min.
+1	%d minutes %d seconds
+1	%d month
+1	%d sec.
+1	%d unit
+
+1	%d year
+1	%d years ago
+1	%d ~ MAX
+2	%d. Cancel
+
+1	%d. Cancel it.
+
+2	%d. Event
+
+3	%d. Talk
+
+1	%d. learning skills.
+
+1	%dday 
+
+1	%dhour 
+
+1	%dhour ~ %dhour
+1	%dminute
+1	%dsecond
+2	%s
+1	%s %d
+1	%s %d
+
+1	%s %d Level
+1	%s %d number
+
+1	%s %d number\n
+
+1	%s %d%% increasing
+1	%s (%s/%s) Amount
+1	%s +%d  %d number
+
+2	%s : %d
+
+1	%s Castle Siege Area
+1	%s [%d]
+1	%s acquired item %s.
+1	%s guild
+1	%s heads %d/%d
+
+1	%s number
+
+1	%s quantity %d/%d
+
+1	%s shouts, %s.	
+
+1	%s(private land)
+
+1	%s, Increase %d Affinity
+2	%s<asd>%d
+
+1	's
+1	(%d %%)
+1	(%d/%d)
+
+1	(Completed)
+1	(Finish)
+1	(Input limit, 3 lines)
+1	(expeditionary team)
+1	+4 level 13 weapon
+1	+4 level 21 weapon
+1	+4 level 29 weapon
+1	, %s
+
+1	, %s<asd> %d
+
+1	, %s<asd>%d
+
+1	,%s %d
+
+1	,%s %d number
+
+1	--- Aphrodite's Love Spells ---
+1	1) Personal information and menu
+1	1. Accept
+1	1. Christmas tree decoration.
+1	1. Double Sword
+
+1	1. Enter chatting
+
+1	1. Halloween Costume for Event
+1	1. Information
+1	1. Kinds of skills
+
+1	1. Learn skill
+1	1. Movement.
+
+1	1. Normal
+1	1. Personal information window
+
+1	1. Save
+1	1. Silver and gold bowls
+1	1. Talk
+
+1	1. Weapon Trade
+1	10,000 Gold
+1	2 Heaven Stones
+1	2) Target window
+
+1	2. A random Accessory
+1	2. Action: Water spray
+2	2. Cancel
+1	2. Cancel
+
+1	2. Changing camera view.
+
+1	2. Christmas gift box.
+1	2. Event
+
+1	2. Jack-0'-lantern (Pumkinhead)
+1	2. Learning skills
+
+1	2. Menu window
+
+1	2. Quick chatting
+
+1	2. Refuse
+1	2. Skill
+
+1	2. Social
+1	200,000 Gold
+1	2005 Christmas event
+1	2007 Feast of Aphrodite
+1	21th Dec. 2010 - 4th Jan. 2011
+1	2nd-Group1
+
+1	2nd-Group10
+
+1	2nd-Group2
+
+1	2nd-Group3
+
+1	2nd-Group4
+
+1	2nd-Group5
+
+1	2nd-Group6
+
+1	2nd-Group7
+
+1	2nd-Group8
+
+1	2nd-Group9
+
+1	2pan4pan 10 liquid potion
+1	2st-Group1-tw
+
+1	2st-Group10-tw
+
+1	2st-Group2-tw
+
+1	2st-Group3-tw
+
+1	2st-Group4-tw
+
+1	2st-Group5-tw
+
+1	2st-Group6-tw
+
+1	2st-Group7-tw
+
+1	2st-Group8-tw
+
+1	2st-Group9-tw
+
+1	3 consecutive wins: 5 Rejuvenation potions
+1	3. Action
+
+1	3. Cancel
+
+1	3. Collector Ryl
+1	3. Find Scream Halloween mask
+1	3. Group
+1	3. Rebirth of Phoenix
+1	3. Sword
+
+1	3. Talk
+1	3. Witch's or Wizard's hat
+1	4. Event
+1	4. Pumpkin Ghosts
+1	4. Social
+
+1	4. Talk
+
+1	5 Boosters
+1	5 Candies
+1	5 Greatest Healing Potions
+1	5 Moon stones
+1	5. Bow
+
+1	5. Event
+
+1	5. Party
+
+1	50,000 Gold
+1	500,000 Gold
+1	6 consecutive wins: 1 Heaven stone
+1	6. Quest
+
+1	7 consecutive wins: 2 Heaven stones
+1	7. Staff
+
+1	8 consecutive wins: 3 Heaven stones
+1	9. Short sword
+1	<secret properties>
+1	AI
+1	Abandon	
+
+1	Abandon Apprenticeship
+1	Abandon Dual Class
+1	Abandonment of a apprentice
+
+1	Abandonment of career
+
+1	Ability decrease.
+1	Able to reward
+1	Absence
+
+2	Accept
+
+1	Accept Elizabeth's Enhancement
+1	Accept Enhancements.
+1	Accept Gift
+2	Access denied.
+1	Accessories
+1	Accessory
+1	Account ID
+3	Account ID blocked.
+2	Account expired.
+1	Accumulated EXP
+1	Accumulated EXP: %I64d
+1	Accumulated battle field point
+
+1	Accuracy rate
+
+1	Accurate Armor Crafting Skills 
+
+1	Accurate Armor Craftsman's Certificate 
+
+1	Accurate Crafting
+1	Achieved
+1	Achieved Date
+1	Acquired
+1	Acquired a Craftsman's Certificate.
+
+3	Action
+
+1	Active
+1	Active Apprentices
+1	Active skill
+
+1	Activity History
+1	Add
+1	Add Friends
+
+1	Add New Group
+
+1	Add a member
+1	Add error
+
+1	Add new Group
+
+1	Add to Shopping Cart
+1	Add to Wish List
+1	Add to Wishlist
+1	Added to Wishlist.
+1	Adding group
+
+1	Additional HP Increased %d
+1	Additional bag %d
+1	Adeptus
+1	Adjustment
+
+1	Admission fee %
+1	Advanced Grade Re-form	
+
+1	Advice: %s
+1	Affiliated Faction
+1	Affiliation:	
+2	Affinity
+1	Affinity Info
+1	Affinity Monster Information
+1	Affinity Quest Information
+1	Affinity Value
+1	Ajaka canyon 
+
+1	Akan Temple
+1	Akan Temple Entrance
+1	Akan Temple Hard
+1	Akan Temple Normal
+1	Alber (Trouble Spot)
+1	Alchemy Skill
+
+2	All
+1	Alliance
+
+1	Already in use.
+1	Already registered
+1	Already registered
+
+1	Already upgraded
+1	Alvitar Shrine Entrance
+3	Amount
+1	Amount: %s
+1	Animal Trainer
+
+1	Animal kind
+
+1	Appearance
+1	Applicant
+
+1	Application Status
+1	Application method : %s
+2	Apply for guild war
+1	Apply to Guild
+1	Apply to the character	
+1	Apply to the pet
+1	Appoint to commander
+1	Apprentice - [%s]
+
+1	Apprentice Failures
+2	Apprentice list
+
+1	Apprentices Trained
+1	Apprenticeship Application
+1	Apprenticeship Management
+1	Apprenticeship Management
+
+1	Apprenticeship Request
+1	Apprenticeship Request
+
+1	Apprenticeship successful
+
+1	Approval
+1	April
+1	Arch Mage
+1	Archer
+
+1	Archmage
+1	Archmage Highest Level
+1	Archmage Ranking
+1	Archmage Weapons
+1	Archwitch
+1	Archwitch	
+2	Archwizard
+1	Area
+1	Armor Crafting Skill
+1	Armor Items
+1	Armor exchanged successfully.
+1	Armor successfully changed
+1	Assassin
+
+1	Assault Captain
+1	Assault Squad
+1	Assign leader
+1	Atk / Def
+1	Atlas
+2	Attack
+
+1	Attack : %d + %d
+
+1	Attack Animals
+1	Attack Blocked
+1	Attack first
+
+1	Attack tower
+1	Attack: %d
+1	Attention
+1	Audio
+1	August
+2	Auto matching - party
+1	Availabe: %d
+
+1	Available Party Members List
+1	Available balance : %d points
+
+1	Available only Flag item
+1	Average lv.
+1	Axe
+
+1	BG FX
+1	Back
+
+1	Back Gear
+1	Background Music
+1	Bag 1.
+
+1	Bag 2.
+
+1	Bag 3.
+
+1	Bag 4.
+
+1	Balance: %s gold
+1	Balrog Defeated
+1	Barone
+1	Barrier Upgrade.
+2	Basic
+1	Battle
+
+1	Battle zone : %s
+1	Battle/Peace Mode
+1	Battles
+1	Beat\n\n
+1	Befriend %s
+1	Befriend Sio
+1	Beneficial time: Starting from 19:00.
+1	Berbank Mill
+1	Big Book of UnMelding
+1	Big Packs
+1	Black
+1	Block
+1	Block
+
+1	Block error
+
+1	Blocked list
+3	Bloodseal
+1	Bloodseal Ability
+
+1	Bloodseal limit exceeded.
+1	Bloodseal removal failed.
+1	Bloodseals
+1	Bloody-Mir
+1	Blue
+1	Blue Parchment Paper
+1	Bonus : Dexterity
+
+2	Bonus Status : Constitution
+
+1	Bonus Status : Dexterity
+3	Bonus Status : Dexterity
+
+1	Bonus Status : Intelligence
+3	Bonus Status : Intelligence
+
+1	Bonus Status : Intelligence 
+
+3	Bonus Status : Power
+
+1	Bonus status : Intelligence
+1	Book of Melding
+1	Boost
+1	Boost %s
+1	Boost harvest.
+1	Boosters
+3	Boosts
+1	Bound item
+1	Bow
+
+1	Boxes
+1	Breaking	
+
+1	Brightness
+1	Bundles
+1	Buy
+
+1	Buyer : %s
+1	CHECKOUT
+1	Calendar
+1	Calendar System
+4	Cancel
+
+1	Cancel Royal Rumble application.
+
+1	Cancel appointment to commander
+1	Cancel character-deletion
+1	Cancel insurance
+1	Cancel pet mount training
+
+1	Cancel quest
+1	Cancel to target
+1	Canceled Sale
+1	Captains assigned
+1	Cards
+1	Care
+1	Carnation Collection
+1	Cash Points: %d
+1	Cash balance
+1	Castle Defence guild
+1	Castle Defense point
+1	Castle Siege date
+1	Castle Siege time
+1	Castle gate
+1	Castle owner's guild
+1	Castle siege connection
+1	Caution!
+1	Caution! 
+
+1	Chairman of Craftsman Association
+
+1	Challenge
+1	Challenge to guild war.
+2	Change Group name
+
+1	Change Warehouse password
+1	Change a party type
+1	Change armor
+1	Change character's appearance
+1	Change job to [%s]
+1	Change of Occupation
+1	Change password.
+1	Change quick slot bar
+1	Change to fellowship
+1	Changing group name
+
+1	Changing party type
+1	Changing pattern
+1	Channel
+
+1	Channel chatting mode
+1	Chaos Jewel Fusion
+1	Chaotic
+1	Chapel in Mondshine
+1	Character Info
+1	Character Inventory
+1	Character Management
+
+1	Character Model Quality
+1	Character Name
+1	Character Reputation
+1	Character Selection Error
+1	Character Slot Expanded.
+1	Character Slots expanded.
+1	Character Status
+
+1	Character block
+
+1	Character bound
+1	Character creation error.
+1	Character info
+2	Character name
+1	Character preview
+1	Charge	
+
+1	Charm
+1	Chat Setting
+2	Chatting
+
+1	Chatting error
+
+1	Check Birthday
+1	Check Email For Activation!
+1	Check Tax Income
+1	Check Warehouse password
+
+1	Check your version
+1	Checking the connection time
+1	Cheering event Information
+1	Cherry Tree (Sakura) Event
+1	Chocolate Wrapping Paper
+1	Choose a weapon.
+
+1	Choose the game title
+1	Chosen nation : %s
+1	Chosen nation : %s, %s
+1	Christmas Event
+1	Christmas Tree Decoration
+1	Class
+2	Class
+
+1	Class : %s
+
+1	Class A Item
+1	Class B Item
+1	Class changed to [%s].
+1	Class list 
+
+1	Clear all
+1	Cleric
+1	Cleric
+
+1	Click it.
+2	Close
+
+1	Closing Sale
+1	Clover
+1	Collect Fellowship item
+1	Collect the carnations!
+1	Collecting	
+
+1	Collection Box Exchange
+1	Collection, Success!!
+1	Collection, failed.
+2	Combat Party
+1	Combination Box
+
+1	Combination Complete
+1	Combination Failed. Insufficient
+Materials.
+1	Combination of colored papers
+
+1	Combination stopped.
+1	Combine Artifacts
+1	Combine successful
+1	Combined Ability
+1	Combined Siege Items.
+1	Combined items.
+1	Command
+1	Complete
+1	Complete Quest	
+
+1	Complete Receipts
+1	Complete registration
+1	Complete to send gift
+1	Completed
+
+1	Completed Theme
+1	Completed collection
+1	Completed quest (%d)
+1	Completing progress
+1	Completion
+2	Composition Failed.
+1	Composition Succeeded
+1	Composition Successful.
+1	Con
+1	Condition
+1	Condition - Item
+1	Condition of Dungeon
+1	Confirm (Play the tutorial)
+1	Confirm Gift Delivery
+1	Confirm Gift Receipt
+1	Confirm Siege Details
+1	Confirm Usage
+1	Connected Server
+1	Constitution
+
+1	Constitution +%d
+1	Consumable Goods
+1	Consumed MP : %d
+
+1	Cont. Attk.
+1	Conte
+1	Content
+1	Content Error
+1	Content Error.
+1	Contents
+1	Contents
+
+1	Contrast
+
+1	Contribution to Faction %d
+1	Control of admission fee
+1	Control of hunting fee
+1	Controller
+3	Convenience
+1	Conversation via messenger
+
+1	Convert Armor Exchange	
+
+1	Convert Weapon Exchange	
+
+1	Cool down	
+2	Cool time : %.1f seconds
+1	Cool time : %dmin %dsec
+1	Cool time : %dsec
+1	Coordinates
+
+1	Corps
+
+1	Cost
+1	Cost
+
+1	Costume 1
+1	Costume 2
+1	Costume/Cover
+1	Costumes of Castle owner
+1	Coupon event 
+
+1	Courtyard of Endrashil
+
+1	Crafting
+1	Crafting	
+
+1	Craftsman NPC
+1	Create custom title
+1	Critical
+
+1	Critical damage
+
+1	Critical hit!
+
+1	Crop upgrades may fail.
+1	Crosswords
+
+1	Crowd Pool
+1	Cube Master : %s
+1	Cube Zone
+2	Cube point
+1	Cube status
+1	Cumulative points
+1	Current Durability: %d/%d
+
+1	Current Password
+
+1	Current Quest
+1	Current Quest: (%d)
+1	Current gold
+
+1	Current level : Lv %d
+1	Current play time : %d
+1	Current token
+1	Custody Office
+2	Customize
+1	DB error 
+
+1	Daily Quest	
+
+1	Dark
+
+1	Dark Mist Town
+1	Dark blue
+1	Data
+2	Date
+1	Date
+
+1	Date / Time
+1	Date : September 10, 2007 ~ September 24, 2007
+1	Date: August 7, 2007 ~ August 28, 2007
+1	Deadly
+
+1	December
+1	Declare Guid Battle
+1	Decreases enemies attack abilities.
+1	Defence Potion
+1	Defender information
+1	Defender's mercenary
+1	Defense
+
+1	Defense : %d + %d
+1	Defense power +100
+1	Defense tower
+1	Defense: %d
+1	Defensive
+1	Degree of Starvation
+1	Degree of Sympathy
+1	Degree of starving: %d
+1	Degree of sympathy: %d%%
+1	Delegate fellowship leader
+2	Delete
+
+1	Delete Application
+
+2	Delete Group
+
+1	Delete Warehouse password
+1	Delete character
+
+1	Delete error
+
+1	Delete friend
+1	Delete password
+1	Delete registration
+
+1	Delete the title
+1	Delete/Cancel
+
+1	Delivery	
+
+1	Demons
+1	Den Of Fear
+
+4	Deposit
+1	Details
+1	Dex
+1	Dexterity
+
+1	Dexterity +%d
+1	Dexterity : %d
+1	Dexterity: Increased Accuracy
+
+1	Different ID.
+
+1	Different party type
+
+1	Different version.
+
+2	Dilamun Order
+1	Direction
+1	Disband fellowship
+1	Disband party
+1	Disconnected
+1	Discount Items
+1	Display
+1	Disposable
+2	Distribute EXP of fellowship
+1	Donate the Creationary Jewel
+1	Donation Setting
+1	Double Sword
+
+1	Double attack 
+
+1	Dragon 
+
+1	Dragon Weapon Production
+1	Drake 
+
+1	Drake's Nest
+
+1	Dratan Sand-river gate
+1	Dratan passage
+1	Drawing now.
+1	Dread Garden
+1	Drop
+1	Drop Rates
+1	Drop rate
+1	Drop successful
+1	Dropped %s %d
+1	Dropped %s gold.
+1	Dual Recovery
+1	Dual class information
+1	Due date
+1	Duka
+1	Dungeon General Management
+1	Dungeon lords Management
+1	Durability: %d/%d
+
+1	Duration
+
+1	Duration : September 17 ~ 30
+1	Duration:  2010. 1. 7 ~ 2010. 2. 6
+1	Duration: %d second(s)
+
+1	Duration: July 29 10:00 ~ August 12
+9:00
+1	EX-Assassin
+
+1	EX-Ranger
+
+1	EX-Rogue
+
+1	EX-Rogue Highest Level
+1	EX-Rogue Ranking
+
+1	EX-Rogue Weapons
+
+4	EXP
+1	EXP Collecting
+1	EXP accumulation info
+1	EXP accumulation rate
+1	EXP donation range.
+1	EXP donation setting change
+1	Ear ring
+1	Earth
+
+1	Earth spirit
+1	Easter Egg Hunt
+1	Ebony Mine
+1	Ebony Mine entrance
+1	Editing complete.
+1	Editing failed.
+1	Effect : %s
+1	Effection
+1	Effects
+2	Egeha
+1	Ele- mentalist
+1	Element Processing Skill
+
+1	Elemental Info
+1	Elementalist 
+
+1	Elements
+1	Emergency lock for Warehouse.
+
+1	Empowers Ability
+1	Empty
+
+1	Empty Cart
+1	Enables durability repair remotely.
+1	Enc
+1	Endurance
+1	Endurance : %ld
+1	Enemies
+1	Enemies killed.
+1	Energy Collector
+1	Energy Processing
+1	Enhancements
+1	Enhancements successful!
+1	Enjoy the event!
+1	Enter
+1	Enter Announcement
+1	Enter New Character Name
+1	Enter New Guild Name
+1	Enter Withdraw amount.
+1	Enter chat
+1	Enter public notice content.
+1	Enter the coupon number 
+
+2	Entrance
+2	Equal Party
+1	Equal party
+1	Equipment Goods
+1	Equipment Slot	
+
+1	Equipped %s.
+7	Error
+4	Error
+
+1	Error Message 1
+1	Error Receiving Gift
+1	Error Sending Gift
+1	Error in password setting.
+1	Error in verifying password
+
+1	Error![24]
+1	Euphoria Gaming - LastChaos
+1	Evasion
+
+2	Event
+
+1	Event 1. Collect Blessed Bottle
+1	Event : May 20, 2008 ~ May 27, 2008
+1	Event Date: Coming Soon
+1	Event Date: Coming soon
+1	Event Information
+1	Event Period:
+1	Event Period: Feb. 10, 2006 ~ Feb. 17, 2006
+1	Event Qualifications: Levels 1 to 24
+1	Event Runs:
+1	Event Time - Finish
+1	Event Time - Start
+1	Event application
+1	Event for Family Month
+1	Event period
+
+1	Event period:
+1	Event period: Dec. 23 2005 ~ Dec. 30,
+2005
+1	Event period: Dec. 30, 2005 ~ Jan. 3, 2006
+1	Event room
+1	Event skill
+
+1	Event: May 20 2--08 ~ May 27th 2008.
+1	Event: May 20, 2008 ~ May 27, 2008
+1	Event: mm,dd,yyyy ~
+1	Evil Dungeon
+
+1	Evolve
+1	Evolve your pet
+1	Ex-Assassin
+1	Ex-Ranger
+1	Ex-Rogue
+1	Exceeded accepted quest limit.
+1	Exchange
+1	Exchange +1 platinum refining stone
+
+1	Exchange +2 platinum refining stone
+
+1	Exchange +3 platinum refining stone
+
+1	Exchange Platinum refining stone
+
+1	Exchange for a reward.
+1	Exchange platinum refining stone
+
+1	Exchange products
+
+1	Exit Shop
+1	Expanded slot 1
+1	Expanded slot 1: %5d
+1	Expanded slot 2
+1	Expanded slot 2: %5d
+1	Expansion Duration :
+1	Expansions
+1	Experience %d
+
+1	Experience Donated
+1	Experience the Merchant Mart.
+1	Expert Gladiator
+
+1	Expiration : %s
+2	Expired
+1	Expires:
+1	Exploit
+1	Exploit point
+1	Faction Info
+1	Faction: %s
+1	Fail to capture.
+1	Failed
+1	Failed event application
+1	Failed to apply jewel!
+1	Failed to create Socket
+1	Fall event
+1	Fallarm
+1	Fame donation setting range
+1	Fancy Armor Crafting Skills
+
+1	Fancy Armor Craftsman's Certificate 
+
+1	Fancy Crafting
+1	Favors for a guardian
+1	Feast of Aphrodite
+2	Featured
+1	February
+2	Fee
+1	Fellowship
+1	Fellowship	
+
+1	Fellowship disband
+1	Fellowship info
+1	Fellowship member
+1	Fellowship(@)
+1	Filling up
+
+1	Filtering
+1	Finance Manager
+1	Financial manager
+1	Find Santa Claus!
+1	Find Scream Halloween mask
+1	Find Wendy bear!
+1	Fire
+
+1	Fire spirit
+1	Flore Union
+1	Flore Union Temporary Barrack
+1	Football event
+1	For Beginners
+1	For a day
+1	For a mission
+1	For a month
+1	For a week
+1	For hours
+1	Forcequit
+1	Forgot password
+1	Form Party
+1	Fortune Costume
+1	Fortune Information
+1	Free PK Zone
+2	Friday
+1	Friend
+
+1	Friend list
+1	Friend registration
+1	Friend registration cancelled.
+1	Friend request
+
+2	Friends
+1	Friends list
+
+1	Friendship successful
+1	Full channel mode
+
+1	Full screen
+
+1	Fusion
+1	GP
+1	GP ante
+1	GP consumed : %d
+1	Gain randomly
+1	Gained +1 reputation.
+
+1	Gained +10 skill points.
+1	Gained 150,000 experience.
+1	Gained 25,000 experience.
+
+1	Gained 50,000 experience.
+1	Gained 70,000 experience.
+1	Game Advisor
+
+1	Game Portal Opening Event
+1	Game time left : %d
+1	Gate of Dimension
+1	Gather\n\n
+3	Gear
+1	Gear Sets
+1	Gears in equip
+
+3	General
+
+1	General Jewel Fusion
+1	Gentor
+1	Get the Love Spell
+1	Gift Box Receipt
+1	Gift Purchases
+1	Gifting
+1	Gifts Received
+1	Give
+1	Give items
+1	Gloves, boots
+1	Gold
+
+1	Gold Token Slot	
+
+1	Gold ante
+1	Gold cost
+1	Gold required for fusion.
+1	Gonanda farm
+
+1	Good day. Sir.
+1	Good luck for you.
+1	Good/Evil
+1	Grade
+1	Grade A
+1	Grade B
+1	Grade C
+1	Grade S
+1	Grade: %s
+1	Graphic
+
+1	Green
+1	Green
+
+1	Group
+2	Group
+
+2	Group %d
+1	Group actions
+
+1	Guardian Application
+1	Guardian Bonus Event
+1	Guardian Event
+1	Guardian Inauguration
+1	Guardian List Renewal
+2	Guardian Ranking
+1	Guardian Registration
+1	Guardian Retirement
+1	Guardian Reward
+1	Guardian System
+1	Guardian application in progress.
+
+1	Guardian day event.
+1	Guardian gives up
+1	Guardian registration cancelled.
+4	Guild
+
+1	Guild %s Level %d
+
+1	Guild (#)
+
+1	Guild Advisor:
+1	Guild Battle
+
+1	Guild Battle begins.
+1	Guild Battle established.
+
+1	Guild Battle in progress
+1	Guild Control
+1	Guild Disband
+
+1	Guild Disbandment
+1	Guild Finance Manager
+1	Guild Hall
+1	Guild Lv.
+1	Guild Management
+
+1	Guild Name
+
+1	Guild Name Change Card
+1	Guild Point Total
+1	Guild Registration
+1	Guild Registration
+
+1	Guild Tax Depot
+1	Guild War Challenge System
+1	Guild admission
+1	Guild application successful.
+
+1	Guild board
+1	Guild data error
+1	Guild emblem
+1	Guild emblem registration license
+1	Guild financial manager
+1	Guild name
+1	Guild notice successful
+1	Guild notice updated.
+2	Guild point
+1	Guild resignation complete.
+
+1	Guild skill
+1	Guild storage
+2	HP
+1	HP Extension
+2	HP Recovery
+1	HP consumed : %d
+1	HP recovery : %d
+
+1	HP/MP
+1	Hairstyle
+1	Halloween Event
+1	Hand over compost.
+1	Happy Songkran day!
+1	Happy new year!
+1	Harvest Pet Component
+1	Hatchling
+
+1	Head
+1	Healer Ranking
+1	Healer Skills
+1	Healer wand
+1	Healer weapons
+
+1	Healing
+1	Health : %d
+1	Heart
+2	Help
+
+1	Herb Garden
+
+1	Herb Processing
+1	Herb Processing Skill
+1	Hiding interface
+
+1	High level area
+1	Highlander
+2	Highlander
+
+1	Hit
+
+1	Hit :
+
+1	Hit Points
+1	Hizal energy cluster
+
+1	Hold
+1	Hold 
+
+1	Holding battle field point
+
+1	Holding money: %I64 Gold
+1	Honorise
+1	Horse 
+
+1	Hostile Guilds
+1	Hotkeys
+1	Human kind
+
+1	Hunger
+
+1	Hunt for Balrog
+1	Hunt the Pandora's Box!
+
+1	Hunter
+1	Hunting fee%
+1	IC Number
+1	ID
+1	IP limitation exceeded.
+1	Ignore
+1	Impossible
+
+1	In progress
+
+1	Inbox
+1	Incorrect Password.
+1	Increased %d Attack power
+1	Increased %d Defense
+1	Increased %d Magic Attack
+1	Increased %d Magic Defense
+1	Increased %d additional Attack
+1	Increased %d additional Defense
+1	Increased A +% Reputation.
+1	Independence Day Celebration
+1	Index
+
+1	Individual Removal of Jewels
+1	Individual admission
+1	Indulgence
+
+1	Indulgence of Body
+1	Indulgence of Equipment
+1	Indulgence of Spirit
+1	Indulgence of body
+
+1	Indulgence of spirit
+
+1	Info of Affinity point
+1	Info of distribution
+1	Info of fellowship
+1	Info of member
+1	Info of party
+2	Information
+1	Initialise Battle Skill Card
+1	Initialise Capability Card
+1	Initialise Special Skill Card
+1	Initialise Stat Card
+1	Input
+1	Input character name.
+
+1	Input new Group name.
+1	Input your name
+
+1	Insect collecting box
+1	Inspect Stats
+1	Insufficient Constitution
+1	Insufficient Dexterity
+1	Insufficient Endurance.
+1	Insufficient Gold
+1	Insufficient HP
+1	Insufficient Intelligence
+1	Insufficient MP
+1	Insufficient Reputation Points.
+1	Insufficient SP.
+1	Insufficient Strength
+1	Insufficient account credit points.
+1	Insufficient balance.
+1	Insufficient event time (only
+1	Insufficient gold for transmutation.
+1	Insufficient gold.
+1	Insufficient gold.
+
+2	Insufficient inventory space.
+1	Insufficient processing materials.
+1	Insufficient processing skill.
+1	Insufficient production skill.
+1	Insufficient raw material.
+2	Insufficient stat points.
+1	Insufficient token.
+
+2	Insurance
+1	Int
+1	Intelligence
+
+1	Intelligence +%d
+1	Intelligence : %d
+1	Intelligence: Increased Magical Attack
+1	Internetcafe
+1	Invalid Number
+1	Invalid character name in [
+1	Invalid command.
+1	Invalid letters.
+1	Invalid number of items.
+3	Invalid password.
+1	Invalid target
+1	Invalid version.
+1	Inventory
+
+1	Inventory Arrangement	
+1	Investigate
+1	Invite
+1	Ipsissimus	
+1	Iris Item Pictorial Book
+1	It cannnot be combined. 
+
+2	Item Info
+2	Item Mall
+1	Item Name(breakdown)
+1	Item example
+1	Item list
+1	Item mail
+1	Item price
+1	Item transfer failed.
+1	Item upgrade effect
+1	Item upgrade in progress.
+2	Items Sent
+1	January
+1	Jewel Fusion
+1	Jewel Fusion available.
+1	Jewel created through fusion.
+1	Jewels
+1	Job Transfer Stat: Intelligence
+1	Join Castle Defense.
+1	Join a Mercenary guild
+1	July
+1	June
+1	Juno
+
+1	Juno passage
+2	Kailux Empire
+1	Katar 1
+1	Katar 2
+1	Katar 3
+1	Keep insurance
+1	Keep the transformation
+1	Kelgeta mine
+
+1	Keys
+2	Kick from fellowship
+1	Knife
+1	Knight Mare
+
+1	Knight Ranking
+1	Knight Skills
+1	Knight weapons
+
+2	Knightmare Armor Production
+1	Laca Ball
+1	LacaRette
+1	LacaRette error
+1	Last Rank
+1	Last week
+1	LastChaos Messenger
+
+1	Learn
+1	Learn Archmage Skills.
+1	Learn EX-Rogue Skills.
+
+1	Learn skills
+1	Leggings
+1	Less than 30 minutes
+3	Level
+
+2	Level %d
+1	Level %d ~ level %d
+1	Level 29 and above weapon..
+1	Level : %d ~ %d
+
+1	Level limit
+1	Level of Difficulty%
+1	Level of armor 
+
+1	Level of difficulty
+2	Level: %d
+1	Light
+
+1	Limited Qty
+1	List of Themes
+1	List of hidden treasure
+1	Listing Ranking Information
+1	Load Chaos Jewel
+1	Load General Jewel
+1	Location
+1	Lock Successful.
+1	Locked place
+1	Log Out
+1	Log on
+1	Log on failed.
+2	Log out
+1	Login
+1	Login Time (EST)
+1	Long Distance
+1	Low level Event
+1	Luckyboxes
+1	Lv
+1	Lv.
+1	MC Market
+2	MP
+1	MP Extension
+2	MP Recovery
+1	MP recovery : %d
+
+1	Mage Ranking
+1	Mage Skills
+1	Mage weapons
+
+1	Magic Attack
+
+1	Magic Attack : %d + %d
+
+1	Magic Attack: %d
+1	Magic Defense
+
+1	Magic Defense : %d + %d
+1	Magic Defense power +50
+1	Magic Defense: %d
+1	Magic Evasion
+
+1	Magic Hit Rate
+
+1	Magic stone
+1	Magical Attack power +50
+
+1	Magma River
+
+1	Magus
+1	Mail sent successfully.	
+1	Mailing Marble
+1	Make A
+1	Make B
+1	Make a Moon Cake.
+
+1	Make a friend
+1	Mana Points
+1	Manage Fellowship
+1	Manage fellowship
+1	Management
+1	Management of guild member
+1	Manufactured item
+1	Manufacturing	
+
+1	Map
+
+1	Marathon event
+1	March
+1	Margadum
+
+1	Margadum Jail
+1	Mark : Dung
+1	Mark : Foot
+1	Mark : Knife
+1	Mark : skeleton
+1	Marquise
+1	Master Stone
+
+1	Master Tower Main Menu
+1	Material Crafting
+1	Material Crafting Skills
+
+1	Material Craftsman's Certificate
+
+1	Materials
+1	May
+1	May use guild storage
+2	Meld
+1	Meld Jewels
+1	Melded Item
+3	Melding
+1	Melding Complete
+1	Melon
+1	Member Info
+1	Member of fellowship
+1	Member of party
+1	Members Online
+1	Members in chat (%d)
+
+1	Memo
+
+1	Memory
+
+1	Memory scroll
+
+1	Merac Caron
+2	Mercenaries
+1	Mercenary Registration
+1	Mercenary Request
+1	Mercenary Request NPC
+2	Merchant Mart
+1	Merchant Mart (Purchase Complete)
+1	Merchant Mart (Return)
+1	Merchant Mart (Sales Canceled)
+1	Merchant Mart (Sales Complete)
+1	Merchant Mode
+1	Merchant Mode activated.
+1	Merchant channel mode
+
+1	Merchant mode canceled.
+1	Merge item
+1	Merry Christmas!
+1	Message
+3	Messenger
+
+1	Middle Grade Re-form	
+
+1	Mineral port
+
+1	Minimap
+
+1	Minimap Options
+1	Mining	
+
+1	Mining Skill
+1	Minoc Mine Entrance
+1	Minoc mine
+
+3	Misc
+1	Misc.
+1	Misty canyon
+1	Misty canyon entrance
+7	Mixed
+2	Monday
+1	Mondshine
+1	Mondshine Sio
+
+1	Monster
+
+1	Monster Combo
+2	Monster Mercenary
+1	Moon Cake Event
+1	Moon Cake Festival
+2	Morality
+1	More point 160 : 3 heaven stones
+1	More than 30 minutes
+1	Mount Training
+1	Mount Training.
+1	Mountables
+1	Move Group
+
+1	Move to A 
+
+1	Move to B
+
+1	Move to C
+
+1	Move to D
+
+1	Move to E
+1	Move to Resurrection point
+1	Move to Stage
+1	Move to Waiting Room
+1	Move to next Stage
+1	Movement
+1	Movement Speed
+
+2	Moving
+1	Moving / Changing camera view
+
+1	Mudika mine
+
+1	Multiple	
+
+1	Murderer
+1	My Account
+1	My Friends
+1	My Guild
+1	My Rank:
+1	My information
+1	Mysterious Statue
+1	Mystery
+1	Mystic Swamp
+1	NEW
+1	NPC
+
+1	Name
+
+1	Name : %s
+1	Name of armor 
+
+1	Name of sealed item
+1	Nas: 100000000
+1	Need
+1	Need SP: 2000
+1	Neopyte
+1	Network connection failure.
+1	New Items
+1	New Password
+
+1	New years event
+8	NewString
+2	News Board
+1	Night Shadow
+1	Night Shadow (%d)
+2	NightShadow
+1	NightShadow Skills
+1	NightShadow information
+1	Nightshadow
+1	Nightshadow Ranking
+1	No Alliance
+
+1	No Castle Siege
+1	No Guild
+
+1	No matching level
+1	No members available.
+1	No more friends possible
+1	No more gain soul.
+1	No one hears you.
+1	No option
+2	No party members available.
+1	No suitable production skill.
+
+1	No suitable quests available.
+1	Non-exchangeable item.
+3	None
+1	None grade
+1	None rank
+
+1	Normal	
+
+2	Normal
+
+1	Normal (%d)
+1	Normal actions
+
+1	Normal chatting mode
+1	Normal item
+1	Normal skill
+
+1	November
+1	Novice under traning: %d
+
+1	Number
+1	Number of wins
+1	OX event
+1	Occupation
+1	October
+1	Off line
+1	Offense kind pet
+1	Offense's guild
+1	Offense's mercenary
+1	Offensive
+1	Offer
+1	Offered Item Information
+3	Offline
+1	Ok
+1	One Effort scroll
+1	One Extreme Stone
+1	One Lucky scroll
+1	One more chance.
+1	One-time	
+
+1	Online
+1	Online
+
+2	Open event
+1	Open the box
+1	Open the friend list
+
+1	Open treasure chest
+1	Opening Sale
+
+1	Opening and Celebrating Event
+1	Opening treasure chest
+1	Operation
+1	Option
+
+1	Orange
+1	Origami event
+2	Other
+1	Other Items
+1	Other players
+
+1	Other skills
+
+1	Others
+1	Oul Village
+
+1	Out of Service.
+1	Outbox
+1	Owner : %s
+1	PK Wins %s/%s
+1	PK Zone of Egeha
+1	PK value
+
+1	PVP Arena
+1	Package Information
+1	Package information
+1	Packages
+1	Parties Recruiting Members
+1	Party	
+
+3	Party
+
+1	Party (@)
+
+1	Party Matching System
+1	Party Member Registration
+1	Party Type
+
+1	Party Type Selection
+1	Party admission
+1	Party announcement
+1	Party application in progress.
+1	Party gathering pop-up
+
+1	Party list available
+
+1	Party member list available
+1	Party registration
+1	Party type
+
+1	Party type : %s
+1	Passive
+1	Passive Skill
+1	Passive skill 
+
+2	Password
+1	Password for warehouse required.
+2	Password setting
+1	Pay off
+2	Payment
+
+1	Payment Method :
+1	Payment receipt
+1	Payment window
+1	Payment window
+
+1	People completed training: %d
+1	Pepero day event 
+
+1	Performing quest.
+1	Period : November 20 ~ December 4
+1	Period: 2006. 3. 10 ~ 2006. 3. 17
+
+1	Perm. Upgrade
+1	Permit summon
+1	Personal Dungeon
+1	Personal dungeon skill.
+2	Pet Acquisition Quest
+1	Pet Evolve
+1	Pet Information
+1	Pet Items
+1	Pet Mount Training
+1	Pet Name Tag
+1	Pet Supplies
+2	Pet Training
+1	Pet items
+1	Pet level : %d
+1	Pet to train
+1	Pet-Fairy
+7	Pets
+1	Philosophus
+1	Phoenix Rebirth
+1	Phys Attack
+
+1	Phys Defense 
+
+1	Phys Evasion
+
+1	Phys Hit Rate
+1	Picked up %s %d
+
+1	Picking	
+
+1	Pink Parchment Paper
+1	Place
+1	Place a scroll.
+1	Place an item
+1	Platinum boost %s
+1	Platinum refining effects
+1	Player summoning in progress.
+1	Please enjoy!
+1	Plum
+1	Point 101~115 : 2 sweet melons
+1	Point 116~120 : 2 sour plums
+1	Point 121~125 : 2 sweet watermelons
+1	Point 126~130 : 1 heaven stone
+1	Point 131~159 : 2 heaven stones
+1	Point 26~40 : 3 Scrolls of Memorization
+1	Point 41~55 : 5 Great Mana Potions
+1	Point 56~70 : 5 Great Healing Potions
+1	Point 71~85 : 2 Moonstones
+1	Point 86~100 : 5 Moonstones
+1	Pollution level
+1	Pollution level %
+1	Pony 
+
+2	Popular
+1	Popular Items
+1	Portal
+3	Position
+1	Possible
+
+1	Post Msg
+1	Posteritas
+1	Potions
+1	Power : %d
+1	Powerups
+3	Precedence Party
+1	Premium Boxes
+1	Premium Character Package
+
+1	Preparing %s
+1	Press Socket button.
+1	Preview emotions
+1	Preview gear
+1	Price
+1	Price : %s
+1	Price: %I64d
+1	Principal
+1	Private CP : %d
+1	Probationary Gladiator
+
+1	Proceed Removal
+1	Process Green Herb Leaf
+1	Process Herb Flower
+1	Process Herb Thorn
+1	Process Herb Trunk
+1	Process NPC
+1	Process Yellow Herb Leaf
+1	Processing
+1	Processing Failed
+1	Processing Successful
+1	Processing failed.
+1	Processing skill required.
+1	Processing successful.
+1	Product
+2	Production
+1	Production
+
+1	Production Failed.
+1	Production Method
+1	Production Skill
+
+1	Production failed. Insufficient gold.
+1	Production skill
+
+1	Production skill required.
+1	Production successful.
+1	Products for Sale
+1	Professional
+1	Profile
+
+1	Prokion Entrance
+1	Prokion Shrine
+
+1	Promotional Package
+1	Promotional Package reward.
+1	Protect
+
+1	Public Notice
+2	Purchase
+1	Purchase Materials
+1	Purchase Skill
+1	Purchase an admission ticket.
+1	Purchase(%d days)
+1	Purchased
+1	Purchased Item checklist
+1	Purchased Items
+1	Purchasing  Resurrection point
+1	Purple
+1	PvP Info
+
+1	Quantity
+1	Quantity: %d
+2	Quest
+
+1	Quest %s (only once)
+
+1	Quest & Event
+
+1	Quest Character Level
+1	Quest Completed [%s]
+1	Quest Content
+1	Quest Progress
+1	Quest Rewards
+1	Quest Rewards.
+1	Quest book
+1	Quest index
+
+1	Quest item collection started.
+
+1	Quick Access
+2	Quick slot
+
+3	Quit
+2	Quit fellowship
+1	Quit party
+2	Radar
+1	Raids
+1	Raindrop Event
+1	Ramslo's Underground Laboratory
+1	Randol
+
+1	Random Production
+1	Ranger
+1	Ranger
+
+1	Rank
+
+1	Rank Benefit:
+1	Rank Check
+1	Rank and Contribution
+1	Rank: at least %s
+1	Ranking List
+1	Ranking PK Zone
+1	Ranks and Information
+1	Re-form	
+
+1	Re-form System	
+
+1	Re-form Unavailable	
+
+1	Re-form in Process	
+
+1	Reading the quest document. 
+
+1	Ready to Combine
+1	Ready to trade.
+1	Recall Party Member
+1	Receipts
+1	Receive
+1	Receive All
+1	Receive Birthday present
+
+1	Receive Castelan guild title.
+1	Receive Castellan guild costume.
+1	Receive Present
+1	Receive Reward
+1	Receive Rewards
+1	Receive a Cheering Card
+1	Receive coupon
+1	Receive extreme stone
+1	Receive reward
+1	Receive reward.
+1	Receive the Homecoming reward
+1	Receive the Token
+1	Received %s
+
+1	Received :
+1	Receiving crystal of Phoenix
+1	Recharge AP
+3	Recipient
+1	Recipient & Message Form
+1	Recommend Party admission.
+1	Records
+1	Recover
+
+1	Recover block
+
+1	Recovered Durability: %d/%d
+
+1	Recovering
+
+1	Recovering complete
+
+1	Recovering max durability
+
+1	Recovering max durability.
+
+1	Red
+1	Red
+
+1	Refer friends
+1	Refine Alpha Wave Energy
+1	Refine Beta Wave Energy
+1	Refine Epsilon Wave Energy
+1	Refine Flawed Stone
+1	Refine Flawless Stone
+1	Refine Gamma Wave Energy
+1	Refine Low Quality Stone
+1	Refine Quality Stone
+1	Refine Zeta Wave Energy
+1	Reflection
+
+1	Refusal to invite
+1	Refusal to trade
+1	Register
+1	Register Custom Title Scroll
+1	Register Items
+1	Register Winning Flag
+1	Register a fellowship
+1	Register as Phoenix.
+
+1	Register as a merchant
+1	Register for Withdrawl
+1	Registered as [%s]
+1	Registering Item(s)
+1	Registration
+1	Registration Information
+1	Registration for a apprentice
+
+1	Registration succesfully done.
+
+1	Regorus Totembar
+1	Reinforce Equipment
+1	Rejection 
+
+2	Release
+2	Release Sealed Pet
+1	Release the transformation
+1	Releasing pet's seal
+
+1	Remainders
+1	Remaining Time : %d sec
+1	Remaining Time: %dseconds
+1	Remaining chances : %d
+2	Remaining time
+1	Remaining token
+
+1	Removal
+1	Removal successful.
+1	Remove Advisor
+1	Remove Jewels
+1	Remove from your Wishlist
+1	Remove member
+1	Rename card
+1	Renewing
+1	Rent
+
+1	Rep. On
+1	Repair
+1	Repair Gear
+1	Repair durability
+
+1	Repaircost: %s
+1	Repairing
+
+1	Repairing Fee: %s
+
+1	Repairing Tower
+1	Repairing complete
+
+1	Repairing durability.
+
+1	Repairs complete.
+1	Reply	
+1	Reply
+
+1	Reply:
+1	Reputation
+
+1	Reputation Point Donated
+1	Reputation level: %d
+
+1	Reputation value: %d
+1	Reputation: 5
+1	Request
+1	Required Affinity: %s %d
+1	Required Constitution : %d
+1	Required Dexterity : %d
+1	Required G P
+1	Required GP: %d
+1	Required Guild Level : level 5
+1	Required Guild members : 20
+1	Required Guild skill
+1	Required Intelligence : %d
+
+1	Required Item: Hero Voucher
+2	Required Items
+1	Required Level
+1	Required Materials
+1	Required Power : %d
+
+1	Required Skill Level
+
+1	Required Skill Points : %d
+1	Required Weapon: Fallarm
+1	Required Weapon: Scythe
+
+1	Required class
+1	Required condition
+
+1	Required gold: 100,000 coins
+3	Required item
+1	Required item :
+1	Required level : %d
+1	Required level : Lv %d
+1	Required level: 50Lv ~ 55Lv
+1	Required skill
+
+1	Required skill :
+1	Required skill point : %d
+1	Required token
+1	Rescue
+1	Rescue	
+
+1	Rescue the Princess
+1	Rescue\n\n
+1	Reserved castle siege time
+1	Reset
+
+1	Reset Pet Skills
+
+1	Reset Skills
+1	Reset pet skills
+1	Resets
+1	Resetting Raid.
+1	Resists
+
+1	Restoration
+1	Restore Canceled Quests
+1	Restored Quest	
+
+2	Resurrection
+1	Resurrection Point
+1	Resurrection point  %d
+1	Resurrection point %d
+1	Retry
+1	Retry Socketing
+1	Return
+1	Return(%d days)
+1	Retype new password
+
+1	Reward
+
+1	Reward accomplished
+1	Rider
+3	Rogue
+1	Rogue Ranking
+1	Rogue Skills
+1	Rogue weapons
+
+1	Row
+1	Royal Knight
+1	Royal Knight
+
+1	Royal Rumble
+
+1	Royal Rumble Ticket
+1	Royal Rumble schedule
+
+1	SOCKET FAIL!
+4	SP
+1	Sacred Tree
+
+1	Sacrifice Pet
+1	Saint Knight
+1	Sakura event
+1	Sale in progress
+
+1	Sale(%d days)
+3	Saturday
+1	Save the princess Nao.
+1	Saved
+1	Saving
+
+1	Scanners
+1	Scout Captain
+1	Scout Squad
+1	Screen Resolution
+1	Scrolls
+1	Scythe
+1	Sealed item
+
+1	Search
+
+1	Searching	
+
+1	Searching List
+1	Searching Type
+1	Security Deposit
+1	Security input
+1	See attendance status
+1	See more
+1	See more ranking info
+1	Select
+1	Select Type
+1	Select game title
+1	Select items
+1	Select one
+1	Select payment preference
+
+1	Select the ability
+1	Select the tower
+1	Selecting color
+1	Selecting pattern
+1	Selective Production
+1	Sell
+
+1	Sell item
+1	Seller : %s
+1	Send
+2	Send Gift
+3	Sender
+1	Senior Gladiator
+
+1	Sent By :
+1	Separate
+1	September
+1	Serel farm
+
+1	Serial number.
+1	Server Error
+1	Server unavailable.
+1	Server under maintenance
+1	Serverinformation
+1	Service Error
+1	Service Goods
+1	Set Advisor
+1	Set Siege Time
+1	Set all
+1	Set item ( %d / %d )
+1	Set you points.
+1	Setting
+1	Setting for Pet AI
+1	Shadow Quality
+1	Sharp Crafting
+1	Sharp Weapon Crafting Skills
+
+1	Sharp Weapon Craftsman's Certificate
+
+1	Shiny stone
+1	Shop name
+
+1	Shopping Cart
+1	Short Distance
+1	Short distance magic attacks.
+1	Short staff
+1	Short sword
+1	Shout(%)
+
+1	Show name(s)
+1	Siege Item Combination
+1	Siege NPC
+1	Siege Request
+1	Sieges
+1	Signal
+1	Silver
+
+1	Silver boost %s
+1	Sincerity
+
+1	Sio`s
+1	Size %d%%
+
+3	Skill
+
+1	Skill Blocked
+1	Skill Master
+
+1	Skill cancelled.
+1	Skill level recovery
+1	Skill: %s
+1	Skills
+2	Skills
+
+1	Slot information
+2	Social
+
+1	Social actions
+
+1	Socket Items
+1	Socket Processing Available
+1	Socket Processing Impossible
+1	Socketing
+1	Socketing Complete
+1	Sockets
+1	Sockets:
+1	Sold Out
+
+1	Solow energy cluster
+
+1	Songkran Festival
+1	Sorcerer Ranking
+1	Sorcerer Skills
+1	Sorceror weapons
+
+1	Sound Effects
+1	Spade
+2	Special
+1	Special Skill
+1	Special Skills
+1	Special effect : Off
+
+1	Special effect : On
+
+1	Special item
+1	Specialist
+1	Specialist 
+
+1	Speed : %.1f
+1	Speed decrease
+1	Spell sheets
+1	Squads assigned
+1	Squire
+1	Staff
+
+1	Stash
+1	Stat Restoration
+1	Stat point
+
+1	Stat restoration
+1	State
+2	Status
+
+1	Status of Private CP
+1	Status window
+
+1	Stock
+1	Stock or release.
+1	Stone Processing
+1	Stone Processing Skill
+1	Str
+1	Strayana
+1	Streia 
+
+1	Streia Entrance
+1	Strength
+
+1	Strength +%d
+1	Strength : %d
+1	Strength: Increased Physical Defense
+2	Strength: Increased Physical Defense.
+2	Strength: Increased Physical Defense.
+
+1	Strengthening Gate Barrier
+1	Strong Crafting
+1	Strong Weapon Crafting Skills
+
+1	Strong Weapon Craftsman's Certificate
+
+1	Subject selected
+1	Subscriptions
+2	Success
+1	Success Rate
+1	Successful event application
+1	Successfully upgraded with
+booster.
+1	Summary
+1	Summer Fruit Event
+1	Summer insect collecting event
+1	Summon Book
+1	Summoning mercenary disabled
+1	Summons
+3	Sunday
+1	Supply items
+1	Support
+1	Support Captain
+1	Support Squad
+1	Supporter
+1	Surrender Guild Battle
+1	Switch server
+1	Sword and Shield
+
+1	Sympathy: %d
+1	System
+
+1	System Error.[37]
+3	System error
+1	System error.[10]
+1	System menu
+2	System menu
+
+1	Take
+1	Take over GM position
+
+1	Taking off %s.
+1	Talk
+1	Talk.
+
+1	Target
+1	Target: A guild member
+1	Target: Enemies
+1	Target: Guild members
+1	Tarian
+1	Tarian Lakin
+1	Technical point
+1	Technical points: %d
+2	Teleport
+1	Teleport
+
+1	Teleport Book
+1	Teleport Gate
+1	Teleport failed.
+1	Teleport in progress.
+1	Teleport successful.
+1	Teleport to %s
+
+1	Teleportation cancelled.
+1	Teleports
+1	Temp. Upgrade
+
+1	Temple Knight
+1	Temple Knight
+
+1	Temple of forgetfulness 
+
+1	Testserver EU
+1	Texture Quality
+1	The Advantages of Phoenix
+
+1	The Feast of Aphrodite
+1	The Floraim's Cave
+1	The Floraim's Cave entrance
+1	The Golem's Cave entrance
+1	The Lust Trum.
+1	The Proving Ground
+1	The Quanian's Cave
+1	The Quanian's Cave entrance
+1	The Royal Rumble Application
+
+1	The Spirit Cave entrance
+1	The Tomb of Theos.
+1	The box of power
+1	The courageous adventurer
+1	The dungeon time.
+1	The greatest hero
+1	The insect collecting event
+1	The monster arrives
+1	The number of use
+1	The richest trader
+1	The title selecting window
+1	The type of course
+
+1	The type of token
+
+1	Theme
+1	Theoricus	
+1	This week
+1	Throw Away
+1	Throw Away All
+2	Thursday
+1	Time
+1	Time Completed
+1	Time Left
+1	Time left :
+1	Time left: unlimited
+1	Time remaining
+1	Time: unlimited
+1	Timed Out.
+1	Titan Ranking
+1	Titan Skills
+1	Titan weapons
+
+2	Title
+
+1	Title Background Color
+1	Title Word Color
+1	To Purchase Cash Points:
+1	To char-selection
+1	To log in screen
+
+1	Today's||Enchant increase probability
+1	Tomb Guard
+1	Tools
+1	Top Deal
+1	Total AP
+1	Total Members
+1	Total Removal of Jewels
+1	Total gold
+1	Total: %d point
+1	Totems
+1	Trade
+
+1	Trade Chat
+2	Trade armor
+1	Trade event 
+
+1	Trade event for weapons.
+1	Trade event for weapons.
+
+1	Trade in progress
+
+1	Trade successful.
+1	Trade weapon or armor
+1	Trading in progress.
+
+1	Train
+1	Trained
+1	Training successful
+1	Transaction
+1	Transaction ($)
+
+2	Transfer
+1	Transfer Gift
+1	Transfer to Guild Hall
+1	Transferable EXP: %I64d
+1	Transmutation cost: %I64d
+1	Transmutation in progress
+2	Transmute
+1	Transmute into Refining Stone
+1	Transparency
+1	Transparency %d%%
+1	Transport all
+1	Trash can
+3	Treasure Chest
+1	Treasure Chest Event
+1	Treasure Map	
+
+1	Tribe
+
+1	Trick or Treat!
+1	Trivia Valley
+2	Tuesday
+1	Tutorial	
+
+1	Tutorial
+
+2	Type
+1	Types
+1	Umlimited	
+
+1	Unable to create character.
+1	Unable to enter
+1	Unable to learn skill.
+1	Unable to lock.
+1	Unable to mount pet.
+1	Unable to reward
+1	Unable to smelt.
+1	Unable to train.
+1	Unable to upgrade
+1	Unable to use equipment.
+
+1	Unable to use skill.
+1	Unable to use skills.
+1	Unactivated Account ID.
+1	Unavailable item
+
+1	Unbreakable item
+1	Unidentified
+1	Unique Item Drop Descriptions
+1	Unit : 10,000 Gold
+
+1	Unit setting
+1	Universal
+1	Unjudged Item	
+
+3	Unknown data.
+
+1	Unknown error.
+
+1	Unknown error.[16]
+1	Unlimited
+
+1	Unlock Content
+1	Until July 19
+
+1	Up to 30 characters.
+1	Update
+1	Update via Launcher.
+1	Upgrade
+
+1	Upgrade Attack towers
+1	Upgrade Complete
+1	Upgrade Defense towers
+1	Upgrade Defense towers.
+1	Upgrade Jewels
+1	Upgrade Successful
+1	Upgrade attack tower.
+1	Upgrade available
+1	Upgrade failed!
+1	Upgrade failed. -%d decreased.
+
+1	Upgrade successful!
+1	Upgrade successful. +%d increased.
+
+1	Upgrade using Master Stone
+
+1	Upgrading
+1	Upgrading Character
+1	Usable
+1	Use
+1	Use %s Merchant
+1	Use EXP
+1	Use Info
+1	Use Sio Merchant
+1	Use a guild board
+1	Use storage
+1	User announcement
+1	User class
+
+1	User unavailable
+1	Using  coupon
+1	Using %s
+1	Using items
+
+1	Valentine's Day Event 
+
+1	Valentines Event
+1	Valid distance : %.1f
+
+1	Valley of the Moon
+3	Vanity
+1	Velocity of Light
+1	Velpist Entrance
+1	Velpist Temple
+
+1	Verifying new password
+
+1	View.
+1	Village
+
+1	Visconte
+1	Visual Distance
+1	Vital Power
+1	Vital power: %d%d
+1	Voucher
+1	Waiting
+1	Waiting.
+2	War Master
+
+1	War Time
+1	War Time(Min)
+1	War Zone :
+1	Warehouse
+
+1	Warehouse Password
+
+1	Warehouse Security Setting
+1	Warp
+1	Water
+
+1	Water spirit
+1	Weapon & Armor Trade event
+1	Weapon : Axe
+
+1	Weapon : Bow
+
+2	Weapon : Crossbow
+
+1	Weapon : Double Sword
+
+1	Weapon : Dual Sword
+
+1	Weapon : Dual sword
+
+1	Weapon : Short Sword
+
+1	Weapon : Staff
+
+1	Weapon : Sword
+
+1	Weapon : Sword and Shield
+
+2	Weapon : Wand
+
+1	Weapon : short sword.
+
+1	Weapon Character Class
+
+1	Weapon Crafting skill
+
+1	Weapon Exchange
+1	Weapon Exchange
+
+1	Weapon Items
+1	Weapon Level
+
+1	Weapon Trade
+1	Weapon Trade Event
+
+1	Weapon level
+
+1	Weapon list
+1	Weapon name
+
+1	Weapon trade denied.
+1	Weapon traded successfully.
+2	Weapons
+1	Wear consume
+1	Web billboard
+
+2	Wednesday
+1	Weekly Offers
+1	Weight
+
+1	Weight: %d
+1	Welcome to Alien!
+1	Welcome to Last Chaos!
+
+1	Welcome to Phoenix Club.
+
+1	Welcome traveler!
+1	Whisper ( ! )
+1	Whisper failed.
+1	White
+1	Win drop rate (Sound)
+1	Win experience (Sound)
+1	Win gold (Sound)
+1	Win skill (Sound)
+1	Win/ Total of War
+1	Wind
+
+1	Wind spirit
+1	Window to choose bundle
+
+1	Wish List
+2	Wishlist
+1	Witch
+1	Witch
+
+1	Withdraw
+
+1	Withdraw from Faction
+2	Withdrawal
+
+1	Wizard
+
+1	World Server
+1	Writer
+1	Writing
+
+1	Written by :
+1	Wrong message.
+1	Wrong name
+2	X O Quiz Event
+1	XP
+1	Year
+1	Yellow
+1	You choose %s.
+1	You collected %s.
+1	You failed the quest.
+
+1	You got %s gold
+
+1	You got it!!!
+
+1	You look tired.
+
+1	You need more reputation.
+
+1	You receive all rewards.
+1	You received %s.
+1	You removed [%s].
+1	You successfully withdraw money.
+1	You used other post.
+1	Your Guardian's Details
+1	Your payment : %s
+
+1	Your pet leveled up.
+1	Zelator
+1	Zone
+1	Zone
+
+1	Zoom Out	
+1	[%s] class given up.
+1	[%s] quest accepted.
+1	[%s] skill learned.
+1	[%s] traded for [%s].
+1	[%s] war declaration cancelled.
+1	[%s]'s attendance status.
+1	[%s]take item again
+2	[0~100] Insert the number
+1	[Mercenary]
+1	[Period : 1 year]
+1	[Weight penalty]
+
+1	acquired Info
+1	automatically attack it.
+1	available
+1	challenge again
+1	chevalier
+1	choose the weapon
+1	complete
+1	consumed items
+1	coupon
+1	defense +%d
+1	direction keys.
+1	etc
+1	event period: 2010.02.10 ~ 2010.02.24
+1	folding paper
+
+1	g_apply
+1	g_invite
+1	go over settlement duration
+1	gold boost %s
+1	guild point (GP)
+1	hotkeys.
+1	join the event
+1	lending period
+
+1	level limitation: %d ~%d
+
+1	list of purchased item
+1	none
+1	on standby
+1	physical, magic attack +%d
+1	plunderer
+1	point 1~25 : 500 Gold
+1	progress message (%d)
+1	requirement to learn them.
+
+1	reward
+1	reward description
+1	scenario (%d)
+1	score: %d
+1	silver boost %s
+1	stop and claim reward
+1	supplementary story (%d)
+1	them.
+1	to the Pet's level
+1	total
+1	types of chatting.
+1	unable to throw away
+
+1	used Raid zone : %s
+1	you need 200 million gold.
+1	your effort and commitment.

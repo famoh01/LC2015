@@ -1,0 +1,34 @@
+[
+ {
+  "set": "labels",
+  "idx": 27,
+  "id": 51,
+  "why": "breaks src=[] th=['\\n', '\\n']",
+  "en": "Gather\\n\\n",
+  "th": "รวบรวม\n\n"
+ },
+ {
+  "set": "labels",
+  "idx": 29,
+  "id": 54,
+  "why": "breaks src=[] th=['\\n', '\\n']",
+  "en": "Beat\\n\\n",
+  "th": "ชนะ\n\n"
+ },
+ {
+  "set": "labels",
+  "idx": 32,
+  "id": 57,
+  "why": "breaks src=[] th=['\\n', '\\n']",
+  "en": "Rescue\\n\\n",
+  "th": "ช่วยเหลือ\n\n"
+ },
+ {
+  "set": "labels",
+  "idx": 180,
+  "id": 352,
+  "why": "breaks src=['\\r\\n'] th=['\\n\\r', '\\n']",
+  "en": "%s %d number\\n\r\n",
+  "th": "%s %d จำนวน\n\r\n"
+ }
+]

@@ -1,0 +1,20 @@
+{
+ "file": "audit/LC2015/Client/Local/th/String/strClient_th.lod",
+ "sha256": "e769cc43c4c3906d9d95f80eaa452ab4defbb2ce1e14877323a6cd4b393000ff",
+ "labels": {
+  "done_rows_this_run": 2513,
+  "total_rows": 2513,
+  "unique_total": 2281,
+  "unique_translated": 2281,
+  "remaining_ids": []
+ },
+ "sentences": {
+  "done_rows_this_run": 3077,
+  "total_rows": 3077,
+  "unique_total": 3054,
+  "unique_translated": 3054,
+  "remaining_ids": []
+ },
+ "quarantined": 0,
+ "audit_fails": 0
+}

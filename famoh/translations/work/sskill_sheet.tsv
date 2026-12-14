@@ -1,0 +1,1811 @@
+0	Increase damage on next attack.\r\n
+1	Strong blade attack.
+2	Decreases attack speed.
+3	Deals a knee kick to {N} target, makes the target dizzy and decreases its attack speed.
+4	Spike an enemy with a leaping blow.
+5	A leap attack.
+6	Increase targets attack power.
+7	Attack power is increased.
+8	Deals damage to up to {N} adjacent enemies.
+9	Personal Dungeon skill.
+10	Increase hit rate for a limited duration.
+11	Hit rate is increased.
+12	Increase attack power.
+13	Increase attack hit rate.
+14	Attack hit rate is increased.
+15	Permanently increase maximum HP
+16	Increase maximum HP
+17	Permanently increase maximum MP.
+18	Increase maximum MP.
+19	Increase the chance of a critical hit.
+20	Increase movement speed.
+21	Increase attack speed.
+22	Increase melee attack damage.
+23	Decreases defense.
+24	Dealing sharp slash, decreases target's defense for {N} seconds at certain probability.
+25	Decreases attack power.
+26	Dealing sharp slash, decreases target's attack power for {N} seconds at certain probability.
+27	Increase defense of target
+28	Defense is increased.
+29	Deals damage up to {N} adjacent enemies.
+30	Increase attack and accurate rate but decrease user's defense for {N} seconds
+31	Increase attack and accurate rate but decrease user's defense
+32	Permanently increase HP regeneration rate.
+33	Controling the condition increases the max HP.
+34	Permanently increase MP.
+35	Permanently increase defense.
+36	Permanently increase the chance of deadly hits.
+37	Permanently increase movement speed.
+38	Increase HP and MP recovery while sitting.
+39	Shoots an Arrow of Light.
+40	Attack Skill
+41	Damages up to eight enemies with multiple arrows.
+42	Damages up to eight enemies adjacent to you while you're in a personal dungeon.
+43	Personal Dungeon Skill
+44	Fires a swift arrow with the power of a storm.
+45	Recover your personal Hit Points
+46	Recover Target Ally's hitpoints
+47	Recover party members hitpoints.
+48	Increases target ally's magical resistance.
+49	Magical defense is increased.
+50	Permanently increases your attack speed.
+51	Attack speed is increased.
+52	Permanently increases your hit rate.
+53	Permanently increases your rate of deadly hits.
+54	Permanently increases your mana regeneration.
+55	Removes a poison effect from target ally.
+56	Permanently increases your physical  defense.
+57	Cost {N} MP when casting, increases attack power and defense for {N} seconds, but consumes MP every second for the skill duration.
+58	Strong spinning attack that causes a bleeding effect on your enemy.
+59	Enemy HP is reduced continuously.
+60	Chance to cancel the skill that the target is currently using.
+61	Permanently increases your magical evasion.
+62	A spinning strike that has a chance to stun the target.
+63	Be in fainting condition.
+64	Permanently increases magical defense by {N}.
+65	Decreases magic attack.
+66	Dealing sharp slash, decreases target's magic attack for {N} seconds at certain probability.
+67	Permanently increases your rate of critical hits.
+68	Resurrects a dead party member.
+69	Permanently increases physical defense.
+70	Fires two powerful arrows.
+71	Shoots a bolt of energy at the target.
+72	Permanently increase magical attack power.
+73	Magical attack power is increased.
+74	Permanently increase magical defense.
+75	Magical defense is increased permanently.
+76	Permanently increase MP regeneration.
+77	Permanently increases maximum hit points
+78	Deals damage to up to {N} adjacent enemies while in a personal dungeon.
+79	Uses energy to cut through a target.
+80	Energy cuts through an opponent.
+81	Transfers hitpoints to mana.
+82	Replace MP with points from HP.
+83	Decreases targets movement speed.
+84	Movement speed is decreased.
+85	Increase target's movement speed
+86	Movement speed is increased.
+87	Reduces targets attack speed.
+88	Reduce attack speed.
+89	Strong magical strike with staff.
+90	Slow casting but powerful magical bolt.
+91	Gather the mysterious energy around you and focus it all on an opponent.
+92	Permanently decrease skill refresh time.
+93	Decreases skill recharge time.
+94	Increase your attack speed for {N} minutes.
+95	Attack speed is increased for {N} minutes.
+96	Permanently Increases Defense
+97	Physical defense is increased permanently.
+98	Increase magical attack hit rate for {N} minutes.
+99	The rate of magical hits is increased for {N} minutes.
+100	Movement speed is increased for {N} seconds.
+101	Remove bleeding effect.
+102	Remove poison effect.
+103	Remove chaos effect.
+104	Remove holding effect.
+105	HP will recover {N} over {N} seconds.
+106	MP will recover {N} over {N} seconds.
+107	Recover {N} HP instantly.
+108	HP is recovered {N} instantly.
+109	Recover {N} MP instantly.
+110	MP is recovered {N} instantly.
+111	Mana recovery(Low)
+112	Recover {N} HP and {N} MP instantly.
+113	Mana recovery(Middle{N})\r\n
+114	Mana recovery(High)\r\n
+115	Increase speed of HP recovery by {N}.
+116	Speed of HP recovery increased by {N}.
+117	Increase speed of MP recovery by {N}.
+118	Speed of MP recovery increase by {N}.
+119	Recover {N} HP for {N} minutes.
+120	{N} HP is recover for {N} minutes.
+121	Increase physical attack for short\r\nduration.
+122	Physical attack is increased.
+123	Increase physical defense for short\r\nduration.
+124	Physical defense is increased.
+125	Increase magical attack for short\r\nduration.
+126	Magical attack is increased.
+127	Increase magical defence for short\r\nduration.\r\n
+128	Magical defence is increased.
+129	Experience is increased by {N}% for {N} minutes.
+130	Skill points earned at x{N}.{N} multiplier for {N} minutes.
+131	Rate of acquired skill is increased {N}% for {N} minutes.
+132	Attack is increased {N} and magical attack is increased {N} for {N} minutes.
+133	\r\n
+134	Physical defense is increased {N} for {N} minutes.
+135	Makes {N} HP and {N} MP during {N}\r\nseconds.
+136	{N} HP and {N} MP recover for {N} seconds.
+137	A close range attack followed with a backflip.
+138	Powerful melee attack.
+139	Permanently increases physical attack.
+140	Increases physical attack
+141	A strong attack dealing damage twice to an opponent.\r\n
+142	Jump high in the air and launch two attacks on a distant enemy.
+143	Leap attack.
+144	Long range attack which poisons the enemy for {N} seconds.
+145	Increases attack speed.
+146	Stop enemy movement for {N} seconds. Chance of success increases as skill level increases.
+147	Permanently increases magical defense.
+148	Increases magical defense.
+149	Permanently increases your chance to reflect damage dealt to you, back to the opponent.
+150	Increases chance of damage reflection.
+151	A rapid attack that can only be initiated on a confused target.
+152	Target must be confused.
+153	An attack that confuses the targetted enemy.
+154	Confuse
+155	Permanently increases HP and MP regeneration rate.
+156	Increases regeneration rate.
+157	Camouflage into your surroundings, becoming invisible to your opponents.
+158	Invisible
+159	Increases hit rate.
+160	Increases the hit rate while using an axe.
+161	Permanently increases maximum hitpoints.
+162	Increases maximum hitpoints.
+163	Permanently increases physical attack while wielding twinblades
+164	Increases physical attack.
+165	Permanently increases physical defense while wielding a shield.
+166	Increase physical defense.
+167	Increases physical attack power while wielding a bow.
+168	Increases physical attack power.
+169	Permanently increases magical resistance.
+170	Increases magical resistance.
+171	Permanently increases magical attack power while wielding a staff.
+172	Increases magical attack.
+173	Increases hitpoints.
+174	Increases attack power when assassin\r\nuses dagger.
+175	Increases attack power.
+176	Sharpens your arrows to permanently increase your rate of critical hits, while using a crossbow.
+177	Increases critical rate.
+178	Increases attack range while using a crossbow.
+179	Increases attack range.
+180	Experience penalty is decreased when you die within {N} hours.
+181	Skill penalty is decreased when you die within {N} hours.
+182	This skill activates automatically, when player's HP goes under {N}%. If skill level is  {N}-{N} your defense rate will be increased. From {N}th level this skill will additionaly increase attack rate. From {N} level will increase attack speed.\r\n\r\n
+183	Deals a critical hit to the target, and decreases its attack speed at certain probability.
+184	Temporarily increases movement speed.
+185	Increases movement speed.
+186	Permanently increases long range evasion.
+187	Increases long range evasion.
+188	Damage up to three adjacent enemies in a {N} degree arc.
+189	Attack skill
+190	A loud shout that demoralizes nearby enemies, causing them to lose defense.
+191	Deals a fixed amount of damage to the target, and stuns them for a short period of time.
+192	Stun
+193	Increases dexterity.
+194	Increases nearby target's dexterity.
+195	Once wielded two-clad enemy property damage to two different water technologies.
+196	Increases target chance to cast a skill successfully.
+197	Increases skill success
+198	Grants immunity to blind.
+199	Increases physical defense.
+200	Increases physical defense of your party members for five minutes.
+201	Permanently increases your physical attack while wielding a single sword.
+202	Redirects a portion of damage from the linked party member to you.
+203	Link Damage
+204	Teleports an enemy to you.
+205	Teleport
+206	Permanently increases magical defense
+207	Shoots an arrow at the speed of light, causing the target to bleed.
+208	Bleed Affect
+209	Fire a bolt of dark silence, does not give a chance to use their skills.
+210	Silence
+211	An arrow that pierces the opponents feet, decreasing their movement speed and damages with Strong Wind attack.
+212	Decreases movement speed.
+213	Permanently increases your magical resistance.
+214	Increase magical resistance.
+215	A quick heal that recovers target ally's hitpoints.
+216	Heal
+217	Recover huge amount of target ally's hit points.
+218	Recovers Hitpoints
+219	Increases target ally's physical attack power.
+220	Increase target ally's magical attack power.
+221	Increases magical attack
+222	Permanently increases your close range evasion.
+223	Increases evasion.
+224	A fire attribute attack that hits enemies within a certain range around the specified target.
+225	Fire Attack Skill
+226	Make earth spears raise from the ground at the target opponents location damaging them greatly.
+227	Target enemy becomes startled and runs away for a short period of time.
+228	Fear
+229	Casts a cloud of darkness over the target, removing the ability to see for {N} seconds. This is a player versus player skill.
+230	Blind (PVP)
+231	Petrifies the target removing all of their current buffs. Target is petrified and cannot move.
+232	Petrify.
+233	Decreases the likelihood that the target will use a skill for a limited time
+234	Drains the targets hitpoints and adds the health to your hitpoints.
+235	Steal Hitpoints
+236	Permanently increases your maximum mana.
+237	Increase mana.
+238	Recover HP while you feign dead.
+239	Skill that allows you to feign dead. Recovers HP while the skill is being casted.
+240	Attack the target twice with your daggers.
+241	Cause the flame to launch the arrow to the enemy, causing down time for mana burning state of fire and property damage.
+242	Mana drain.
+243	Shoots an arrow that damages all opponents between you and the target.
+244	Permanently increases your long range evasion.
+245	Increase long range evasion.
+246	Increase close range evasion.
+247	Permanently increases your physical defense.
+248	Permanently increase close range evasion.
+249	Increases close range evasion.
+250	Permanently increases maximum mana.
+251	Permanently increases your movement speed.
+252	Increases the targets mana regeneration for a short period of time.
+253	Increases mana regen.
+254	Increase spell cast speed of the targeted ally.
+255	Decreases skill recharge
+256	Damages up to five enemies within five meters of the targetted enemy.
+257	A powerful flame attack.
+258	Damages up to five adjacent enemies. Decreases the enemies movement and attack speed.
+259	Decreases movement and attack speed.
+260	Three fast strikes on the target.
+261	Increases the physical attack of party members within range. The more party members, the higher the increase in attack.
+262	Fires an arrow that will poison the target.
+263	Poison.
+264	Remove all the harmful conditions on a\r\ntarget.
+265	Deals high damage to the target using a frozen arrow and slows their movement speed with water attack.
+266	Slows movement speed.
+267	Decrease all four stats of the targeted\r\nenemy.
+268	Decreases Stats
+269	A skill that can be used to inflict damage to the opponent using strong earth attack. Must be invisible to use.
+270	Stealth Attack
+271	A stealth attack on your opponent that deals a lot of damage. Can only perform this attack if you're invisible.
+272	[Event] Increase experience {N}% for {N} minutes.
+273	[Event] Double skill points for {N} minutes.
+274	[Event] Double the  item drop rate for {N} minutes.
+275	[Cash Item]Recover {N},{N} HP over {N} seconds.
+276	[Strengthen] Increases the attack power of the owner
+277	[Strengthen] Increases the attack power
+278	[Strengthen] Increases the defensive power of the owner.
+279	[Strengthen] Increases the defensive power
+280	[Strengthen] Increase Magic attack of the owner.
+281	[Strengthen] Increase Magic attack
+282	[Stengthen] Increases the magical defenisve power of the owner
+283	[Stengthen] Increases the magical defenisve power
+284	[Strengthen] Increases the max HP of the owner
+285	[Strengthen] Increases the max HP
+286	[Strengthen] Increases the max MP of the owner
+287	[Strengthen] Increases the max MP
+288	[General] Taunts enemies into fighting (Mount skill)
+289	[General] Taunts enemies into fighting
+290	[General] Improves the attack power of party members (Mount Skill)
+291	[General] Improves the attack power of party members
+292	[General] Improves the defense power of party members for a specific time
+293	[General] Improves the defense power of party members
+294	[Strengthen] Improves the Max HP and MP of the owner.
+295	[Strengthen] Improves the Max HP and MP
+296	[General] Social behavior
+297	[Genearl] Social behavior
+298	[Strengthen] The owner's attack power will be increased.
+299	[Strengthen] Increases the defensive power of the owner
+300	[Strengthen] The owner's magic power will be increased
+301	[Strengthen] Increases the magical offensive power
+302	[Strengthen]The owner's magic defense will be increased.
+303	[Strengthen]Increases the magical defensive power
+304	[Strengthen] The owner's Max HP will be increased.
+305	[Strengthen] Increase Max HP
+306	[Strengthen] The owner's Max MP will be increased.
+307	[Strengthen] Increase Max MP
+308	[General] decrease the enemy's move and attack speed for a time (Mount skill)
+309	[General] Curse enemies to decrease attack and movement speed
+310	[General] Attack enemies with a wide range flame blast around pointed enemy (Mount Skill)
+311	[General] Attack enemies with a wide range flame blast
+312	[General] Attack enemies {N}m range around poision breath (Mount skill)
+313	[General] Attack enemies with a wide range poision breath
+314	[Strengthen] Increase vital recover of pet owner (Mount skill)
+315	[Strengthen] Increase Vital recover
+316	Imbue your weapon with fire to increse the damage dealt to your opponent.
+317	Summon an earth Elemental to fight by your side.
+318	Summon
+319	Summon a fire elemental to fight by your side
+320	Deals damage to up to seven adjacent opponents while your in the personal dungeon.
+321	Personal dungeon skill
+322	Permanently increases magical attack.
+323	Permanently increases the attack of your Earth Elemental.
+324	Increases Earth Attack
+325	Permanently increases attack of the Fire elemental.
+326	Increases fire attack.
+327	Slow melee attack that calls upon the power of the wind.
+328	Summons a Water Elemental to fight by your side.
+329	Summon the Wind Elemental to fight by your side.
+330	Permanently increases the attack of your Water Elemental.
+331	Increase water attack
+332	Permanently increases the attack of your Wind Elemental.
+333	Inceases wind attack.
+334	Permanently increases your magical defense.
+335	Increase physical defense for twenty minutes.
+336	Permanently increases your maximum hitpoints.
+337	Increases maximum hitpoints
+338	Transfer your hitpoints to the targetted elementals hitpoints.
+339	Hitpoint Transfer
+340	Summons deadly ice spikes underneath the target opponent, the ice gives them frostbite decreasing their movement speed.
+341	An evocation form that uses the earth and water elements.
+342	Evocation
+343	Decreases movement speed and damages opponent. Can only perform this skill while in Earthsea evocation.
+344	Properties of water to give big damage to {N} enemies with a chance to stone. Can only perform this skill while in the Earthsea evocation.
+345	Petrify
+346	Increases attack power while in Earthsea evocation form.
+347	An evocation form that uses the fire and wind elements. Transforming the sorcerer.
+348	Call upon fire to greatly damage the opponent. can only perform this skill while in the Firestorm Evocation form.
+349	A lightning bolt with shock of the wind property damage to an enemy within {N} meters.� Can only perform this skill while in the Firestorm evocation form.
+350	Increases attack power while in Firewind evocation form.
+351	Summon a high defense Earth Elemental
+352	Summon a high defense Fire Elemental.
+353	Increase attack speed of targeted elemental for certain period of time.
+354	Summon a high defense Water Elemental.
+355	Summon a high defense Wind Elemental.
+356	Increase magic accuracy.
+357	Increase magic accuracy of targeted elemental for certain period of time.
+358	Calls down lightning on the target, damaging up to six adjacent opponents.
+359	The destruction of his body goves a big blow to the enemy by Fire Elemental.
+360	Sacrifice elemental
+361	Earth from the hands comes up and causes damage to enemies within {N}m. Hits up to {N}.
+362	Earth Elemental
+363	The Water Elemental puts the opponent in a jail of water, petrifying them and decreasing their physical defense.
+364	The Wind Elemental swiftly dives down on the target causing a gust of wind damaging up to {N} people within {N}m.
+365	Wind Elemental Attack
+366	Increase magic attack for {N} minutes
+367	Increase defense for {N} minutes
+368	Permanently increases your close range evasion
+369	Increase close range evasion
+370	Permanently increases your attack, defense and evasion.
+371	Permanently increases your physical attack while wielding two weapons.
+372	Increases your physical attack while wielding a single sword.
+373	Increaes your physical attack while wielding a bow.
+374	Permanently increases your magical attack and physical defense.
+375	Permanently increases your physical defense and attack speed.
+376	Increases physical defense and speed.
+377	Permanently increase your rate of critical hits.
+378	Make very strong attack.
+379	Make very strong magic attack to the target.
+380	Empowering the elemental's spirit, spirit's magic accuracy will be increased.
+381	Permanently increases Physical evasion
+382	improve inaccuracy rate to concertrate spirit with spirit power
+383	(charged)experienced infallible remedy
+384	(charged) Blessed Iris
+385	HP extension
+386	MP extension
+387	HP,MP extension
+388	Increases HP by a maximum of {N} and MP by a maximum of {N} for {N}minutes
+389	increases exp gain by {N}.{N}x for {N}minutes
+390	[recommended sever] increases exp gain by {N}.{N}x for {N}minutes
+391	[recommended sever] increases acquired skill by {N}.{N}x for {N}minutes
+392	[recommended sever] Recover {N} Hp and Mp slowly for {N} seconds.
+393	[recommended sever] increases physical and magical attack for {N} mins
+394	[recommended sever] increases  defense for {N} mins
+395	[recommended sever] for next monster, drop rate increase {N} times
+396	HPMP extension
+397	[mothers day event] brooch made from jasmine,recover HP{N} during {N} sec
+398	[mothers day event] brooch made from jasmine
+399	[mothers day event] jasmine flower,recover mana {N} during {N} sec
+400	[mothers day event] jasmine flower
+401	Permanently increases physical attack and magical defense.
+402	Increases physical attack and magic defense.
+403	Permanently increases magical defense and attack speed.
+404	Increases magical defense and attack speed.
+405	Permanently increases your physical attack.
+406	Permanently increases maximum hitpoints and mana through the study of magic.
+407	Increases hitpoints and mana.
+408	Increases hitpoints and mana through the study of magic.
+409	Permanently increases movement speed by using the wind to your advantage.
+410	Increases movement speed
+411	Permanently increases your physical attack while wielding a crossbow.
+412	Permanently increases attack speed
+413	Permanently increases the physical attack and magical attack of your elementals.
+414	Increases physical attack and magic attack of elemental
+415	Increases your physical attack and physical defense while wielding a bow.
+416	Increases physical attack and defense
+417	Permanently increases your maximum  hitpoints and mana.
+418	Increases hitpoints and mana
+419	[buddhism event] increase rate of physical , magic attack about {N}%   during {N} mins
+420	[buddhism event] increase rate of exp about {N}%   during {N} mins
+421	[Summer event Item] Experience acquirance rate increases {N}.{N} times for {N} minutes after taking the watermelon (in the event of using another material for Increasing Power,it is impossible to acquire  over {N}%_)
+422	[Summer event Item] Experience acquirance rate increases {N}.{N} times for {N} minutes after taking the watermelon
+423	increase exp {N}.{N} times (in the event of using another material for Increasing Power,it is impossible to acquire  over {N}%_
+424	improve magical defensive
+425	[Full Moon Event] Increase Attack Speed and Movement Speed. Can also be used to make Full Moon Cakes.
+426	increasing Attack power & defence power & attack speed by anger\r\n
+427	increasing Attack power & defence power & attack speed by anger
+428	decrease speed by curse of dark wraith\r\n
+429	decrease speed by curse of dark wraith
+430	due to nightmare of nivas,the staus will be dark and silent\r\n
+431	due to nightmare of nivas,the staus will be dark and silent
+432	due to attacking from stuntoucing of acrich, it will faint temporary   \r\n
+433	due to attacking from stuntoucing of acrich, it will faint temporary
+434	Deals damage to the target from a distance, and causes bleeding for twenty seconds.
+435	Bleed
+436	A percentage of damage is reflected back at the attacker. The percentage reflected increases as the skill level increases.
+437	Reflects Damage
+438	You rush at the target at an incredible speed and stun them.
+439	Provokes up to six enemies adjacent to you. Lowers their physical defense by raises their physical attack.
+440	Increases physical attack, lowers enemy physical defense
+441	Shoots multiple arrows that will paralyze up to five adjacent opponents, for a short period of time.
+442	Paralyze
+443	Puts the target in a state of dismay, increasing the damage taken the next time the target is attacked.
+444	Increases damage taken
+445	Summons a chaos nova that deals damage to nine adjacent targets. The chaos nova raises the attack of all target that are hit.
+446	Increases attack
+447	Summons a fog that may cause the target and up to four adjacent enemies to fall asleep.
+448	Sleep
+449	Causes the target opponent to lose interest in attacking you for a short time. This skill has no affect against players.
+450	Distract
+451	Temporarily increases your physical attack, but decreases your defense. You are unable to move for the duration of the skill.
+452	Increases physical attack and decreases physical defense
+453	Using your mana as a barrier for your elementals hitpoints. When your elemental takes damage, the damage is shared between the elemental and your mana pool.
+454	Protects elementals
+455	Increases the duration of the next buff received by a target ally.
+456	Increases the duration of the next buff received
+457	Special poision, damage for {N} seconds
+458	Special poison, damage for {N} seconds
+459	obstruct the field of vision by darkness
+460	[Love Event]  Increases physical and magic attack by {N}% for a {N} minute duration. (cannot be stacked with other chocolate)
+461	[Cash Item] Increases Hit Rate {N}% for {N} hour. The effect can not be overlapped.
+462	[Cash Item] Increases Evade Rate {N}% for {N} hour. The effect can not be overlapped.
+463	feel fizzy by Illudeteirun
+464	feel dizzy by Illudeteirun
+465	HP is taken away by Illudeteirun for some time.
+466	HP is taken away by Illudeteirun for some time
+467	damaged by acidity poison of dark dragon
+468	Feast of Aphrodite Reward
+469	Increase Movement Speed for {N} Minutes
+470	Increases Strength by {N} for {N} minutes
+471	Increases Dexterity by {N} for {N} minutes
+472	Increases Intelligence by {N} for {N} minutes
+473	Increases Constitution by {N} for {N} minutes
+474	Feast of Aphrodite Reward.
+475	x{N} Damage while hunting monsters for {N} minutes
+476	[Platinum Cash Item] Increases Attack and Movement Speed for {N} hour.
+477	[Cash Item] Increases skill point gain by {N}% for {N} hour.
+478	[Platinum Cash Item] Increases Skill Points earned by {N}% for {N} hour.
+479	[Cash Item] Increases Item drop x{N} with {N}% chance, and Gold drop x{N} with {N}% chance.
+480	[Cash Item] increases health recovery +{N} during {N} hour. (It can be usable after {N} hours)
+481	[Cash Item] Increases mana recovery +{N} during {N} hour. (It can be usable after {N} hours)
+482	[Charged] cannot be damaged or attacked during {N} sec.
+483	+{N} to Physical and Magical Attack, +{N} to Physical Defense fro {N} minutes
+484	+{N} to Physical and Magical Attack, +{N} to Physical Defense for {N} minutes
+485	+{N}% SP & EXP (Cannot exceed more than {N}% with other items)
+486	You can use the option of Guild notice.(Guild master only)
+487	You can use the option of Guild notice.
+488	You can expand the maximum number of guild members.
+489	Expand the number of guild members.
+490	[Guardian Tower] decreased attack and movement speed or cannot move due to ice tornado of Rafas
+491	[Guardian Tower] decreased offence and hit point or ability due to curse of Ratild
+492	[Guardian Tower]cannnot be recovered HP and MP or decrease HP and MP within the effects
+493	can enter other disposition town (below {N} lv Unavailable)
+494	can enteer other disposition town (below {N} lv. Unavailable)
+495	{N} guards will help you {N} sec (Hunter only)
+496	{N} guards will help you {N} sec. (Hunter only)
+497	Decrease target's ability for {N} sec
+498	 Decrease target's ability for {N} sec
+499	decrease target's ability for {N} sec.
+500	Next damage will be increased {N}%
+501	[Event] increase all defenses by {N} for {N} mins
+502	[Event] increase all attack by {N} for {N} mins
+503	[Event] recover HP and MP by {N}% instantly
+504	[Event] can earn double exp for {N} mins
+505	[Event] Could get educational rate {N}.{N}X during {N} min
+506	[Event] Could get double educational rate during {N} min
+507	(Appareled players will be able to go to town of different type with undercover (unable to get apparel more than level {N})
+508	[Apparel] Voucher of peace, apparaled players will be able to go to town of different type with undercover (unable to get apparel more than level {N})
+509	You can not be attacked.
+510	[Halloween Candy]It's terrible. Decrease {N}% MaxHP. Decrease {N}% movement speed for {N} mins.\t\t\t\r\n
+511	[Halloween Candy]It's terrible. Decrease {N}% MaxHP. Decrease {N}% movement speed for {N} mins.\t\t\t
+512	[Halloween Candy]It's bad. Decrease {N}% movement speed for {N} mins.\t\t\t\r\n
+513	[Halloween Candy]It's bad. Decrease {N}% movement speed for {N} mins.\t\t\t
+514	[Halloween Candy]It's O.K.  Increase {N}% movement speed for {N} mins.\t\t\t\r\n
+515	[Halloween Candy]It's O.K.  Increase {N}% movement speed for {N} mins.\t\t\t
+516	[Halloween Candy]It's surprisingly good! Increase {N}% Max HP for {N} mins.\t\t\t\r\n
+517	[Halloween Candy]It's surprisingly good! Increase {N}% Max HP for {N} mins.\t\t\t
+518	[Halloween Candy]It's heavenly! Increase {N}% MaxHP. Increase {N}% movement speed for {N} mins.\t\t\t\r\n
+519	[Halloween Candy]It's heavenly! Increase {N}% MaxHP. Increase {N}% movement speed for {N} mins.\t\t\t
+520	Poison damage from Ancient Screaming Mummy. {N} Sec.
+521	Poison damage from Ancient screaming mummy. {N} sec
+522	Cannot use any skills while Silenced.
+523	Cannot use any skills
+524	Bleed Badly from Rotten Bandages. {N} Sec.
+525	Bleed badly from Rotten bandages. {N} sec
+526	Stunned by Stone Shield. {N} Sec.
+527	Stunned for {N} seconds
+528	Cannot move from Dark Arrow of Anubis. {N} Sec.
+529	Turned to Stone. {N} Sec.
+530	Turned to stone {N} sec
+531	Dizziness Slows you. {N} Sec.
+532	Slowed for {N} sec
+533	{N} times Drop Rate for {N} minutes.\r\n
+534	{N} times Drop Rate for {N} minutes.
+535	When 'Holiday Cheer' disappears, you will receive the Holiday Blessings. (continues for {N} hour)\r\n
+536	When 'Holiday Cheer' disappears, you will receive the Holiday Blessings. (continues for {N} hour)
+537	Christmas gift box is on its way to you. (Only where the box can be summoned up)\r\n
+538	Christmas gift box is on its way to you. (Only where the box can be summoned up)
+539	Increase attack power, defense power, and stat points by {N}%.\r\n
+540	Increase attack power, defense power, and stat points by {N}%.
+541	Cannot receive Sunrise Buff at this moment.\r\n
+542	Cannot receive Sunrise Buff at this moment.
+543	[Monster] Movement prevented by cobweb
+544	[Monster] Cobweb prevents movement
+545	[Monster] All stats decreased
+546	[Monster] decreased all stats by polluted mud
+547	[Monster] Cannot cast spells.
+548	[Monster] cannot cast all spells
+549	[Monster] Sleep, character unable to attack.
+550	[Monster] sleep by powder
+551	[Monster] Stunned
+552	[Monster] stunned by butting of Otuu
+553	[Monster] Decreased hit rate and damage.
+554	[Monster]Poisoned by Mentis decreased hit rate and damaged of times
+555	[Monster] Poisoned
+556	[Monster] be poisonied by the mist
+557	[Monster] Character is dizzied by mushroom
+558	[Monster] feels dizzy by mushroom's fragrance
+559	[Monster] Darkness, and decreased attack speed
+560	[Monster] feels darkness and decreased attack speed
+561	[Monster] Remove all curses and heals on a target
+562	[Monster] Remove all curse and heal on a target
+563	[Cash Item] Increases Movement Speed for {N} seconds.
+564	[Cash Item] Raises physical attack +{N}, magic attack +{N}, and defense +{N} for {N} hour. (It can not be overlapped with any of attack and defense potion)
+565	[Cash Item] Increases Strength by {N} for {N} hour.
+566	[Cash Item] Increases Dexterity by {N} for {N} hour.
+567	[Cash Item] Increases Constitution by {N} for {N} hour.
+568	[Cash Item] Increases Intelligence by {N} for {N} hour.
+569	[Cash Item] +{N}% chance to do double damage on each attack for {N} hour.
+570	All dual class are poisoned by curse of Strayana
+571	[Charged]  This vaccine protects from the rain of strayana (One day)
+572	[Charged] with the power to prevent curse of Strayana ({N} day)
+573	Increase attack hit rate permanently
+574	A high jump with a vertical chopping down motion injuring enemies in a very short time.
+575	Spike an enemy by high jump
+576	[Phoenix Advantage] Increase Physical, Magical Attack Power, and Physical Defense Power.\r\n
+577	[Phoenix Advantage] Increase Physical, Magical Attack Power, and Physical Defense Power.
+578	increase targets attack power
+579	Increase attack hit permanently
+580	Permanently Increase maximum HP
+581	Increase movement speed
+582	[Cash Item] Boosts the chance for an EXP, SP or drop rate every kill for {N} hour.
+583	Icnrease Max HP permanently
+584	Increase Max HP permanently
+585	Permanently increase the chance of critical hits
+586	Permanently increases magical defense by {N}
+587	Permanently increases your magical evasion
+588	Permanently Increase defense
+589	Permanently increase defense
+590	A spinning strike that has a chance to stun the target
+591	Be in a fainting condition
+592	Decrease critical hit rate
+593	Defense decreases.
+594	Decreases target's defense for {N} seconds with a sharp slash.
+595	[Cash Item] Sets maximum limit of EXP gain for {N} hour.
+596	Attack power decreases.
+597	Decreases target's attack power for {N} seconds with a sharp slash.
+598	The decline of the light properties at the same time decrease the enemy's magic defense.
+599	Magical defense Decrease.
+600	Permanently increase MP regneration
+601	Permanently increase MP regeneration
+602	Increase spell cast speed of the targeted ally
+603	Permanently increases your rate of critical hits
+604	Permanently icnreases your rate of critical hits
+605	Permanently increases physical attack
+606	Summons deadly ice spikes underneath the target opponent using water, the ice gives them frostbite decreasing their movement speed
+607	Decreases movement speed
+608	Transfer your hitpoints to the targetted elementals hitpoints
+609	Permanently increases your hit rate
+610	Permanently increases your rate of deadly hits
+611	Permanently increases physical defense
+612	Permanently increases your mana regeneration
+613	Increases target ally's magical resistance
+614	Magical defense is increased
+615	Recover party members hitpoints
+616	Removes a poison effect from target ally
+617	Unrestricted exp potion
+618	[Cash Item] Increases equipments defense by {N}%.
+619	Increases rate of critical attacks
+620	Next monster will have double damage done to it. Must be the killing blow
+621	Double damage to next monster
+622	Ensnares enemies for {N} seconds.
+623	Ensnares enemies for {N} seconds
+624	[Cash Item] Increases magic defense by {N}%.
+625	[Only for Ichi ] Ichi strikes hard with the truncheon.\r\n
+626	[Only for Ichi] Ichi strikes hard with the truncheon.
+627	Decreasing hungerness\r\n
+628	Decreasing hungerness
+629	Recovers HP\r\n
+630	Recovers HP
+631	Recovers MP\r\n
+632	Recovers MP
+633	Recovers Sincerity\r\n
+634	Recovers Sincerity
+635	[Only for Scra-Chi]Attack the opponent three times swiftly by swinging the truncheon.\r\n
+636	[Only for Scra-Chi]Attack the opponent three times swiftly by swinging the truncheon.
+637	[Only for Ichi]Decreasing the opponents moving, offense speeds and accuracy rate by putting them in a dizzy sate, giving Shocking blow.\r\n
+638	[Only for Ichi]Decreasing the opponents moving, offense speeds and accuracy rate by putting them in a dizzy sate, giving Shocking blow.
+639	[Only for Scra-Chi]Make all the stones around the opponents to pass out by giving damages with the stones gathered up and stuns enemy.\r\n
+640	[Only for Scra-Chi]Make all the stones around the opponents to pass out by giving damages with the stones gathered up.
+641	Able to see a shadow boss at Strayana
+642	[Cash Item]Increase strength by {N} for a certain period of time
+643	[Cash Item]Increase dexterity by {N} for a certain period of time
+644	[Cash Item]Increase constitution by {N} for a certain period of time
+645	[Cash Item]Increase wisdom by {N} for a certain period of time
+646	[Cash Item]to increase magical attack power by {N} for one hour
+647	Soul axe attack that causes bleeding effect for {N} sec.
+648	Two rapid strikes on a target
+649	Shoots a soul arrow that will paralyze opponents for a short period of time
+650	Make earth spears rise from the ground at target opponents location causing great damage
+651	Attack which poisons the enemy
+652	Calls down lightning on the target, damaging up to six adjacent opponents. Must be in Firewind Form.
+653	[Monster] Dizzied by Ranger Quanian headbutt
+654	[Monster] Bleeding from Steel Nail Quanian scratch
+655	[Monster] Poisoned by Assassin Quanian
+656	[Monster] Pinned by Poacher Quanian
+657	[Monster] Blinded and Silenced by Archmage Quanians water spell
+658	[Monster] Pertified and slowed by Patriarch Botis douse attack
+659	[Monster] Damaged critically by Scissorfist stab
+660	[Monster] Dizzied by Flail Iron Hammer shock attack
+661	[Monster] Poisoned and Bleeding from Red-Eyed Golems poison cloud
+662	[Monster] Frozen and Stats Decresed Temporarily by Cruel Golems freeze attack
+663	[Monster] Attack Speed Decreased by Nail of Hell
+664	[Monster] Stunned and Bleeding from Fluton flamethrower attack
+665	[Phoenix] After using, you can select your starting point. (Cool time: {N} minutes)
+666	Unable to reuse Velocity of Light
+667	Goblin increases Strenghth/Dexterity/Constitution stat for {N} sec.
+668	Blooded by rotten blade
+669	Dizzied by kick of Harpy
+670	Pinned temporarily by a hammer of Goblin
+671	Decreases Attack speed and Movement speed. Indeed, unable to use any skill
+672	Decreases the recovery speed and poisoned by decayed blade
+673	Decreases defense
+674	Bloodsucking
+675	Decreases hit rate
+676	Decreases {N} kinds of ability and dizzied
+677	Bleeding
+678	Makes a target dizzy
+679	Pinned by chasing ball of Chroshel
+680	shorten casting time by uppercut
+681	The skill to strike on a target by two swords simultaneously
+682	The skill to strike on a target by a left-hand shield
+683	The skill to deal damage to an opponent by ball-shaped fire energy
+684	The skill to burn an opponent and then deal damage to it for a while
+685	Burn an opponent and then deal damage to it for a while
+686	The skill to deal damage to an opponent by ball-shaped fire energy for a while
+687	Critical hit rate increases sharply once
+688	Shoots blue arrow to deceive an opponent
+689	Decreases damage dealt for a while
+690	Treats a disease of the target
+691	Cures a curse of the target
+692	Hand of darkness through crack of darkness does a deal of damage with Earth properties.\r\n\r\n
+693	Summons ancient weapon through magic barrier
+694	Attack power is increased
+695	Range skill to roundly chop opponents up to {N} \r\n
+696	Temporarily increases max MP of party members (It needs some materials for using this skill)\r\n
+697	Temporarily increases max HP of party members (It needs some materials for using this skill)
+698	Maximizes attack, but decreases movement speed.\r\n
+699	Temporarily increases accuracy rate of party members by Aurora of Accoaracy of Royal Knight (It needs some materials for using this skill)\r\n
+700	Maximizes defence, but decreases movement speed.\r\n
+701	Wind elemental offence to deal damage to an oppenent by wind storm\r\n
+702	Water elemental offence to deal damage to an oppenent by Ice ball\r\n
+703	Seed of Agony curses an oppenent and temporarily makes HP decrease.\r\n
+704	Range skill to deal damage to round oppenents by Dark Smog using Dark properties.\r\n
+705	Deadly hits on a weak point of an oppenet\r\n
+706	This target is stunned.
+707	Shoots an critical arrow and makes the opponent stun for {N} seconds at certain probability.
+708	Critically hits on a weak point of an oppenent\r\n
+709	Recovers almost HP of the target\r\n
+710	Recovers almost HP of all of party members\r\n
+711	Temporarily increases Magical Defense of party members with water power. (It needs some materials for using this skill)\r\n
+712	Deals critical damage to an oppenets by the fall of a meteorite\r\n
+713	Temporarily increases Movement speed of party member by wind power\r\n(It needs some materials for using this skill)
+714	Increases the offence of spirits by concentration of summoner\r\n
+715	Temporarily increases Attack speed of party member by wind power(It needs some materials for using this skill)\r\n
+716	Temporarily increases physical defence of party member by Aurora of defence of Temple Knight(It needs some materials for using this skill)\r\n
+717	Hits the gound and splashes it, then deal damages to around targets and make them bleeding
+718	Continous firing with arrow, the deal damages to around targets
+719	Make around targets sturn and damaged while of circling them
+720	Deals a critical damage to around three targets and makes them silence
+721	Concentrates only one target and make it unmovable
+722	Make around three targets poisoned critically
+723	[Elizabeth's Enhancement] XP, \r\nSP, Physical attack and       \r\nMagical attack +{N}%
+724	[Accept Elizabeth's Enhancement] XP, SP, Physical attack and Magical attack +{N}%
+725	Craftsman certificate
+726	Accurate armor craftsman certificate
+727	Fancy armor craftsman certificate
+728	Sharp Weapon craftsman certificate
+729	Strong weapon craftsman certificate
+730	Material craftsman certificate
+731	Target continuously takes damage.  Soul attack can then be used.
+732	Drain a target's soul
+733	Drain a target's soul.
+734	[Soul attack:{N}] Detonate a drained soul to damage target.
+735	Instantly increase attack power.
+736	Drain soul instantly from designated target and enemies nearby. You can use soul skills by using the drained soul. [Drain soul: {N}Lv, {N} Maximum ~ {N}Lv {N} Maximum]
+737	Drain souls from your target and the surrounding enemies.
+738	[Soul Attack:{N}] Detonate drained soul and confuse up to {N} targets.
+739	Create an uncontrollable confusion
+740	Create an uncontrollable confusion.
+741	Create an uncontrollabe confusion.
+742	[Soul Attack: {N}] Hold down maximum of {N} enemies around the target, disable them from moving.
+743	Unable to move due to hold status.
+744	Permanetly increases Strength.
+745	Permanently increase Strength.
+746	Attack with a downward stroke ({N} minute cooldown).
+747	Attack with a downward stroke.
+748	[Soul attack:{N}] Detonate drained soul and knock back an enemy.
+749	This is an attack to a single target attribute of the strong dark aura filled with the devil.
+750	increase regeneration of HP and MP.
+751	Warp.
+752	Traps your opponent in a dark net.  Your opponent cannot move or attack but also cannot be attacked.
+753	Freezes your enemy.  Target cannot move, attack, or be attacked.
+754	Increase attack speed by decreasing movement speed.
+755	The property to launch a black sphere with a dark attack damaging surrounding enemies.
+756	Causes bleed damage and can stun the target and surrounding enemies.
+757	Causes damage to target and reduces attack speed of target and surrounding enemies.
+758	Decrease attack speed.
+759	Does damage to target and surrounding enemies.
+760	Constant poison Attack
+761	Damage target and restore HP in an amount equal to the amount of damage done.
+762	Damage target and restore HP.
+763	Increase critical chance.
+764	Increases deadly chance\r\n
+765	Increases deadly chance
+766	Attack by increased concentration (cool time : {N} minutes)\r\n
+767	Attack by increased concentration (cool time : {N} minutes)
+768	Permanently increase Constitution\r\n
+769	Permanently increase Constitution
+770	Attack with down strike (cool time : {N} minutes)\r\n
+771	Attack with down strike (cool time : {N} minutes)
+772	Increases crit chance \r\n
+773	Increases crit chance
+774	aggressive pose to monster, hate value will be increased (cool time : {N} minute)\r\n
+775	aggressive pose to monster, hate value will be increased (cool time : {N} minute)
+776	quickly hit by Kick (Cool time: {N}minutes)\r\n
+777	quickly hit by Kick (Cool time: {N}minutes)
+778	Increase attack power by Dual sword\r\n
+779	Increase attack power by Dual sword
+780	quickly hit with  Kick (Cool time: {N}minutes)\r\n
+781	quickly hit with Kick (Cool time: {N}minutes)
+782	Permanently increase Strength\r\n
+783	Permanently increase Strength
+784	Increase attack power\r\n
+785	Increase attack power
+786	Descend upon the enemy  (Cool time : {N} minute)\r\n
+787	Descend upon the enemy  (Cool time : {N}minute)
+788	For a short period of times gives you the chance to do greatly increased damage with every hit.
+789	increases accuracy rate(Cool time : {N} minutes)\r\n
+790	increases accuracy rate(Cool time : {N} minutes)
+791	Permanently increase Dexterity\r\n
+792	Permanently increase Dexterity
+793	increase attack speed instantly(Cool time : {N} minutes) \r\n
+794	increase attack speed instantly(Cool time : {N} minutes)
+795	Permanently increase Intelligence\r\n
+796	Permanently increase Intelligence
+797	A high-speed Storm Bolt from the power of a strong wind.\r\n
+798	Fast heal to target\r\n
+799	Recover huge amount of target ally's hit points.\r\n
+800	Magical attack power is increased.\r\n
+801	Quickly recover a large amount of mana (cool time : {N} seconds).\r\n
+802	Quickly recover a large amount of mana (cool time : {N} seconds).
+803	Permanently increase Intellegence\r\n
+804	Permanently increase Intellegence
+805	Attack with Darkness arrow by dark force (cool time : {N} minutes)\r\n
+806	Shadow Bolt attacks the enemies Collect the property of dark energy. (cool time : {N} minutes)
+807	Increase Scythe attack power\r\n
+808	Increase Scythe attack power
+809	Summon Ice pillar on Earthsea Evocation(cool time {N} minute)\r\n
+810	Summon Ice pillar on Earthsea Evocation(cool time {N} minute)
+811	Summon Fire pillar on Firewind Evocation(cool time {N} minute)\r\n
+812	Summon Fire pillar on Firewind Evocation(cool time {N} minute)
+813	Increase Fallarm attack power\r\n
+814	Increase Fallarm attack power
+815	Summon Stone pillar on Earth Elemental(cool time {N} minute)\r\n
+816	Summon Stone pillar on Earth Elemental(cool time {N} minute)
+817	Summon Thunder (cool time {N} minute)\r\n
+818	Summon Thunder (cool time {N} minute)
+819	Increases crit chance\r\n
+820	increase physical and magic defense\r\n
+821	Increase magic power\r\n
+822	increase movement speed\r\n
+823	cannot move by birdlime\r\n
+824	cannot move by birdlime
+825	decreased damage by {N}%\r\n
+826	decreased damage by {N}%
+827	increase attack power instantly\r\n
+828	increase attack power instantly
+829	decrease HP by poison\r\n
+830	decrease HP by poison
+831	decrease HP constantly\r\n
+832	decrease HP constantly
+833	cannot move by hold attack \r\n
+834	cannot move by hold attack
+835	decrease all defense by {N}%.\r\n
+836	decrease all defense by {N}%.
+837	decrease attack power\r\n
+838	decrease attack power
+839	Increase defense instantly\r\n
+840	Increase defense instantly
+841	Enemies` attack power will be decreased if they come near the player
+842	Enemies` defense power will be decreased, if they come around the player
+843	Our troops` magical crt. rate will be increased, if they come around the player
+844	Increase attack power instantly\r\n
+845	Increase attack power instantly
+846	Stunned
+847	become lost in wild fancies\r\n
+848	become lost in wild fancies
+849	has a chance to stun the target.\r\n
+850	has a chance to stun the target.
+851	increase defense instantly\r\n
+852	increase defense instantly
+853	Target is petrified\r\n
+854	Target is petrified
+855	Make very strong range attack.
+856	Make very strong range magic attack.
+857	increase attack speed by {N}%.\r\n
+858	[Item Skill]Increase attack speed by {N}%.
+859	increase {N} points of Strength, Dexterity and Constitution. \r\n
+860	[Item Skill]increase {N} points of Strength, Dexterity and Constitution.
+861	increase hit chance by {N} points. \r\n
+862	[Item Skill] increase hit chance by {N} points.
+863	take a serious damage\r\n
+864	[Item Skill]take  serious damage
+865	double damage to target on next attack\r\n
+866	[Item Skill]double damage to target on next attack
+867	decrease physical defense to taget for {N}sec. \r\n
+868	[Item Skill]decrease physical defense to taget for {N}sec.
+869	cause double damage to target. \r\n
+870	[Item Skill]cause double damage to target.
+871	deadly attack to target by Graceful arrow\r\n
+872	[Item Skill] deadly attack to target by Graceful arrow
+873	decrease evasion against physical attack to target by Curse. \r\n
+874	[Item Skill] decrease evasion against physical attack to target by Curse.
+875	critical attack to target by magic arrow\r\n
+876	[Item Skill] critical attack to target by magic arrow
+877	decrease magic defense to target \r\n
+878	[Item Skill] decrease magic defense to target
+879	strong attack to target\r\n
+880	[Item Skill] strong attack to target
+881	decrease evasion against physical attack to target by curse for {N} sec. \r\n
+882	attack target and prevent casting spells.\r\n
+883	[Item Skill] attack target and prevent casting spells.
+884	 take damages by increasing Crossbow power \r\n
+885	[Item Skill] take damages by increasing Crossbow power
+886	put a sleep {N} sec. randomly.\r\n
+887	[Item Skill] put a sleep deeply
+888	increase self magic defense instantly for {N}sec.\r\n
+889	[Item Skill] increase self magic defense instantly
+890	take a double critical damage to target\r\n
+891	[Item Skill] take a double critical damage to target
+892	strong attack and root target for {N} sec. \r\n
+893	[Item Skill]strong attack and root target for {N} sec.
+894	Earthsea only : root to target for {N} sec. \r\n
+895	[Item Skill]Earthsea only : root to target for {N} sec.
+896	Firewind only: deadly attack and decreas physical defense to target {N}sec. \r\n
+897	[Item Skill]Firewind only: deadly attack and decreas physical defense to target {N}sec.
+898	Recovery {N}% of HP ({N}% success rate)\r\n
+899	[Item Skill] Recover {N}% of HP ({N}% success rate)
+900	increase magic power by {N}% during Night Time ({N}:{N}~{N}:{N}).\r\n
+901	Increases HP by {N}%\r\n
+902	[Item Skill]Increases HP by {N}%
+903	Increase HP recuperative power for {N}sec.\r\n
+904	[Item Skill]Increase HP recuperative power for {N}sec.
+905	Increase self magic Evasion for {N}min. \r\n
+906	[Item Skill]Increase self magic Evasion for {N}min.
+907	decrease Magical resistance of target for {N} min. \r\n
+908	[Item Skill] decrease Magical resistance of target for {N} min.
+909	reduce some damages against close range physical attack for {N} min. \r\n
+910	[Item Skill] reduce some damages against close range physical attack for {N} min.
+911	increase critical and deadly hit rate by {N}%\r\n
+912	[Item Skill] increase critical and deadly hit rate by {N}%
+913	increase attack power of party members for {N}min. \r\n
+914	[Item Skill]increase attack power of party members for {N}min.
+915	Increase Strength and Dexterity of party members by {N}% for {N}min. \r\n
+916	[Item Skill]Increase Strength and Dexterity of party members by {N}% for {N}min.
+917	Increase critical and deadly hit rate of party members for {N}min. \r\n
+918	[Item Skill]Increase critical and deadly hit rate of party members for {N}min.
+919	Increase HP and MP regeneration of party members for {N} min. \r\n
+920	[Item Skill]Increase HP and MP regeneration of party members for {N} min.
+921	Remove debuffs on party members randomly. \r\n
+922	[Item Skill]Remove debuffs on party members randomly.
+923	Increase self attack speed for {N}min. \r\n
+924	[Item Skill]Increase self attack speed for {N}min.
+925	increase evasion of party members for {N}min. \r\n
+926	[Item Skill]increase evasion of party members for {N}min.
+927	Increase Intellegence and Constitution of party members by {N}points for {N}min. \r\n
+928	[Item Skill]Increase Intellegence and Constitution of party members by {N}points for {N}min.
+929	Increase attack speed of party members for {N}min. \r\n
+930	[Item Skill]Increase attack speed of party members for {N}min.
+931	Decrease Magical resistance of target for {N} min. \r\n
+932	[Item Skill]Decrease Magical resistance of target for {N} min.
+933	Decrease skill hit rate of target for {N} min. \r\n
+934	[Item Skill]Decrease skill hit rate of target for {N} min.
+935	Increases magic attack power.\r\n
+936	[Item Skill]Increases magic attack power.
+937	Decrease physical defense to target\r\n
+938	[Item Skill] Decrease physical defense to target
+939	Decrease movement speed to target\r\n
+940	[Item Skill]Decrease movement speed to target
+941	Recover HP {N}% \r\n
+942	[Item Skill]Recover HP {N}%
+943	Increase self critical chance \r\n
+944	[Item Skill]Increase self critical chance
+945	Increase defense \r\n
+946	[Item Skill]Increase defense
+947	Increase self attack speed\r\n
+948	[Item Skill]Increase self attack speed
+949	Increase movement speed\r\n
+950	[Item Skill]Increase movement speed
+951	Increase self critical chance.\r\n
+952	[Item Skill]Increase self critical chance.
+953	Increase self deadly chance.\r\n
+954	[Item Skill]Increase self deadly chance.
+955	Permanently increases health
+956	sleep
+957	poison
+958	blind
+959	Decrease movement
+960	Decrease defense
+961	Decrease health
+962	Decrease attack
+963	Decrease attack speed
+964	Scratch an opponent with his paw
+965	Poison an opponent
+966	Increase defense
+967	Increase recovery speed of his owner HP and MP by AI target
+968	Block opponent skills
+969	Make bleeding
+970	Decrease Accuracy rate
+971	Increase Attack\r\n
+972	Increase Attack
+973	Increase hit rate and evasion of his owner by AI target\r\n
+974	Increase hit rate and evasion of his owner by AI target
+975	Make opponent blind
+976	cure hunger by game gold
+977	cure HP by game gold
+978	Make opponents stun
+979	Fatal blow
+980	Increase attack and defense
+981	Increase HP and MP of owner by spending game gold
+982	paralyze
+983	[Cash Item] Sets maximum limit of SP gain for {N} hour.
+984	Concentrates for a while to increase the critical hit rate.\r\n
+985	Concentrates for a while to increase the critical hit rate.
+986	Increases the owner's max HP for a while and increase the rate of very strong attack. (You may set this skill as part of your pet's AI)\r\n
+987	Increases the owner's max HP for a while and increase the rate of very strong attack.
+988	Injures the target by swinging the club and freezes the target's movement by certain probability.\r\n
+989	Injures the target by swinging the club and freezes the target's movement by certain probability.
+990	Pay Gold to make your pet a little less hungry.
+991	Pay Gold to heal your pet.\r\n
+992	Pay Gold to heal your pet.
+993	Enhances the sensation to increase your physical defense and evasion for a while.\r\n
+994	Enhances the sensation to increase your physical defense and evasion for a while.
+995	Increases the owner's max MP for a while and recovers the MP. (You may set this skill as part of your pet's AI)\r\n
+996	Increases the owner's max MP for a while and recovers the MP.
+997	The physical defense and evasion for the cursed target will decrease for a while.\r\n
+998	The physical defense and evasion for the cursed target will decrease for a while
+999	Jump highly and attack to head of enemy
+1000	Scratch an opponent with his paw.
+1001	The pet can get strong attack power.
+1002	The pet cheer it's owner. And the owner's speed of attack and movement. (has to target to it's owner)
+1003	The pet cheer it's owner. And the owner's speed of attack and movement.
+1004	cure HP by game gold\r\n
+1005	knock the enemy back and deprive the enemy's senses
+1006	increase attach speed by wind force
+1007	Increase blocking rate against opponents attack. (has to target to it's owner)
+1008	Make around opponents not utilize theirs Mana and spread diseases.
+1009	Teleport to a head of opponent and attack critically.
+1010	Teleport to a head of opponent and attack critically
+1011	Attack around opponents and make them not move for a while
+1012	Increase attack and attack speed
+1013	Increase owner's Dexterity and hit rate
+1014	Steal some HP of one targeted opponent
+1015	Decrease hit rate and four kinds of stat temporarily
+1016	Increase HP & MP Regeneration
+1017	[Magic of Middle level supporter] Physical attack and Magical attack +{N}% during {N} hours.
+1018	Wield a scythe for strong powers
+1019	Akan Death Scythe
+1020	Wield a shield for the ability to stun
+1021	Akan Shield Stun
+1022	Use a blunt weapon to attack
+1023	Akan Violent Strike
+1024	Use a blunt weapon to attack quickly
+1025	Akan Anger Strike
+1026	Increase Attack Power
+1027	Akan Anger Explosion
+1028	Wield a double edged sword to use this skill
+1029	Vital Hit Point of Toolman
+1030	Wield a double edged sword horizontally and attack around
+1031	Continuous whirlwind damage of Toolman
+1032	When a skull appears, anyone who makes eye contact with it will be frozen.
+1033	Decreases movement and offense speed
+1034	A bit from Kid's strong teeth
+1035	Leaves teeth marks
+1036	The strong regenerative capacity of the body's skin explodes giving damage all around.
+1037	Beware the dangerous yellow ship
+1038	Attacks people using their giant body.
+1039	Unable to see
+1040	Exhalant attack to enemies
+1041	Smells horrible
+1042	Padocs' Lightning magic
+1043	Thrilling Lightning
+1044	Decreases maximum vital power and defense when hit by a sphere from Padocs\r\n
+1045	Decreased maximum vital power and defense due to curse
+1046	Padocs throws a strong magic thunderbolt\r\n
+1047	Avoid Padocs' Thunderbolt
+1048	Throws a strong attack using a magical sword
+1049	Ignite the Sword of Fire
+1050	Attack from the energy of the sword
+1051	Throwing a Sword
+1052	Protected from attacks and magical attacks using a guard net
+1053	Occultist's Guard Net
+1054	Area of effect attack using a shock wave
+1055	Occultist's Shock Wave
+1056	Heals other players with healing magic
+1057	Therapist's Heal
+1058	String magic attack
+1059	Therapist's Curse
+1060	Attacks whereever the acid rain pours
+1061	Acid Rain
+1062	Those surrounded by the object cannot move due to this magic
+1063	Unable to move
+1064	Object cannot cast skills
+1065	Cannot use a skill for a moment
+1066	Decreases defense of enemies
+1067	Decreases defense using black magic
+1068	Strong flame magic
+1069	Flame of desire from eyes
+1070	Object cannot move due to magic
+1071	Frozen
+1072	Flaming skulls fall to the floor and gives damage to a wide area.   \r\n
+1073	Flame skull's wide area attack
+1074	Receive strong attack and curse by the demons from the hell.  \r\n
+1075	Afraid of demon's curse
+1076	Yuzak delivers a strong blow with his sword.
+1077	Very strong attack
+1078	A huge skull has been summoned and exploded in the air delivering a wide area of damage. \r\n
+1079	Receive damage and stun effects due to the explosion
+1080	Set up claws and hit twice
+1081	Increase defense and evasion
+1082	Clear the mind by singing song of the sea. Increase recovery speed of his owner HP and MP by AI target.\t\t\t\t\t\t\t\r\n
+1083	Increase recovery speed of his owner HP and MP by AI target.
+1084	Increase attack and evasion
+1085	Cure hunger by game gold
+1086	Cure HP by game gold
+1087	Increase attack, defense and evasion
+1088	Creates magical wall that reduces damage to guild members within {N} meters from guild master
+1089	Shine a light to the best guild member to increase attack power
+1090	Recover HP of a guild member selected by guild master
+1091	Player has to play {N} min (real time) to confirm attendance and earn extra SP.
+1092	The magic of the Guardian's blessing powers this skill. You will receive additional SP or EXP.
+1093	Ignition is vitalized using monster energy. Physical and magical attack are increased.
+1094	Ignition is vitalized using monster energy. Physical and magical attack are increased. the damage is boosted to {N} times and a random attack attribute for a specified time.
+1095	Ignition is vitalized using monster energy. Damage is boosted to {N} times, SP gain is {N}.{N} times higher!
+1096	Ignition is vitalized using monster energy. Damage is boosted to {N} times, EXP gain is {N}.{N} times higher!
+1097	EXP and SP increased according to the cube party effect.
+1098	Increase critical hit {N}% by Red cube effect.
+1099	Increase attack and critical hit {N}% by Orange cube effect.
+1100	Increase attack and critical hit {N}% by Yellow cube effect.
+1101	Increased rate in deadly hits by {N}% with Purple cube effect.
+1102	Critical hit rates increase highly by the power received in the Altar of Creation. \r\n
+1103	Purified Water of Creation
+1104	Defense power increases highly by the power received in the Altar of Extinction.\r\n
+1105	Purified Water of Extinction
+1106	Critical attack power increases very highly by the effect received from the Power of Creation.\r\n
+1107	Power of Creation
+1108	Use power of extinction to absorb certain amount of damage, reducing damage.
+1109	Use power of extinction to absorb certain amount of damage.
+1110	Increased attack and rate in deadly hits by {N}% with Blue cube effect.
+1111	Slowly recover HP of up to {N} guild members within {N} meters from the guild master
+1112	Guild master can remove poison, stun or petrifying effect from a guild member
+1113	During the special time, all guild members can acquire extra skill point.
+1114	[Magic Attack] With the rage of Guild Master, user deals damage to maximum {N} enemies around him and stuns them randomly.
+1115	HP of a guild member, selected by guild master, will increase tremendously for a certain period of time
+1116	Guild master can give guild point to a member as EXP
+1117	Priest Miku's flame magic is incredibly strong
+1118	Hot flames like hell
+1119	Priest Miku's power magic will render you unable to move.
+1120	Body is frozen
+1121	Surrounded by Padocs' darkness fog
+1122	Due to the darkness fog effect, you will experience decrease in HP and moving speed.
+1123	Stuns enemies trapped within the radius of the shock.
+1124	Exploding attack that damages up to {N} enemies. (Can only be used in the cube zone)\r\n
+1125	Exploding attack that damages up to {N} enemies. (Can only be used in the cube zone)
+1126	Damages up to {N} enemies with a strong and deadly attack. (Can only be used in the cube zone)\r\n
+1127	Damages up to {N} enemies with a strong and deadly attack. (Can only be used in the cube zone)
+1128	Damages up to {N} enemies adjacent to you. (Can only be used in the cube zone)\r\n
+1129	Damages up to {N} enemies adjacent to you. (Can only be used in the cube zone)
+1130	Damages up to {N} enemies adjacent to you using a huge energy core. (Can only be used in the cube zone)\r\n
+1131	Damages up to {N} enemies adjacent to you using a huge energy core. (Can only be used in the cube zone)
+1132	Damages up to {N} enemies adjacent to you using a ground explosion. (Can only be used in the cube zone)\r\n
+1133	Damages up to {N} enemies adjacent to you using a ground explosion. (Can only be used in the cube zone)
+1134	Damages up to {N} enemies adjacent to you with a wall of fire. (Can only be used in the cube zone)\r\n
+1135	Damages up to {N} enemies adjacent to you with a wall of fire. (Can only be used in the cube zone)
+1136	Attacks an enemy with a cursed supersonic blast.
+1137	Gives it's master the ability to drain enemy HP
+1138	Moving speed drastically increases for about {N} seconds.
+1139	Attacks with a massive supersonic wave
+1140	Releases smaller bats from beneath its wings to deliver massive damage.
+1141	Repeatedly attacks with her whip, delivering a powerful blow at the end.
+1142	Brings several monsters under your control for a brief time.
+1143	Takes a sip of wine and then spews flame and lightning at an enemy. This attack will block enemy movement for a while.
+1144	Block enemy movement for a while.
+1145	Summons ancient weapon with Highlander's spirit
+1146	Swings the axe indiscriminately and attacks enemies nearby.
+1147	Swings the axe indiscriminately and attacks enemies nearby
+1148	Summons ancient weapon with War Master's spirit.
+1149	Summons ancient weapon with War Master's spirit
+1150	Increase damage on next attack
+1151	Summons ancient weapon with Royal Knight's spirit
+1152	Swings two swords firing sword wave that damages appointed target.
+1153	Swings two swords firing sword wave that damages appointed target
+1154	Summons ancient weapon with Temple Knight's spirit
+1155	A holy lighted reflection shield has a chance to reflect damage
+1156	Summons ancient weapon with Wizard's spirit
+1157	Summons ancient weapon with Witch's spirit
+1158	Reduces appointed target's movement speed and defense
+1159	Strongly curses enemy and when the enemy dies, parasites come out by chance and detonates nearby enemies. This skill cannot be used in the personal dungeon.
+1160	Strongly curses enemy and when the enemy dies, parasites come out by chance and detonates nearby enemies.
+1161	Summons ancient weapon armor with Archer's spirit
+1162	Fires Bless Arrow at appointed character which temporarily increases his/her max HP/MP
+1163	Summons ancient weapon with Cleric's spirit
+1164	Recovers appointed target's MP
+1165	Temporary increase EXP and SP when party members are nearby
+1166	Summons ancient weapon with Assassin's spirit
+1167	Attacks appointed target with fast thrown dagger
+1168	Set invisible traps which can cause great damage
+1169	Summons ancient weapon with Ranger's spirit
+1170	Summons ancient weapon with Elementalist's spirit
+1171	Permanently increases Water Elemental's magic attack, magic defense, and max HP.
+1172	Permanently increases Earth Elemental's magic attack, physical defense, max HP
+1173	Permanently increases Fire Elemental's magic attack, magic accuracy, and, max HP.
+1174	Permanently increases Fire Elemental's magic attack, physical defense, max HP
+1175	Permanently increases Wind Elemental's magic attack, attack speed, and max HP.
+1176	Summons ancient weapon with Specialist's spirit
+1177	Blessed by Water Elemental, temporarily increases evasion, magical accuracy, deadly. However, it cannot be overlapped with other elemental's blessing.
+1178	Blessed by Water Elemental, temporarily increases evasion, accuracy, deadly. However, it cannot be overlapped with other elemental's blessing.
+1179	Blessed by Earth Elemental, temporarily increases physical defense, magic defense, and max HP. However, it cannot be overlapped with other elemental's blessing.
+1180	Blessed by Fire Elemental, temporarily increases magic attack, magic accuracy, and critical hit. \r\nHowever, it cannot be overlapped with other elemental's blessing.
+1181	Blessed by Fire Elemental, temporarily increases magic attack, magic accuracy, and critical hit.
+1182	Blessed by Wind Elemental, temporarily increases attack, speed, and casting speed
+1183	Stunned with the shock
+1184	Highlander's soul blessing (Effect: Increase Attack Speed , Physical Attack)
+1185	Highlander's soul blessing (Effect: Increase Attack Speed, Physical Attack)
+1186	War Master's soul blessing (Effect: Increase Physical Attack, Attack Speed)
+1187	Royal Knight's soul blessing (Effect: Increase Magic Defense , Physical Defense)
+1188	Royal Knight's soul blessing (Effect: Increase Magic Defense, Physical Defense)
+1189	Temple Knight's soul blessing (Effect: Increase Physical Defense , Magic Defense)
+1190	Temple Knight's soul blessing (Effect: Increase Physical Defense, Magic Defense)
+1191	Wizard's soul blessing (Effect: Increase  Magic Attack, Casting Speed)
+1192	Wizard's soul blessing (Effect: Increase Magic Attack, Casting Speed)
+1193	Witch's soul blessing (Effect: Increase Casting Speed, Magic Attack)
+1194	Archer's soul blessing (Effect: Increase   STR, DEX, INT, CON, HP/MP recovery)
+1195	Archer's soul blessing (Effect: Increase  STR, DEX, INT, CON, HP/MP recovery)
+1196	Cleric's soul blessing (Effect: Increase  HP/MP recovery, STR, DEX, INT, CON)
+1197	Assassin's soul blessing (Effect: Increase  Accuracy, Evasion)
+1198	Ranger's soul blessing (Effect: Increase  Evasion, Accuracy)
+1199	Ranger's soul blessing (Effect: Increase Evasion, Accuracy)
+1200	Elementalist's soul blessing (Effect: Increase  Deadly, Critical)
+1201	Specialist's soul blessing (Effect: Increase  Critical, Deadly)
+1202	Convinces enemies to fight at your side for a brief time.
+1203	Mana will be increased by {N} for {N} minutes and MP recovery speed will increase by {N}.{N} times.
+1204	Mana will be increased by {N} for {N} minutes and MP recovery speed will increase by {N}.{N} times
+1205	Max HP will be increased by {N} for {N} minutes and HP recovery speed will increase by {N}.{N} times.
+1206	Disables stun, stone condition, or protects you from darkness for {N} minutes.
+1207	Turns the trap invisible so that it can't be seen by others
+1208	Stoned by Keron Petrification Scroll
+1209	Poisoned by Keron Poison Scroll
+1210	Silenced by Keron silence scroll
+1211	Slept by Keron sleep scroll
+1212	Cursed by Keron curse scroll
+1213	Increase Movement speed sharply
+1214	Strike the enemy with a strong tail attack.
+1215	Release your lizard's fury on one enemy. Deals fire damage and stuns.
+1216	Sharply increases the lizard's attack.
+1217	Silent condition and cannot use skills.
+1218	Deals mental damage to nearby enemies and prevents them from casting magic spells.\n"
+1219	A cute dance which pleases you and increases your constitution. (You may set this skill as part of your pet's AI)
+1220	Increases constitution
+1221	Increases Physical Attack {N}, Critical {N}, Deadly {N}
+1222	Increases Physical Evasion {N}, Magical Evasion {N}, Movement Speed {N}.{N}
+1223	Increases Max HP {N}, Max MP {N}
+1224	[Event] EXP and SP can be earned separately according to the attendance rate.
+1225	A powerful attack using {N} arms.
+1226	Attack the enemy with Lizard poison, temporarily blinding and immobilizing it.
+1227	Increase defense and constitution.
+1228	Sharply increases defense and constitution.
+1229	A highly poisonous bite.
+1230	Lingko shouts and increases your evasion and accuracy. (You may set this skill as part of your pet's AI)
+1231	Increase evasion and accuracy.
+1232	A powerful and swift attack. Deprives the enemy after the attack.\r\n
+1233	A powerful and swift attack. Deprives the enemy after the attack.
+1234	Delivers a painful sonic blast that harms your target and nearby enemies. \r\n
+1235	Delivers a painful sonic blast that harms your target and nearby enemies.
+1236	Increase defense and critical chance.\r\n
+1237	Increase defense and critical chance.
+1238	Curse a selected target and nearby enemies by freezing their minds so they cannot move.\r\n
+1239	Curse a selected target and nearby enemies by freezing their minds so they cannot move.
+1240	Increases your HP and MP recovery. (You may set this skill as part of your pet's AI)\r\n
+1241	Recovers HP and MP
+1242	Pay Gold to make your pet a little less hungry.\r\n
+1243	Due to Drake's energy, your physical, magical attck power will be increased for {N} minutes.\r\n
+1244	Due to Drake's energy, your physical, magical attck power will be increased for {N} minutes.
+1245	Due to Drake's energy, your physical, magical defense power will be increased for {N} minutes.\r\n
+1246	Due to Drake's energy, your physical, magical defense power will be increased for {N} minutes.
+1247	Due to Drake's energy, your physical, magical evasion will be increased for {N} minutes.\r\n
+1248	Due to Drake's energy, your physical, magical evasion will be increased for {N} minutes.
+1249	Due to Drake's energy, your HP and MP recovery rate will be increased for {N} minutes.\r\n
+1250	Due to Drake's energy, your HP and MP recovery rate will be be increased for {N} minutes.
+1251	Power, constitution, wisdom increases permanently.\r\n
+1252	Power, constitution, wisdom increases permanently.
+1253	Vitality increases permanently.\r\n
+1254	Vitality increases permanently.
+1255	Attack power increases permanently.\r\n
+1256	Attack power increases permanently.
+1257	Physical, magical defense increases permanently.\r\n
+1258	Physical, magical defense increases permanently.
+1259	The amount of mana increases permanently.\r\n
+1260	The amount of mana increases permanently.
+1261	Power, constitution, agility increases permanently.\r\n
+1262	Power, constitution, agility increases permanently.
+1263	Physical, magical evasion increases permanently.\r\n
+1264	Physical, magical evasion increases permanently.
+1265	HP recovery increases permanently.\r\n
+1266	HP recovery increases permanently.
+1267	Power increases permanently\r\n
+1268	Power increases permanently
+1269	The probability of deadly attack increases permanently.\r\n
+1270	The probability of deadly attack increases permanently.
+1271	Power increases permanently.\r\n
+1272	Power increases permanently.
+1273	Constitution increases permanently.\r\n
+1274	Constitution increases permanently.
+1275	Accuracy increases permanently.\r\n
+1276	Accuracy increases permanently.
+1277	Agility increases permanently.\r\n
+1278	Agility increases permanently.
+1279	Probability of strong attack increases permanently.\r\n
+1280	Probability of strong attack increases permanently.
+1281	Probability of critical attack increases permanently.\r\n
+1282	Probability of critical attack increases permanently.
+1283	Power, constitution, wisdom increases permanently.\r\n\r\n
+1284	Strike the enemy with a strong tail attack.\r\n\r\n
+1285	Release your lizard's fury on one enemy. Deals fire damage and stuns.\r\n
+1286	Sharply increases the lizard's attack.\r\n
+1287	Silent condition and cannot use skills.\r\n
+1288	Increases constitution.
+1289	A powerful attack using {N} arms.\r\n
+1290	Attack the enemy with Lizard poison, temporarily blinding and immobilizing it.\r\n
+1291	Increase defense and constitution.\r\n
+1292	A highly poisonous bite.\r\n
+1293	Increase evasion and accuracy.\r\n
+1294	Recovers HP and MP\r\n
+1295	Increases your HP and MP recovery. (You may set this skill as part of your pet's AI)
+1296	A cute dance which pleases you and increases your constitution. (You may set this skill as part of your pet's AI)\r\n
+1297	Reduce skill cool time
+1298	A flame explosion attack that damages surrounding enemies.\r\n
+1299	A flame explosion attack that damages surrounding enemies.
+1300	Attacks nearby enemies with water and snow flakes that damage and freeze surrounding enemies.\r\n
+1301	Attacks nearby enemies with water and snow flakes that damage and freeze surrounding enemies.
+1302	A rolling attack that can deal fatal damage.\r\n
+1303	A rolling attack that can deal fatal damage.
+1304	A diving attack that damages nearby enemies.\r\n
+1305	A diving attack that damages nearby enemies.
+1306	Decreases physical defense and attack speed\r\n
+1307	Provoke massive monsters nearby the selected target and decrease their abilities
+1308	Decreases physical and magical defense\r\n
+1309	Decreases magical defense and moving speed\r\n
+1310	Your HP will cositently burnt up as for the Royal Rumble penalty.\r\n
+1311	Your HP will cositently burnt up as for the Royal Rumble penalty.
+1312	Increase party members' physical, magical and deadly attack power.
+1313	Increase party member's physical defense, magical defense and physical evasion.
+1314	Increase party member's movement speed and attack speed.
+1315	Time of Death
+1316	You could die if you do not get the cure in time or get out of the area.
+1317	Pay Gold to recover some of your pet's hunger.
+1318	Pay Gold to recover some of your pet's HP.\r\n
+1319	Pay Gold to recover some of your pet's HP.
+1320	Strike enemies with strong tail.\r\n
+1321	Strike enemies with strong tail.
+1322	Claw your enemies to inflict great damage and make them bleed.\r\n
+1323	Claw your enemies to inflict great damage and make them bleed.
+1324	Stamping with Bahpon's rage makes the target pass out.
+1325	Increase attack for a certain period of time.
+1326	Create shock wave to the surface to decrease opponent's attack spead.
+1327	Fire a cold poisoned needle at the opponent to give poison damage and make your opponent pass out at the same time.
+1328	Opens the guild storage and extends capacity with each skill level
+1329	Leads the guild master to edit the guild emblem.
+1330	Pet Exp for next kill is x{N} ({N} kill only).
+1331	Grants {N}% additional experience from {N} kill.\r\n
+1332	Grants {N}% additional experience from {N} kill.
+1333	Right after consuming the item, propensity value from next targeted monster will be increased {N} times.\t\t\t\t\t\t\r\n
+1334	Right after consuming the item, propensity value from next targeted monster will be increased {N} times.
+1335	Acquire triple value of tendency for the next monster you hunt.\t\t\t\t\t\t\t\r\n
+1336	Acquire triple value of tendency for the next monster you hunt.\t\t\t\t\t\t\t
+1337	Acquire qadruple value of tendency for the next monster you hunt.\t\t\t\t\t\t\t\r\n
+1338	Acquire qadruple value of tendency for the next monster you hunt.\t\t\t\t\t\t\t
+1339	Propensity will be increased by amount of designation for designated duration. (amount of {N}% of {N},{N})\t\t\t\t\t\t\t\r\n
+1340	Propensity will be increased by amount of designation for designated duration. (amount of {N}% of {N},{N})
+1341	Propensity will be increased by amount of designation for designated duration. (amount of {N}% of {N},{N})\t\t\t\t\t\t\r\n
+1342	Hiding a chaos grade and let others see as Normal status.\t\t\r\n
+1343	Hiding a chaos grade and let others see as Normal status.
+1344	Cry loud of hunger to instantly stun the opponent.\r\n
+1345	Cry loud of hunger to instantly stun the opponent.
+1346	Use all the strength to charge into the opponent to give great damage.\r\n
+1347	Use all the strength to charge into the opponent to give great damage.
+1348	Use hardened and sharpened beak to attack the opponent and give great damage.\r\n
+1349	Use hardened and sharpened beak to attack the opponent and give great damage.
+1350	Use hardened and sharpened claw to attack the opponent and make them bleed.\r\n
+1351	Use hardened and sharpened claw to attack the opponent and make them bleed.
+1352	Use predator's fierce eyes to make crowd control effect to the {N} people around the opponent. (curse)\r\n
+1353	Use predator's fierce eyes to make crowd control effect to the {N} people around the opponent. (curse)
+1354	Use sharp feathers from grown wing to attack.\r\n
+1355	Use sharp feathers from grown wing to attack.
+1356	Use grown wing to create sandstorm and make strong attack to all of those surrounding the target.\r\n
+1357	Use grown wing to create sandstorm and make strong attack to all of those surrounding the target.
+1358	Cure hunger by paying {N} gold.\r\n
+1359	Cure hunger by paying {N} gold.
+1360	Heal your pet by paying {N} gold.\r\n
+1361	Heal your pet by paying {N} gold.
+1362	Recovers {N} HP for {N} seconds. (Requirement: Lv {N} or higher)
+1363	Recovers {N} MP for {N} seconds. (Requirement: Lv {N} or higher)\r\n
+1364	Recovers {N} MP for {N} seconds. (Requirement: Lv {N} or higher)
+1365	Recovers {N} HP and {N} MP for {N} seconds. (Requirement: Lv {N} or higher)\r\n
+1366	Recovers {N} HP and {N} MP for {N} seconds. (Requirement: Lv {N} or higher)
+1367	Recovers {N} MP for {N} seconds. (Requirement: Lv{N} or higher)
+1368	[Item Skill] Increase Strength and Dexterity by {N}
+1369	Increase Strength and Dexterity by {N}
+1370	[Item Skill] Increase Dexterity and Intelligence by {N}
+1371	Increase Dexterity and Intelligence by {N}
+1372	[Item Skill]Increase Physical Attack of surrounding Party members for {N} minutes
+1373	Increase Physical Attack of surrounding Party members for {N} minutes
+1374	[Item Skill]Increase Physical Evasion of surrounding Party members for {N} minutes
+1375	Increase Physical Evasion of surrounding Party members for {N} minutes
+1376	[Item Skill]Increase Magic Attack of surrounding Party members for {N} minutes
+1377	Increase Magic Attack of surrounding Party members for {N} minutes
+1378	[Item Skill]Increase Magic Evasion of surrounding Party members for {N} minutes
+1379	Increase Magic Evasion of surrounding Party members for {N} minutes
+1380	[Item Skill]Give general strong damage to one target
+1381	Give general strong damage to one target
+1382	[Item Skill]Give very strong blow to one target
+1383	Give very strong blow to one target
+1384	[Item Skill]Give fatal deadly attack to one target
+1385	Give fatal deadly attack to one target
+1386	[Item Skill]Give strong damage by deadly effect with strong blow to one target
+1387	Give strong damage by deadly effect with strong blow to one target
+1388	[Item Skill]Give strong damage with critical effect to one target
+1389	Give strong damage with critical effect to one target
+1390	Make strong attack to one target.
+1391	Make very strong attack to one target.
+1392	Make strong deadly attack to one target.
+1393	Make strong critical attack to one target.
+1394	Make very strong deadly attack to one target.
+1395	Make very strong critical attack to one target.
+1396	Make very strong strike to one target.
+1397	Decrease Evasion Rate
+1398	Drastic Decrease of Evasion Rate
+1399	Decrease Movement Speed
+1400	Drastic Decrease of Movement Speed
+1401	When summoned, stun monsters around within certain distance due to the impact of underground abyss.
+1402	Fire supersonic waves to attack {N} people around the target.
+1403	Bite off single target and absorb blood from the target to fill in its own.
+1404	Fire widespread supersonic waves to strongly attack {N} people around the target.
+1405	Rapidly scratch atttack target with its claws.
+1406	Curl up as much as possible and then strike into the target with a massive speed.
+1407	Small gargoyles around it creates whirlpool to give damage to numerous enemies within the range.
+1408	Strike the ground at its location to create impact to {N} people around the target.
+1409	Find the weakness of the target and use it against them to create strong damage.
+1410	Take control over target's mind and create confusion, making them vulnerable.
+1411	Probability to make critical attack increases permanently.
+1412	Probability to make deadly attack increases permanently.
+1413	Resurrection Scroll {N} (EXP&SP)\r\n
+1414	Resurrection Scroll {N} (EXP&SP)
+1415	Resurrection Scroll {N} (EXP)\r\n
+1416	Resurrection Scroll {N} (EXP)
+1417	Resurrection Scroll {N} (SP)\r\n
+1418	Resurrection Scroll {N} (SP)
+1419	Attack usig a weapon and quickly return back by rolling.
+1420	Gather black energy from the ground to create a blast to wipe out enemies surrounded.\r\n
+1421	Focus mind to recover HP for {N} seconds.\r\n
+1422	Focus mind to recover HP for {N} seconds.
+1423	Jump high in the air and launch two attacks on a distant enemy.\r\n
+1424	Long range attack which poisons the enemy for {N} seconds.\r\n\r\n
+1425	Damage caused by poison capsule.
+1426	Extend your health for a certain period of time.\r\n\r\n
+1427	Health extended for a certain period of time.
+1428	Create shield to minimize the damage which the target receives for a short period of time.\r\n
+1429	Damage reduced for a certain period of time by Black Shield.
+1430	Become invisible to others.\r\n
+1431	Block target from moving for a period of time by throwing a trap.\r\n\r\n
+1432	Unable to move by a trap.
+1433	Provoke massive monsters nearby the selected target and decrease their abilities.\r\n\r\n\r\n
+1434	Decreases physical defense and attack speed.
+1435	The HP will be recovered while you feign dead.\r\n\r\n
+1436	Attack the target twice with your daggers.\r\n
+1437	A stealth attack on your opponent that deals a lot of damage. Can only perform this attack if you're invisible.\r\n
+1438	Draw target's attention to make attack.\r\n\r\n
+1439	Attention lured. Attack target.
+1440	Spend HP continuously to increase attack.\r\n
+1441	Attack increased with continuous use of HP.
+1442	Spend certain amount of target's MP to increase HP.\r\n
+1443	Bring out the dead ones to hold the target and {N} more others around the target.\r\n
+1444	Critically hits on a weak point of an oppenent.\r\n
+1445	Make deadly attack to the target and at the same time reduce target's MP.\r\n
+1446	Spend your HP by certain amount to recover one party member's HP.\r\n
+1447	Throw a poisoned captule to the target to create confusion.\r\n
+1448	In a confuse condition due to Confusion Capsule.
+1449	Create a trap to grab enemy's ankle when they approach.\r\n
+1450	Skill available when you are invisible. Create great damage to one enemy.\r\n
+1451	Create a trap to poison a target when they approach.\r\n
+1452	Attack speed increases for a short period of time.\r\n
+1453	Create a trap to stun a target when they approach.\r\n
+1454	Shoot a dark arrow to one target to create damage and reduce their accuracy rate.\r\n
+1455	Accuracy rate reduced due to dark arrow effect.
+1456	Jump in the air to shoot arrows around the target to create damage.\r\n
+1457	Enhance muscles to increase attack.\r\n\r\n
+1458	Increase maximum health with spirit of evil blood.\r\n\r\n
+1459	Use your natural ability to increase attack speed.\r\n
+1460	Make your skin like a steel to increase your physical defense.\r\n
+1461	Increase your rate of critical hits.\r\n\r\n
+1462	Increase recovery rate of HP and MP.\r\n\r\n
+1463	Increase your hit rate.\r\n\r\n
+1464	Increase your attack range while using a crossbow.\r\n
+1465	Increase your movement speed.\r\n\r\n
+1466	Increase attack power when assassin uses dagger.\r\n
+1467	Increase maximum mana.\r\n\r\n
+1468	Reduce damage caused by magic type attack by certain probability.\r\n\r\n
+1469	Increase defense by preparing against your enemy.\r\n
+1470	Increase attack with the strength of death.\r\n
+1471	EX-Rogue moves with alacrity without sense of presence.\r\n
+1472	Increase your rate of critical hits.\r\n
+1473	Increase attack power.\r\n\r\n
+1474	Increase critical chance.\r\n\r\n
+1475	Increases deadly chance.\r\n
+1476	Constitution of EX-Rogue increases permanently.\r\n
+1477	Sharpens your arrows to increase your rate of critical hits, while using a crossbow.\r\n
+1478	Reduce damage caused by magic type attack by certain probability.\r\n
+1479	Increase accuracy rate with the power of nature.\r\n\r\n
+1480	Increases deadly chance.\r\n\r\n
+1481	Dexterity of EX-Rogue increases permanently.\r\n
+1482	Become hold status due to the trap.
+1483	Become poisoned status due to the trap.
+1484	.\r\n
+1485	Become stunned status due to the trap.
+1486	After usage you are able to acquire double the affinity points for {N} hour.\r\n
+1487	Affinity acquired doubled.
+1488	Attack increases massively.
+1489	Great stone walls spike out from the ground, creating damage.
+1490	Create great shock wave and give damage and at the same time decreases defense.
+1491	Defense decreased.
+1492	Give damage with electric shock and puts target in silent mode.
+1493	Silent mode.
+1494	Harden skin of Pelion to become invincible for a certain period of time.
+1495	Become invincible.
+1496	Puts enemy in to sleep.
+1497	Put in to sleep.
+1498	Throw strong special bomb to stun enemy.
+1499	Become stunned.
+1500	Increase attack speed and movement speed.
+1501	Attack speed and movement speed increased.
+1502	Give damage to enemy, turn them blind.
+1503	Become blind.
+1504	Decrease movement speed and attack speed of enemies around Karabakh.
+1505	Attack speed and movement speed decreased.
+1506	Give strong poison damage to enemy.
+1507	Become poisoned.
+1508	Put enemies running away in hold status.
+1509	Put in hold status.
+1510	Give continous poison damage to enemy.
+1511	Create electric blast to give damage to number of enemies around and put them in silent mode.
+1512	Decrease defense massively due to Karabakh's Light.
+1513	Give great damage to enemy and decrease movement speed and attack speed.
+1514	Absorb health from number of enemies around.
+1515	Stun number of enemies around.
+1516	Recover health.
+1517	Recover Health.
+1518	Absorb health from number of enemies around and decrease defense.
+1519	Potion used to give life to the Evil Spirits. Drink it to recover HP continously.
+1520	Materian used by slurg for black magic. It will recover MP but with certain probability, makes you blind.
+1521	Recover MP, go blind with certain probability.
+1522	Prufied Black Stone. Use it to recover MP.
+1523	Use to recover MP.
+1524	Special potion made with the blood of Holy Palpiti. Use it to enhance abilities.
+1525	Strength, Dexterity and Intelligence ability enhanced.
+1526	Increases ability of the caster and maximum of {N} allies within {N}M of the caster.(Cooltime reduce option not applied)
+1527	Constitution Increased.
+1528	Increase maximum HP of all party members, increased {N} HP by instance.(Cooltime reduce option not applied)
+1529	Max HP increased.
+1530	Decrease amount of damage earned by Physical/Close/Distant/Magic attack of all party members.(Cooltime reduce option not applied)
+1531	Decrease amount of damage earned by Physical/Close/Distant/Magic attack.
+1532	With bless of shield, all party member gets to block damage by {N}% for {N} times in {N} minute.(Cooltime reduce option not applied)
+1533	Block skill damage.
+1534	No damage will be received from all attacks (Skills, Physical/Magic Attack included) but at the same time you will be unable to move.(Cooltime reduce option not applied)
+1535	Avoid all attack with lost ability to move.
+1536	Recover health continuously and get to use skills without spending Mana.(Cooltime reduce option not applied)
+1537	Recover HP continously and use skill without using mana.
+1538	Increase Physical defense of the caster and {N} allies within {N}M of caster, at the same time recover HP continuously. When using this skill, threat level (HATE) will not be increased.(Cooltime reduce option not applied)
+1539	Physical defense increased, recover HP continuously.
+1540	Recover HP of caster and {N} allies within {N}M of the caster and recover continuously. When using this skill, threat level (HATE) will not be increased.(Cooltime reduce option not applied)
+1541	Recover HP continuously.
+1542	Release away from all curses as soon as using it. At the same time recover HP continuously.(Cooltime reduce option not applied)
+1543	Increase Physical/Magic evasion and increase movement speed.(Cooltime reduce option not applied)
+1544	Ability to avoid increased rapidly, movement speed increased.
+1545	Increase Physical Defense and recover HP continuously.(Cooltime reduce option not applied)
+1546	Physical Defense increased rapidly, HP recovers continuously.
+1547	Increase Magic Defense and recover HP and MP continuously.(Cooltime reduce option not applied)
+1548	Magic Defense increased rapidly, HP and MP recovers continuously.
+1549	Reduce magic damage earned and recover HP and MP.(Cooltime reduce option not applied)
+1550	Decreased damage earned by magic attack, HP and MP recovers.
+1551	Reduce physical/close/distant/magic damage earned and recover MP continuously.(Cooltime reduce option not applied)
+1552	Decreased damage earned, recover MP continuously.
+1553	Harden skin of Pelion to become invincible and more powerful for a certain period of time.
+1554	You become invincible and attack power will be increased for a duration of time
+1555	Create golden energy volt to shoot at the target.
+1556	Gather lightning energy and shoot at the target.
+1557	Make skin solid and cold as ice to reduce received damage for certain period of time. Armor element will be water type during this time.
+1558	Increase physical defense and change armor element to water type.
+1559	Through vision study, increase magical attack power.
+1560	Increase MP recovery.
+1561	Increase maximum HP.
+1562	Destroy giant energy core to make great damage to surrounding enemies..
+1563	Transfer HP to MP.
+1564	Curse target to decrease target's movement speed and attack speed.
+1565	Movement speed and attack speed decreased.
+1566	Movement speed increased.
+1567	Gather electric energy to wrap around body and create reflected electric shock. Armor element will become wind type during this time.
+1568	Created reflected damage and change armor element to wind type.
+1569	Gather strong magic into the staff and strike target with it.
+1570	Absorb energy from mother earth to increase maximum HP for certain period of time. Armor element will become earth type during this time.
+1571	Increase maximum HP and change armor element to earth type.
+1572	Decrease cool time of all magic skills.
+1573	Increase your attack speed.
+1574	Attack speed increased.
+1575	Permanently increase physical defense.
+1576	Increase accuracy of magical attack.
+1577	Accuracy of magical attack increased.
+1578	Increase attack while using a staff.
+1579	Absorb energy from mother earth to increase maximum HP.
+1580	Attack surrounding enemies within certain distance area with fire element.
+1581	Attack {N} target with earth element attack.
+1582	Create shroud of darkness to the target and numerous opponents to block their sight and frighten them to make them run away.
+1583	Blinded, run away with fear.
+1584	Increase defense.
+1585	Bring in energy of fire to increase magic attack for a certain period of time. Armor element will become fire type during this time.
+1586	Increase magic attack, change armor element to fire type.
+1587	Petrify target.
+1588	Petrified and unable to move.
+1589	Hold down all air movement so all surrounded targets within certain distance will be unable to use their skills.
+1590	Unable to use skills.
+1591	Absorb HP from numerous opponents around to recover. Drained targets will fall into sleep for certain period of time.
+1592	Fall into sleep for a certain period of time.
+1593	Reduce received damage from close range type attacks by certain probabilities.
+1594	Recover MP of designated target for a certain period of time.
+1595	Increase skill casting time of designated target for a certain period of time.
+1596	Skill casting time increased.
+1597	Drop large meteorite set on fire from the sky to create big damage to all enemies around the collision area. The ground will melt down and continuously create flame damage for a certain period of time.
+1598	Damage by flame, HP continuously decreases.
+1599	Shoot ice arrow to the target and create damage. At the same time, targets will become in freeze state where their movement speed decreases.
+1600	Freeze state, movement speed decreased.
+1601	Decrease {N} states of designated target.
+1602	{N} states decreased.
+1603	Amplify magic within the staff to increase defense and attack speed.
+1604	Amplify magic within the wand to increase defense and attack speed.
+1605	Gather electric energy and attack numerous enemies two times in a row. Attacked targets will go blind by certain chance.
+1606	Damaged, blind by certain chance.
+1607	Summon blizzard with wind, snow and ice pieces to damage all enemies around. Enemies attacked by blizzard will become frozen by certain chance.
+1608	Become frozen by the blizzard.
+1609	Increase MP recovery rate.
+1610	Increase designated target's skill casting speed for certain period of time.
+1611	Create energy ball with fire to attack.
+1612	Burn target and give damage continuously.
+1613	Cursed by burning flame, damage received continuously.
+1614	Spread disease to the target to give damage continuously.
+1615	Learn variety of magical abilities to increase magic attack.\r\n
+1616	Learn variety of magical abilities to increase magic attack.
+1617	Increase deadly chance.\r\n
+1618	Increase deadly chance.
+1619	Use small amount of MP to recover a large amount of MP.
+1620	Increase critical chance.\r\n
+1621	Gather energy of darkness to attack.
+1622	Create whirlwind around the target and use wind element to attack.\r\n
+1623	Use ice ball to attack the target with water element.\r\n
+1624	Create smog around the target to create range attack.
+1625	Destroy giant energy core to make great damage to {N} surrounding enemies. (Can be used only in the cube zone.)\r\n
+1626	Damage {N} surrounding enemies. (Can be used only in the cube zone.)
+1627	Summon ancient weapon with Wizard's spirit.
+1628	Summon ancient weapon with Witch's spirit
+1629	Curse designated target to reduce their movement speed, magic attack and magic defense.
+1630	Curse target so when the target dies, parasites come out by certain chance and detonates nearby enemies. This skill cannot be used in the personal dungeon.
+1631	Curse target so when the target dies, parasites come out by certain chance and detonates nearby enemies.
+1632	Provoke massive monsters nearby the selected target and decrease their abilities.
+1633	Magic defense and movement speed decreased.
+1634	Evade all attacks temporarily but at the same time you will be unable to move. (Cooltime reduce option not applied.)
+1635	Recover HP continuously and use skills without spending MP. (Cooltime reduce option not applied.)
+1636	Recover HP continuously and use skills without spending MP.
+1637	Designated ground will be turned over and burst up. Enemies around the range will receive fixed damage every second ignoring their defense. Their attack speed and movement speed will decrease.
+1638	Attack speed, movement speed decreased.
+1639	Summon fire arrow from the sky and attack designated target two times in a row. (Attack skill of fire element stage {N}.)
+1640	Gain confidence, increasing constitution and toughness. You will have increased probability to avoid critical hit rate.
+1641	[Fortune]Toughness and Constitution Increased. Chance to avoid fatal injury increased.
+1642	With strong willpower, you will have increased probability to make very strong attack to the enemy.
+1643	[Fortune]Accuracy of very strong attack Increased.
+1644	With deepened thoughts, you will have intelligence and increased evasion rate against magic attacks.
+1645	[Fortune]Intelligence and Magic Evasion Increased.
+1646	With desire to win, you will have increased probability to make critical attacks to the enemy.
+1647	[Fortune]Critical Attack Accuracy Rate Increased.
+1648	With the confidence you feel, you will have defense against physical attacks increased.
+1649	[Fortune]Physical Defense Increased.
+1650	With strong belief, you will have maximum MP increased.
+1651	[Fortune]MAX MP Increased.
+1652	By being in harmony with surroundings, you will be able to earn a bit more affinity than others.
+1653	[Fortune]Acquire bit more Affinity.
+1654	Your moving speed will increase heading to your destination.
+1655	[Fortune]Movement Speed Increased.
+1656	With great will, you will have strength and toughness increased.
+1657	[Fortune]Toughness and Strength Increased.
+1658	After concentrating with care, your dexterity will be increased.
+1659	[Fortune]Dexterity Increased.
+1660	With destined opportunity nearby, you will have increased probability to avoid magic attacks and physical attacks from the enemy.
+1661	[Fortune]Physical/Magic Evasion Increased.
+1662	By maintaining balance of justice, you will have increased probability of accuracy when making physical attacks and magic attacks to the enemy.
+1663	[Fortune]Physical/Magic Accuracy Increased.
+1664	To prepare for the trial, you will have maximum HP increased.
+1665	[Fortune]MAX HP Increased.
+1666	With the attitude of mind, believing that this is the last chance, you will bring up the destructive power to increase physical attack.
+1667	[Fortune]Physical Attack Increased.
+1668	By controlling agitated mind, you will increase dexterity and accuracy of physical attacks.
+1669	[Fortune]Dexterity and Physical Accuracy Increased.
+1670	With the anger surging up inside, you will have increased magic attacks.
+1671	[Fortune]Magic Attack Increased.
+1672	Taking guard against surrounding, your magic defense will increase.
+1673	[Fortune]Magic Defense Increased.
+1674	With the hope of learning new techniques, you will be able to earn a bit more SP.
+1675	[Fortune]Acquire bit more SP.
+1676	You will get used to the dark, decreasing the chance of becoming blinded by the darkness.
+1677	[Fortune]Decrease chance of going blind.
+1678	You will be in a state with happiness and satisfaction, allowing you to acquire a bit more EXP.
+1679	[Fortune]Acquire bit more EXP.
+1680	Dreaming of resurrection, you will have recovery rate of HP and MP increased.
+1681	[Fortune]Recovery rate of HP and MP Increased.
+1682	With guaranteed success, all of your {N} stats will increase.
+1683	[Fortune]Increase all {N} stats.
+1684	[Event]Physical, Magic attack and defense will increase by {N} for {N} minutes.
+1685	[Event]Acquired EXP and SP will increase by {N}% for {N} minutes. (When used with other EXP increase items, it will not exceed limitation of {N}% EXP.)
+1686	Power, Constitution, Agility increases permanently.
+1687	HP increases permanently.
+1688	Physical and Magical evasion increases permanently.
+1689	Cure hunger by paying gold.
+1690	Heal your pet's HP by paying gold.
+1691	Make strike attack against the target.
+1692	Make smash attack against the target.
+1693	Dance to bring up the energy to increase master's attack.
+1694	Splash water to recover master's HP and MP.
+1695	HP will not decrease even with damage.
+1696	Shoots a strong magic arrow to the target.
+1697	Casts a strong lightning bolt from the sky and attacks the target.
+1698	Permanently increases your max HP.
+1699	Increases accuracy and evasion.
+1700	Become immune to crowd control.
+1701	Skill that's being used by Trap NPC and Parasite NPC.
+1702	Decrease the attack speed
+1703	Partially absorb the damage of normal attacks by certain chance
+1704	You have received the glory of Kailux Empire.
+1705	You have received the grace of Dilamun Order.
+1706	Overwhelmed with the Power of Creation, your recovery will be increased and skill cool time will be reduced.
+1707	Receive the power of creation by using the creationary jewel.
+1708	This trap can poison the enemies when it explodes.
+1709	A trap that explodes and poisons the approaching enemy.
+1710	Enemies who step on the trap will be poisoned and have decreased moving speed.
+1711	Your Str, Dex, Int, Con will be increased for a while.
+1712	A mysterious essence. Your ability will be overwhelming for a while.
+1713	Enemies who step on the trap will be stunned and bleed for a while.
+1714	This trap can stun and make the enemies bleed.
+1715	A trap that explodes and stuns the approaching enemy and makes it bleed.
+1716	Honored by the empire, your attack and defense power will be increased.
+1717	Imperial Strike may stun the opponent.
+1718	Dark Touch will drop opponent's physical/magical attack and defense power.
+1719	Aspiring Fireball will give persistent damage to the opponent.
+1720	[World Festival Event] Evey monsters will drop a soccer ball once you equip this unifom.
+1721	Your collected attendance is secured and will not drop to {N}.\r\n
+1722	Your collected attendance is secured and will not drop to {N}.
+1723	Rise in the pride of Titan HP, Physical Defense, accuracy
+1724	Rise in the pride of Night HP, Physical Defense, accuracy.
+1725	Rise in the pride of healers HP, magic defense, accuracy.
+1726	Rise in the pride of the Mages HP, magic defense, accuracy.
+1727	Rise in the pride of rogues HP, Physical Defense, accuracy.
+1728	The Titan will rise as HP, Physical Defense, accuracy.
+1729	The knight will rise by HP, Physical Defense, accuracy.
+1730	The rise in the will of the healer HP, Magic Defense, Accuracy.
+1731	This will rise to the Mage HP, Magic Defense, Accuracy.
+1732	This will rise to the rogue HP, Physical Defense, accuracy.
+1733	The shadow of the night will rise as HP, magic defense, accuracy.
+1734	Absorbs {N}% damage attack skills except for five minutes.�(Applies only to Siege area)
+1735	The HP {N} increased level for {N} minutes.�(Applies only to Siege area)
+1736	Increases the physical and magic defense {N}.�(Applies only to Siege area)
+1737	The one hour siege tower building and Attack Damage increased to {N}% (only applies Siege area)
+1738	Obtain from monsters by wearing a pumpkin [Halloween Event] Halloween Costume Set.
+1739	[Costume] Halloween
+1740	Rise in the pride of the Sorcerer HP, magic defense, accuracy.
+1741	The rise in the will of the Sorcerer HP, magic defense, accuracy.
+1742	[Cash Item] Prevents from being attacked by others. (No effect in PvP zone)
+1743	[Cash Item] An elemental attack atribute has been changed into one of {N} elemental power.
+1744	[Cash Item] An elemental defense atribute has been changed into one of {N} elemental power.
+1745	Deals strong wind damage with whirlwind made by spin attack.
+1746	Strong attack using energy of the light.
+1747	A sphere from the heavens dealing strong damage to enemies.
+1748	Fainted by the impact of light.
+1749	Sacred aura from the spirit of  fallen enemy that causes a stun.
+1750	Bleed for being hit by the fireball.
+1751	Deals fire damage to multiple targets with fireball and make them bleed.
+1752	An intensified earth attack that runs along the ground to your foe.
+1753	Become blind for short time.
+1754	A giant flaming pillar that attacks and blinds multiple enemies.
+1755	Earth attack that throws a dagger into the enemy inflicting serious damage.
+1756	A cool, blue breeze blows arrows with wind damage to the target.
+1757	Charges the dual blade with water element and slay the target.
+1758	Area of Effect skill that begins as a bolt of wind.
+1759	Affected by light element, gain extra phicial defense power.
+1760	Shield that defends using the properties of light.
+1761	Affected by wind element, gain extra dexterity.
+1762	Raises agility attributes using thunder and lightning.
+1763	Affected by earth element, gain extra toughness.
+1764	Strength attributes increase using earth properties.
+1765	Being hit by Ulkan's fire pit will give a great damage along the ever lasting pain.
+1766	[Monster] Belch out fire breath to burn the target and consistently reduces target's HP.
+1767	[Monster] Gathers anger to make a giant fireball and throws it to detonate.
+1768	Being hit by Bache's attack, your legs are completely frozen.
+1769	[Monster] Gathers water drops and throws it to the enemies which will freeze them and reduce the movement speed.
+1770	[Monster] Throws a giant water bomb.
+1771	Muta's clod clung to your body makes you a stone.
+1772	[Monster] Throws stones and dusts created with earth energy and makes you immovable.
+1773	[Monster] Generates avalanche and throws stones.
+1774	Being hit by Kina's blue wind, your evasion and accurcy against Kina have decreased.
+1775	[Monster] Reforms the energy from air into sharp wind and attacks enemies to give damage and decreases evasion and accuracy.
+1776	[Monster] Threatening typhoon attacks the enemies by firing multiple arrows of wind.
+1777	Your field of vision had been blocked by Martin's curse and your magical defense dramatically decreased.
+1778	[Monster] Gathers darkness and curse the enemies to block their vision and decrease the defense.
+1779	[Monster] Attacks with the crystal of madness and gives you a great damage.
+1780	Influenced by ominous light, your attack power dramatically decreased.
+1781	[Monster] Gathers brilliant light to give a great damage and decreases your attack power.
+1782	[Monster] Brings out the dark side of greed and attacks.
+1783	[Guild Skill] With the good guild reputation, all members can purchase goods at discounted price.
+1784	[Guild Skill] With good guild trust, all members can sell goods at a higher price.
+1785	[Guild Skill] During volunteering activity, you can not acquire any of the EXP and SP.
+1786	[Guild Skill] As a volunteer activity, you can share your EXP and SP with every guild members in your party. (Available to all members in the guild)
+1787	[Guild Skill] Amount of gold looted from monsters will be increased to make guild members rich.
+1788	[Guild Skill] Guild Master will summon all  members in the guild to the guild room.
+1789	[Guild Skill] By being sociable with Guild activities, the amount of affinity points gained will be increased by guild members.
+1790	[Guild Skill] Summons guild storage during certain amount of time. (Available to all members in the guild)
+1791	[Guild Skill] Summons a pet trainer during certain amount of time. (Available to all members in the guild)
+1792	[Guild Skill] Teleport to the guild room immediately. (Available to all members in the guild)
+1793	[Guild Skill] Increases amount of EXP and SP gained according to the headcount of guild members in the party.
+1794	[Guild Skill] With the halo of guild, the physical attack power of every guild member will be increased.
+1795	[Guild Skill] With the halo of guild, the magic attack power of every guild member will be increased.
+1796	[Guild Skill] With the support of guild,  physical defense of every guild member will be increased.
+1797	[Guild Skill] With the support of guild,  magic defense of every guild member will be increased.
+1798	[Guild Skill] Increases Attack speed temporally for the caster. (Available to all members in the guild)
+1799	[Guild Skill] Increases Movement speed temporally for the caster. (Available to all members in the guild)
+1800	[Physical Attack] With the rage of Guild Master, user deals damage to maximum {N} enemies around him and stuns them randomly.
+1801	Recovers HP with the light of totem.
+1802	Increases defense with the protection of totem.
+1803	Increases HP and MP covering with the aura of totem.
+1804	Immobilizes the target with the hold of totem.
+1805	[Fortune] Increases defense against Physical and Magic attacks and toughness.
+1806	A strong snowman with hardened snow is made. You will have defense and toughness increased.
+1807	[Fortune] Increases evasion rate against Physical attacks and hit rate of Physical and Magic.
+1808	A happy snowman with all the luck is made. You will have evasion rate against physical attacks and accuracy increased drastically.
+1809	[Fortune] Increases {N} stats and attack power of Physical and Magic.
+1810	A snowman with finest snow is made in perfect shape. You will have all stats increased drastically and your attack power will be more powerful.

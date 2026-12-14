@@ -1,0 +1,2281 @@
+0	Invalid version.
+1	Invalid command.
+2	Invalid password.
+3	Server unavailable.
+4	Network connection failure.
+5	Account ID blocked.
+6	System error.[10]
+7	Unable to create character.
+8	Unknown error.[16]
+9	Access denied.
+10	Account expired.
+11	IP limitation exceeded.
+12	Insufficient account credit points.
+13	Error![24]
+14	Unactivated Account ID.
+15	Whisper failed.
+16	User unavailable
+17	Log on failed.
+18	Update via Launcher.
+19	System Error.[37]
+20	Teleport failed.
+21	High level area
+22	Timed Out.
+23	Error Message 1
+24	Rogue
+25	%s<asd>%d\r\n
+26	, %s<asd>%d\r\n
+27	Gather\\n\\n
+28	, %s<asd> %d\r\n
+29	Beat\\n\\n
+30	%s
+31	, %s\r\n
+32	Rescue\\n\\n
+33	%s number\r\n
+34	Quest Rewards.
+35	%s [%d]
+36	Experience %d\r\n
+37	Active skill\r\n
+38	Consumed MP : %d\r\n
+39	Power : %d
+40	Valid distance : %.1f\r\n
+41	Passive skill \r\n
+42	Event skill\r\n
+43	Character Info
+44	Profile\r\n
+45	Name\r\n
+46	Class\r\n
+47	Level\r\n
+48	Title\r\n
+49	Guild\r\n
+50	No Guild\r\n
+51	Alliance\r\n
+52	No Alliance\r\n
+53	Character Status\r\n
+54	Strength\r\n
+55	Dexterity\r\n
+56	Intelligence\r\n
+57	Constitution\r\n
+58	Stat point\r\n
+59	Attack\r\n
+60	Defense\r\n
+61	Magic Defense\r\n
+62	EXP
+63	SP
+64	Skill\r\n
+65	General\r\n
+66	Special
+67	Action\r\n
+68	Social\r\n
+69	Party\r\n
+70	Quest\r\n
+71	Event\r\n
+72	Status\r\n
+73	Group\r\n
+74	1. Accept
+75	2. Refuse
+76	[%s] quest accepted.
+77	No suitable quests available.
+78	Request
+79	Quit
+80	Forcequit
+81	Class
+82	Head
+83	Hairstyle
+84	Appearance
+85	Character creation error.
+86	Euphoria Gaming - LastChaos
+87	Ready to trade.
+88	Trade successful.
+89	Level: %d
+90	Attack: %d
+91	Magic Attack: %d
+92	Defense: %d
+93	Magic Defense: %d
+94	Weight: %d
+95	Login
+96	Log on
+97	Account ID
+98	Password
+99	Enter chat
+100	Character name
+101	Setting
+102	Display
+103	Screen Resolution
+104	Brightness
+105	Contrast\r\n
+106	Texture Quality
+107	Shadow Quality
+108	BG FX
+109	Visual Distance
+110	Character Model Quality
+111	Reflection\r\n
+112	Filtering
+113	Audio
+114	Background Music
+115	Sound Effects
+116	Moving
+117	Portal
+118	Zone
+119	Place
+120	Transmute
+121	Transmute into Refining Stone
+122	2. Cancel
+123	Character Selection Error
+124	Writer
+125	Entrance
+126	Katar 1
+127	Katar 2
+128	Katar 3
+129	Price : %s
+130	Required level : %d
+131	Required skill point : %d
+132	Required skill :
+133	Required item :
+134	%s %d
+135	News Board
+136	Insufficient inventory space.
+137	Learn
+138	1. Learn skill
+139	Active
+140	Passive
+141	[%s] skill learned.
+142	Unable to learn skill.
+143	Log out
+144	System menu\r\n
+145	Saving\r\n
+146	Zone\r\n
+147	Coordinates\r\n
+148	Memo\r\n
+149	Preparing %s
+150	Using %s
+151	System menu
+152	Disconnected
+153	Dropped %s gold.
+154	Dropped %s %d
+155	Received %s\r\n
+156	No one hears you.
+157	Unable to use equipment.\r\n
+158	Insufficient gold.\r\n
+159	Trade in progress\r\n
+160	No party members available.
+161	Index\r\n
+162	Writing\r\n
+163	Unable to use skill.
+164	Invalid target
+165	Insufficient HP
+166	Insufficient MP
+167	Reply\r\n
+168	Party application in progress.
+169	Insufficient stat points.
+170	Adjustment\r\n
+171	Juno\r\n
+172	Velpist Temple\r\n
+173	Streia \r\n
+174	Prokion Shrine\r\n
+175	Village\r\n
+176	%s %d number\r\n
+177	,%s %d number\r\n
+178	Balrog Defeated
+179	Required Items
+180	%s %d number\\n\r\n
+181	Production Skill\r\n
+182	Attack : %d + %d\r\n
+183	Magic Attack : %d + %d\r\n
+184	Defense : %d + %d
+185	Magic Defense : %d + %d
+186	HP recovery : %d\r\n
+187	MP recovery : %d\r\n
+188	Insufficient gold for transmutation.
+189	Memory scroll\r\n
+190	Teleport in progress.
+191	Trading in progress.\r\n
+192	Transmutation in progress
+193	Sale in progress\r\n
+194	Search\r\n
+195	Equipped %s.
+196	Taking off %s.
+197	Teleport successful.
+198	Date\r\n
+199	Hit\r\n
+200	Hit :\r\n
+201	Game Advisor\r\n
+202	Critical hit!\r\n
+203	Critical damage\r\n
+204	You got %s gold\r\n
+205	Picked up %s %d\r\n
+206	Contents\r\n
+207	Transmutation cost: %I64d
+208	Minoc mine\r\n
+209	Completed\r\n
+210	In progress\r\n
+211	You failed the quest.\r\n
+212	Invalid character name in [
+213	Strength +%d
+214	Dexterity +%d
+215	Intelligence +%d
+216	Constitution +%d
+217	Minimap Options
+218	Subject selected
+219	NPC\r\n
+220	Other players\r\n
+221	Monster\r\n
+222	Party (@)\r\n
+223	Guild (#)\r\n
+224	Transaction ($)\r\n
+225	Whisper ( ! )
+226	System\r\n
+227	Messenger\r\n
+228	Shout(%)\r\n
+229	%s %d\r\n
+230	,%s %d\r\n
+231	Teleport to %s\r\n
+232	Save the princess Nao.
+233	Required condition\r\n
+234	Level : %d ~ %d\r\n
+235	Class : %s\r\n
+236	Personal dungeon skill.
+237	HP consumed : %d
+238	Character Reputation
+239	Good/Evil
+240	PK value\r\n
+241	All
+242	Trade Chat
+243	Endurance : %ld
+244	Bloodseal Ability\r\n
+245	Sealed item\r\n
+246	Bloodseal
+247	Bloodseal limit exceeded.
+248	Bloodseal removal failed.
+249	Server under maintenance
+250	Randol\r\n
+251	Velpist Entrance
+252	Berbank Mill
+253	Courtyard of Endrashil\r\n
+254	Crowd Pool
+255	Mineral port\r\n
+256	Herb Garden\r\n
+257	Streia Entrance
+258	Prokion Entrance
+259	Hizal energy cluster\r\n
+260	Solow energy cluster\r\n
+261	Mudika mine\r\n
+262	Kelgeta mine\r\n
+263	Serel farm\r\n
+264	Gonanda farm\r\n
+265	Alvitar Shrine Entrance
+266	Regorus Totembar
+267	Minoc Mine Entrance
+268	%s(private land)\r\n
+269	Add
+270	Delete\r\n
+271	Combination Box\r\n
+272	Composition Failed.
+273	Composition Successful.
+274	Quest %s (only once)\r\n
+275	Processing
+276	Required skill\r\n
+277	Required item
+278	Processing failed.
+279	Insufficient processing materials.
+280	Processing skill required.
+281	Insufficient processing skill.
+282	Processing successful.
+283	Production\r\n
+284	Select items
+285	%s : %d\r\n
+286	Production Failed.
+287	Production skill required.
+288	Insufficient production skill.
+289	Production successful.
+290	1. Talk\r\n
+291	2. Event\r\n
+292	Quest index\r\n
+293	Possible\r\n
+294	Impossible\r\n
+295	Exceeded accepted quest limit.
+296	Indulgence\r\n
+297	Accept\r\n
+298	Back\r\n
+299	3. Talk
+300	4. Event
+301	Current gold\r\n
+302	Indulgence of body\r\n
+303	Indulgence of spirit\r\n
+304	Name of sealed item
+305	Indulgence of Body
+306	Indulgence of Spirit
+307	Indulgence of Equipment
+308	Buy\r\n
+309	Sell\r\n
+310	3. Cancel\r\n
+311	4. Talk\r\n
+312	5. Event\r\n
+313	Mining Skill
+314	Stone Processing Skill
+315	Herb Processing Skill
+316	Element Processing Skill\r\n
+317	Weapon Crafting skill\r\n
+318	Armor Crafting Skill
+319	Production skill\r\n
+320	No suitable production skill.\r\n
+321	Quest Completed [%s]
+322	1. Save
+323	The box of power
+324	Accessory
+325	Composition Succeeded
+326	Cont. Attk.
+327	Full screen\r\n
+328	Show name(s)
+329	Graphic\r\n
+330	Opening Sale\r\n
+331	Closing Sale
+332	Shop name\r\n
+333	Product
+334	Products for Sale
+335	Merchant Mode
+336	%d unit\r\n
+337	Alchemy Skill\r\n
+338	Normal\r\n
+339	Invalid number of items.
+340	Merchant mode canceled.
+341	Increased %d Attack power
+342	Increased %d Defense
+343	Increased %d Magic Attack
+344	Increased %d Magic Defense
+345	Unable to lock.
+346	Lock Successful.
+347	Deposit
+348	Withdrawal\r\n
+349	Custody Office
+350	Change password.
+351	%d. Cancel it.\r\n
+352	Warehouse\r\n
+353	Fee
+354	Invalid letters.
+355	%d gold
+356	Item upgrade in progress.
+357	Merchant Mode activated.
+358	Out of Service.
+359	Incorrect Password.
+360	Content Error.
+361	Different version.\r\n
+362	Close\r\n
+363	Take over GM position\r\n
+364	Set Advisor
+365	Remove Advisor
+366	Remove member
+367	Guild Registration
+368	Guild Disbandment
+369	Cancel\r\n
+370	Guild Advisor:
+371	Applicant\r\n
+372	Online\r\n
+373	Offline
+374	Required level : Lv %d
+375	Required Skill Points : %d
+376	Current level : Lv %d
+377	You look tired.\r\n
+378	your effort and commitment.
+379	Guild Registration\r\n
+380	Guild Disband\r\n
+381	Guild Management\r\n
+382	Guild %s Level %d\r\n
+383	Guild Name\r\n
+384	Management of guild member
+385	Corps\r\n
+386	Tutorial\r\n
+387	Merac Caron
+388	Dread Garden
+389	Magma River\r\n
+390	Mystic Swamp
+391	Oul Village\r\n
+392	Evil Dungeon\r\n
+393	Den Of Fear\r\n
+394	Combination stopped.
+395	Emergency lock for Warehouse.\r\n
+396	Password for warehouse required.
+397	Change Warehouse password
+398	Current Password\r\n
+399	New Password\r\n
+400	Retype new password\r\n
+401	Check Warehouse password\r\n
+402	Warehouse Password\r\n
+403	Content Error
+404	Insufficient SP.
+405	Guild application successful.\r\n
+406	Guild resignation complete.\r\n
+407	Removal successful.
+408	You removed [%s].
+409	Transfer to Guild Hall
+410	Special effect : Off\r\n
+411	Special effect : On\r\n
+412	Item upgrade effect
+413	Transparency %d%%
+414	Size %d%%\r\n
+415	Sword and Shield\r\n
+416	Staff\r\n
+417	Axe\r\n
+418	Short staff
+419	Bow\r\n
+420	Short sword
+421	Double Sword\r\n
+422	Healer wand
+423	Weapon Trade
+424	Weapon Exchange
+425	Talk
+426	%d. Event\r\n
+427	%d. Cancel\r\n
+428	Armor exchanged successfully.
+429	Weapon Exchange\r\n
+430	Cost\r\n
+431	Weapon list
+432	1. Double Sword\r\n
+433	3. Sword\r\n
+434	5. Bow\r\n
+435	7. Staff\r\n
+436	9. Short sword
+437	Weapon Level\r\n
+438	Weapon Character Class\r\n
+439	Magic Attack\r\n
+440	Weight\r\n
+441	Choose a weapon.\r\n
+442	Reputation\r\n
+443	Memory\r\n
+444	Unknown error.\r\n
+445	%d Reputation Required
+446	Guild Battle\r\n
+447	Unit : 10,000 Gold\r\n
+448	Battle zone : %s
+449	Guild Battle established.\r\n
+450	Guild Battle begins.
+451	[%s] war declaration cancelled.
+452	Guild Battle in progress
+453	Guardian List Renewal
+454	Guardian Registration
+455	Guardian Retirement
+456	Apprenticeship Application
+457	Abandon Apprenticeship
+458	Apprenticeship Management
+459	Apprenticeship Management\r\n
+460	Guardian Application
+461	Abandonment of a apprentice\r\n
+462	Registration for a apprentice\r\n
+463	Apprentice list\r\n
+464	Apprentice - [%s]\r\n
+465	Apprenticeship Request
+466	Apprenticeship Request\r\n
+467	Guardian registration cancelled.
+468	Reset\r\n
+469	Stat Restoration
+470	Abandon Dual Class
+471	%d. Talk\r\n
+472	Stat restoration
+473	Restoration
+474	Gold cost
+475	Abandonment of career\r\n
+476	Insufficient Gold
+477	Royal Knight\r\n
+478	Temple Knight\r\n
+479	Highlander\r\n
+480	War Master\r\n
+481	Archer\r\n
+482	Cleric\r\n
+483	Wizard\r\n
+484	Witch\r\n
+485	Assassin\r\n
+486	Ranger\r\n
+487	Guild Hall
+488	Margadum\r\n
+489	Margadum Jail
+490	Trade event for weapons.\r\n
+491	Trade event for weapons.
+492	1. Weapon Trade
+493	2. Cancel\r\n
+494	Weapon Trade Event\r\n
+495	Crosswords\r\n
+496	You need more reputation.\r\n
+497	Learn skills
+498	%d. learning skills.\r\n
+499	Dual class information
+500	Weapon : Axe\r\n
+501	Bonus Status : Power\r\n
+502	Weapon : Double Sword\r\n
+503	Bonus Status : Intelligence\r\n
+504	Weapon : Bow\r\n
+505	Weapon : Staff\r\n
+506	Bonus Status : Intelligence \r\n
+507	Weapon : Dual sword\r\n
+508	Bonus status : Intelligence
+509	Change job to [%s]
+510	Weapon : Sword\r\n
+511	Bonus Status : Constitution\r\n
+512	Weapon : Sword and Shield\r\n
+513	Weapon : Wand\r\n
+514	Bonus Status : Dexterity\r\n
+515	Weapon : Crossbow\r\n
+516	Weapon : Dual Sword\r\n
+517	Change of Occupation
+518	Weapon trade denied.
+519	Insufficient Strength
+520	Insufficient Dexterity
+521	Insufficient Intelligence
+522	Insufficient Constitution
+523	Insufficient Reputation Points.
+524	[%s] traded for [%s].
+525	Apprenticeship successful\r\n
+526	Guardian application in progress.\r\n
+527	Class changed to [%s].
+528	[%s] class given up.
+529	Wrong message.
+530	[Weight penalty]\r\n
+531	Weapon : short sword.\r\n
+532	Bonus : Dexterity\r\n
+533	Required Power : %d\r\n
+534	Required Dexterity : %d
+535	Required Intelligence : %d\r\n
+536	Required Constitution : %d
+537	2nd-Group1\r\n
+538	2nd-Group2\r\n
+539	2nd-Group3\r\n
+540	2nd-Group4\r\n
+541	2nd-Group5\r\n
+542	2nd-Group6\r\n
+543	2nd-Group7\r\n
+544	2nd-Group8\r\n
+545	2nd-Group9\r\n
+546	2nd-Group10\r\n
+547	Available balance : %d points\r\n
+548	Silver boost %s
+549	Select one
+550	Expired
+551	Payment\r\n
+552	Ok
+553	Payment window\r\n
+554	Filling up\r\n
+555	Your payment : %s\r\n
+556	Current play time : %d
+557	Game time left : %d
+558	Insufficient balance.
+559	Unlimited\r\n
+560	Payment receipt
+561	Payment Method :
+562	Select payment preference\r\n
+563	Help\r\n
+564	Gained +1 reputation.\r\n
+565	Gained 150,000 experience.
+566	Gained 70,000 experience.
+567	Gained 25,000 experience.\r\n
+568	Gained 50,000 experience.
+569	Gained +10 skill points.
+570	Unable to use skills.
+571	You got it!!!\r\n
+572	1) Personal information and menu
+573	1. Personal information window\r\n
+574	2. Menu window\r\n
+575	2) Target window\r\n
+576	1. Information
+577	Set you points.
+578	2. Skill\r\n
+579	hotkeys.
+580	3. Action\r\n
+581	4. Social\r\n
+582	5. Party\r\n
+583	6. Quest\r\n
+584	them.
+585	Chatting\r\n
+586	types of chatting.
+587	Quick slot\r\n
+588	Movement
+589	1. Movement.\r\n
+590	View.
+591	2. Changing camera view.\r\n
+592	direction keys.
+593	Using items\r\n
+594	Trade\r\n
+595	Click it.
+596	Radar
+597	Minimap\r\n
+598	Battle\r\n
+599	automatically attack it.
+600	1. Kinds of skills\r\n
+601	2. Learning skills\r\n
+602	Normal skill\r\n
+603	Passive Skill
+604	Other skills\r\n
+605	requirement to learn them.\r\n
+606	1. Normal
+607	2. Social
+608	3. Group
+609	Hotkeys
+610	1. Enter chatting\r\n
+611	Inventory\r\n
+612	Map\r\n
+613	Status window\r\n
+614	Skills\r\n
+615	Normal actions\r\n
+616	Social actions\r\n
+617	Group actions\r\n
+618	Quest & Event\r\n
+619	Web billboard\r\n
+620	Hiding interface\r\n
+621	Change quick slot bar
+622	2. Quick chatting\r\n
+623	Option\r\n
+624	Friend\r\n
+625	Online
+626	Absence\r\n
+627	Adding group\r\n
+628	Changing group name\r\n
+629	Unknown data.\r\n
+630	Different ID.\r\n
+631	Conversation via messenger\r\n
+632	Moving / Changing camera view\r\n
+633	Talk.\r\n
+634	%s +%d  %d number\r\n
+635	%s heads %d/%d\r\n
+636	%s quantity %d/%d\r\n
+637	level limitation: %d ~%d\r\n
+638	Information
+639	Reputation level: %d\r\n
+640	Novice under traning: %d\r\n
+641	People completed training: %d
+642	Guardian Inauguration
+643	Time Completed
+644	Reading the quest document. \r\n
+645	Caution! \r\n
+646	Unable to smelt.
+647	Treasure Chest
+648	Event period\r\n
+649	Until July 19\r\n
+650	Rep. On
+651	Hunt for Balrog
+652	Rescue the Princess
+653	Ajaka canyon \r\n
+654	Gate of Dimension
+655	Current Quest
+656	Reward\r\n
+657	Rejection \r\n
+658	Cancel quest
+659	Hold
+660	Quest book
+661	Quest Content
+662	Quest Rewards
+663	Quest Progress
+664	Quest Character Level
+665	Level %d
+666	Level %d ~ level %d
+667	Current Quest: (%d)
+668	Completed quest (%d)
+669	Receive reward.
+670	%d minutes %d seconds
+671	ID
+672	Condition
+673	Time
+674	Rank Check
+675	Receive Reward
+676	Security input
+677	Delete Warehouse password
+678	IC Number
+679	Error
+680	Verifying new password\r\n
+681	Error in verifying password\r\n
+682	Enemies killed.
+683	Reputation value: %d
+684	Warehouse Security Setting
+685	Performing quest.
+686	Direction
+687	+4 level 13 weapon
+688	+4 level 21 weapon
+689	+4 level 29 weapon
+690	Defence Potion
+691	Item list
+692	Open treasure chest
+693	Delete password
+694	Password setting
+695	Error in password setting.
+696	Forgot password
+697	Receive extreme stone
+698	Process NPC
+699	Stone Processing
+700	Herb Processing
+701	Energy Processing
+702	Processing Failed
+703	Processing Successful
+704	Insufficient raw material.
+705	Insufficient gold.
+706	Refine Low Quality Stone
+707	Refine Flawed Stone
+708	Refine Quality Stone
+709	Refine Flawless Stone
+710	Refine Zeta Wave Energy
+711	Refine Epsilon Wave Energy
+712	Refine Gamma Wave Energy
+713	Refine Beta Wave Energy
+714	Refine Alpha Wave Energy
+715	Process Yellow Herb Leaf
+716	Process Herb Trunk
+717	Process Green Herb Leaf
+718	Process Herb Thorn
+719	Process Herb Flower
+720	Select Type
+721	 Start Processing
+722	Upgrade Successful
+723	Successfully upgraded with\r\nbooster.
+724	Unable to upgrade
+725	Insufficient Endurance.
+726	Give
+727	list of purchased item
+728	Give items
+729	Item transfer failed.
+730	2st-Group1-tw\r\n
+731	2st-Group2-tw\r\n
+732	2st-Group3-tw\r\n
+733	2st-Group4-tw\r\n
+734	2st-Group5-tw\r\n
+735	2st-Group6-tw\r\n
+736	2st-Group7-tw\r\n
+737	2st-Group8-tw\r\n
+738	2st-Group9-tw\r\n
+739	2st-Group10-tw\r\n
+740	Moon Cake Festival
+741	Crop upgrades may fail.
+742	10,000 Gold
+743	50,000 Gold
+744	200,000 Gold
+745	500,000 Gold
+746	2 Heaven Stones
+747	Boost harvest.
+748	Receive reward
+749	Treasure Chest Event
+750	Open event
+751	Upgrade successful!
+752	Upgrade failed!
+753	Time left: unlimited
+754	Public Notice
+755	Enter public notice content.
+756	Magical Attack power +50\r\n
+757	Defense power +100
+758	Magic Defense power +50
+759	Skill level recovery
+760	Resurrection
+761	Siege Item Combination
+762	Combination Failed. Insufficient\r\nMaterials.
+763	Finance Manager
+764	Guild Finance Manager
+765	Check Tax Income
+766	Withdraw\r\n
+767	Balance: %s gold
+768	Enter Withdraw amount.
+769	Player summoning in progress.
+770	Rename card
+771	Move to A \r\n
+772	Move to B\r\n
+773	Move to C\r\n
+774	Move to D\r\n
+775	Teleport Gate
+776	Teleportation cancelled.
+777	Combined Siege Items.
+778	Boost %s
+779	Sunday
+780	Monday
+781	Tuesday
+782	Wednesday
+783	Thursday
+784	Friday
+785	Saturday
+786	Written by :
+787	Guardian Bonus Event
+788	Duration: July 29 10:00 ~ August 12\r\n9:00
+789	Summer Fruit Event
+790	Melon
+791	Plum
+792	Fall event
+793	Duration : September 17 ~ 30
+794	Success
+795	Failed
+796	Selective Production
+797	Random Production
+798	Production Method
+799	Combined items.
+800	Siege NPC
+801	Required Guild Level : level 5
+802	Required Item: Hero Voucher
+803	Required Guild members : 20
+804	Required gold: 100,000 coins
+805	Siege Request
+806	Mercenary Request
+807	Set Siege Time
+808	Confirm Siege Details
+809	Mercenary Request NPC
+810	Mercenary Registration
+811	Join a Mercenary guild
+812	Join Castle Defense.
+813	Castle Defence guild
+814	Castle Siege date
+815	Castle Siege time
+816	Guild point
+817	Castle Defense point
+818	No Castle Siege
+819	Data
+820	Production failed. Insufficient gold.
+821	Production
+822	Win gold (Sound)
+823	Win drop rate (Sound)
+824	Win experience (Sound)
+825	Win skill (Sound)
+826	You successfully withdraw money.
+827	Guardian Reward
+828	Friend registration cancelled.
+829	Skill cancelled.
+830	Skill Blocked
+831	Attack Blocked
+832	Confirm Usage
+833	Teleport Book
+834	Summon Book
+835	Initialise Stat Card
+836	Initialise Battle Skill Card
+837	Initialise Special Skill Card
+838	Initialise Capability Card
+839	Character Slots expanded.
+840	Expanded slot 1
+841	Expanded slot 2
+842	Expanded slot 1: %5d
+843	Expanded slot 2: %5d
+844	Permit summon
+845	Duration\r\n
+846	Year
+847	Date
+848	Server Error
+849	Enter New Character Name
+850	Guild Name Change Card
+851	Enter New Guild Name
+852	%s guild
+853	Character Slot Expanded.
+854	Expansion Duration :
+855	Non-exchangeable item.
+856	Pet Acquisition Quest
+857	Game Portal Opening Event
+858	Receive Castellan guild costume.
+859	Pet Information
+860	Command
+861	Receive Castelan guild title.
+862	Vital Power
+863	Degree of Starvation
+864	Degree of Sympathy
+865	Technical point
+866	Unable to train.
+867	Training successful
+868	Pet Training
+869	Mount Training.
+870	Reset Skills
+871	Mount Training
+872	Pet Mount Training
+873	Select game title
+874	Signal
+875	Choose the game title
+876	's
+877	Weapon traded successfully.
+878	Supply items
+879	5 Boosters
+880	5 Moon stones
+881	2pan4pan 10 liquid potion
+882	Opening treasure chest
+883	Your pet leveled up.
+884	Vital power: %d%d
+885	Degree of starving: %d
+886	Degree of sympathy: %d%%
+887	Technical points: %d
+888	Marathon event
+889	[0~100] Insert the number
+890	Input
+891	Free PK Zone
+892	Ranking PK Zone
+893	Insufficient event time (only
+894	2005 Christmas event
+895	Checking the connection time
+896	Event period: Dec. 23 2005 ~ Dec. 30,\r\n2005
+897	Event period: Dec. 30, 2005 ~ Jan. 3, 2006
+898	Scythe
+899	Fallarm
+900	Trade weapon or armor
+901	Trade armor
+902	Trade event \r\n
+903	Class list \r\n
+904	Name of armor \r\n
+905	Level of armor \r\n
+906	Elementalist \r\n
+907	Specialist \r\n
+908	Pepero day event \r\n
+909	Weapon & Armor Trade event
+910	Level 29 and above weapon..
+911	Required Weapon: Fallarm
+912	Strength: Increased Physical Defense
+913	Dexterity: Increased Accuracy\r\n
+914	Intelligence: Increased Magical Attack
+915	Job Transfer Stat: Intelligence
+916	Required Weapon: Scythe\r\n
+917	Attack first\r\n
+918	Double attack \r\n
+919	Hold \r\n
+920	Protect\r\n
+921	Temple of forgetfulness \r\n
+922	Boost
+923	Mystery
+924	Pets
+925	Vanity
+926	Other
+927	Packages
+928	Details
+929	Clear all
+930	Purchase
+931	Purchased
+932	Transaction
+933	Transfer
+934	Item Mall
+935	CHECKOUT
+936	Records
+937	Recharge AP
+938	Shopping Cart
+939	Item price
+940	Cash balance
+941	Item example
+942	Purchased Items
+943	Character Inventory
+944	Quantity
+945	Price
+946	Package information
+947	Enter the coupon number \r\n
+948	Coupon event \r\n
+949	DB error \r\n
+950	System error
+951	Valentine's Day Event \r\n
+952	Event Period: Feb. 10, 2006 ~ Feb. 17, 2006
+953	Pony \r\n
+954	Horse \r\n
+955	Knight Mare\r\n
+956	Hatchling\r\n
+957	Drake \r\n
+958	Dragon \r\n
+959	silver boost %s
+960	gold boost %s
+961	Release
+962	Release Sealed Pet
+963	to the Pet's level
+964	%d hour %d min
+965	Make A
+966	Make B
+967	Dragon Weapon Production
+968	Knightmare Armor Production
+969	Required Materials
+970	Class A Item
+971	Class B Item
+972	Harvest Pet Component
+973	Sacrifice Pet
+974	Merge item
+975	Refer friends
+976	Friend registration
+977	Waiting
+978	Registration
+979	Able to reward
+980	Unable to reward
+981	Reward accomplished
+982	reward
+983	No more friends possible
+984	Already registered
+985	Wrong name
+986	Time left :
+987	%dday \r\n
+988	%dhour \r\n
+989	%dminute
+990	%dsecond
+991	The Feast of Aphrodite
+992	Period: 2006. 3. 10 ~ 2006. 3. 17\r\n
+993	Fire spirit
+994	Wind spirit
+995	Water spirit
+996	Earth spirit
+997	Sakura event
+998	Gloves, boots
+999	Reset pet skills
+1000	Featured
+1001	Popular
+1002	Reset Pet Skills\r\n
+1003	To Purchase Cash Points:
+1004	X O Quiz Event
+1005	Event Date: Coming soon
+1006	Event Date: Coming Soon
+1007	      15 correct answers: 10 Moonstones
+1008	      18 correct answers: 5 Heaven Stones
+1009	      20 correct answers: 10 Heaven Stones
+1010	Remaining Time: %dseconds
+1011	%d year
+1012	%d month
+1013	%d day
+1014	OX event
+1015	Purchased Item checklist
+1016	Cash Points: %d
+1017	Platinum boost %s
+1018	Meld
+1019	Caution!
+1020	Book of Melding
+1021	Equal Party
+1022	Precedence Party
+1023	Combat Party
+1024	Party Type Selection
+1025	Party registration
+1026	Party announcement
+1027	Required class
+1028	Level limit
+1029	Party member list available
+1030	Number
+1031	Character Name
+1032	Platinum refining effects
+1033	Party Type\r\n
+1034	Party list available\r\n
+1035	Party gathering pop-up\r\n
+1036	Party type\r\n
+1037	Party Matching System
+1038	Party Member Registration
+1039	Available Party Members List
+1040	Parties Recruiting Members
+1041	Delete Application\r\n
+1042	Invite
+1043	Enter Announcement
+1044	Already registered\r\n
+1045	Different party type\r\n
+1046	Combined Ability
+1047	Exchange platinum refining stone\r\n
+1048	Exchange products\r\n
+1049	Exchange +1 platinum refining stone\r\n
+1050	Exchange +2 platinum refining stone\r\n
+1051	Exchange +3 platinum refining stone\r\n
+1052	Delete registration\r\n
+1053	Costume/Cover
+1054	Limited Qty
+1055	Internetcafe
+1056	Exchange Platinum refining stone\r\n
+1057	Raindrop Event
+1058	5 Candies
+1059	5 Greatest Healing Potions
+1060	One Effort scroll
+1061	One Lucky scroll
+1062	One Extreme Stone
+1063	Exchange for a reward.
+1064	Football event
+1065	Availabe: %d\r\n
+1066	Sold Out\r\n
+1067	Period : November 20 ~ December 4
+1068	Cancel pet mount training\r\n
+1069	Delete/Cancel\r\n
+1070	Time remaining
+1071	Unavailable item\r\n
+1072	Window to choose bundle\r\n
+1073	Separate
+1074	Big Book of UnMelding
+1075	Melded Item
+1076	Insect collecting box
+1077	You collected %s.
+1078	Total: %d point
+1079	The insect collecting event
+1080	Date : September 10, 2007 ~ September 24, 2007
+1081	Summer insect collecting event
+1082	Date: August 7, 2007 ~ August 28, 2007
+1083	point 1~25 : 500 Gold
+1084	Point 26~40 : 3 Scrolls of Memorization
+1085	Point 41~55 : 5 Great Mana Potions
+1086	Point 56~70 : 5 Great Healing Potions
+1087	Point 71~85 : 2 Moonstones
+1088	Point 86~100 : 5 Moonstones
+1089	Point 101~115 : 2 sweet melons
+1090	Point 116~120 : 2 sour plums
+1091	Point 121~125 : 2 sweet watermelons
+1092	Point 126~130 : 1 heaven stone
+1093	Point 131~159 : 2 heaven stones
+1094	More point 160 : 3 heaven stones
+1095	LastChaos Messenger\r\n
+1096	Group
+1097	Block
+1098	Friends list\r\n
+1099	Blocked list
+1100	Friends
+1101	Add New Group\r\n
+1102	Delete Group\r\n
+1103	Change Group name\r\n
+1104	Move Group\r\n
+1105	Block\r\n
+1106	Add Friends\r\n
+1107	Input your name\r\n
+1108	Friend request\r\n
+1109	Add error\r\n
+1110	Delete character\r\n
+1111	Delete error\r\n
+1112	Character block\r\n
+1113	Input character name.\r\n
+1114	Block error\r\n
+1115	Recover block\r\n
+1116	Error\r\n
+1117	Add new Group\r\n
+1118	Input new Group name.
+1119	Chatting error\r\n
+1120	Members in chat (%d)\r\n
+1121	Rent\r\n
+1122	unable to throw away\r\n
+1123	Event room
+1124	Egeha
+1125	Quest item collection started.\r\n
+1126	Titan weapons\r\n
+1127	Knight weapons\r\n
+1128	Healer weapons\r\n
+1129	Mage weapons\r\n
+1130	Rogue weapons\r\n
+1131	Sorceror weapons\r\n
+1132	Weapon name\r\n
+1133	Weapon level\r\n
+1134	User class\r\n
+1135	lending period\r\n
+1136	Row
+1137	%d days\r\n
+1138	%s Castle Siege Area
+1139	Gift Purchases
+1140	Confirm Gift Delivery
+1141	Confirm Gift Receipt
+1142	Gifts Received
+1143	Send Gift
+1144	Send
+1145	Items Sent
+1146	Recipient
+1147	Sender
+1148	Gift Box Receipt
+1149	Received :
+1150	Sent By :
+1151	Message
+1152	Recipient & Message Form
+1153	Complete to send gift
+1154	Error Sending Gift
+1155	Accept Gift
+1156	Error Receiving Gift
+1157	Transfer Gift
+1158	Moon Cake Event
+1159	Make a Moon Cake.\r\n
+1160	Promotional Package
+1161	Promotional Package reward.
+1162	2. A random Accessory
+1163	Serial number.
+1164	Hunt the Pandora's Box!\r\n
+1165	The monster arrives
+1166	<secret properties>
+1167	Christmas Event
+1168	score: %d
+1169	Chocolate Wrapping Paper
+1170	Valentines Event
+1171	event period: 2010.02.10 ~ 2010.02.24
+1172	Collection Box Exchange
+1173	Blue Parchment Paper
+1174	Pink Parchment Paper
+1175	2007 Feast of Aphrodite
+1176	Feast of Aphrodite
+1177	--- Aphrodite's Love Spells ---
+1178	Get the Love Spell
+1179	Easter Egg Hunt
+1180	Event Runs:
+1181	Songkran Festival
+1182	1. Silver and gold bowls
+1183	2. Action: Water spray
+1184	3. Collector Ryl
+1185	Happy Songkran day!
+1186	Guardian day event.
+1187	Exchange
+1188	Form Party
+1189	Assign leader
+1190	Apply to Guild
+1191	Collect the carnations!
+1192	Event : May 20, 2008 ~ May 27, 2008
+1193	Event Qualifications: Levels 1 to 24
+1194	Event: May 20, 2008 ~ May 27, 2008
+1195	Favors for a guardian
+1196	Enjoy the event!
+1197	Event: May 20 2--08 ~ May 27th 2008.
+1198	Event for Family Month
+1199	Please enjoy!
+1200	Low level Event
+1201	Carnation Collection
+1202	Guardian Event
+1203	You choose %s.
+1204	You received %s.
+1205	join the event
+1206	reward description
+1207	3 consecutive wins: 5 Rejuvenation potions
+1208	6 consecutive wins: 1 Heaven stone
+1209	7 consecutive wins: 2 Heaven stones
+1210	8 consecutive wins: 3 Heaven stones
+1211	coupon
+1212	Renewing
+1213	Guild name
+1214	stop and claim reward
+1215	challenge again
+1216	Number of wins
+1217	Find Wendy bear!
+1218	Receive coupon
+1219	Using  coupon
+1220	choose the weapon
+1221	Pet Name Tag
+1222	Change armor
+1223	Armor successfully changed
+1224	Independence Day Celebration
+1225	Unique Item Drop Descriptions
+1226	Titan Skills
+1227	Knight Skills
+1228	Healer Skills
+1229	Mage Skills
+1230	Rogue Skills
+1231	Sorcerer Skills
+1232	Origami event
+1233	folding paper\r\n
+1234	Combination of colored papers\r\n
+1235	Green\r\n
+1236	Red\r\n
+1237	Silver\r\n
+1238	Gold\r\n
+1239	It cannnot be combined. \r\n
+1240	%s (%s/%s) Amount
+1241	Move to E
+1242	Master Tower Main Menu
+1243	Good day. Sir.
+1244	Select the ability
+1245	Operation
+1246	Barrier Upgrade.
+1247	Repair
+1248	Upgrade available
+1249	Select the tower
+1250	Upgrade Attack towers
+1251	Upgrade Defense towers.
+1252	Resurrection point %d
+1253	Remaining time
+1254	Waiting.
+1255	Move to Resurrection point
+1256	Endurance
+1257	Upgrade attack tower.
+1258	Upgrade Defense towers
+1259	Effection
+1260	%d grade
+1261	%s %d%% increasing
+1262	Strengthening Gate Barrier
+1263	Type
+1264	Offensive
+1265	Defensive
+1266	Warp
+1267	Short Distance
+1268	Long Distance
+1269	Speed decrease
+1270	Ability decrease.
+1271	Teleport
+1272	Short distance magic attacks.
+1273	Decreases enemies attack abilities.
+1274	Total gold
+1275	%I64d gold
+1276	Repairing Tower
+1277	on standby
+1278	Purchasing  Resurrection point
+1279	Resurrection point  %d
+1280	Already upgraded
+1281	You used other post.
+1282	Fail to capture.
+1283	Attack tower
+1284	Defense tower
+1285	Castle gate
+1286	Repairs complete.
+1287	Resurrection Point
+1288	Trick or Treat!
+1289	Halloween Event
+1290	1. Halloween Costume for Event
+1291	2. Jack-0'-lantern (Pumkinhead)
+1292	3. Witch's or Wizard's hat
+1293	4. Pumpkin Ghosts
+1294	Purchase Skill
+1295	Post Msg
+1296	Update
+1297	Position
+1298	Experience Donated
+1299	Reputation Point Donated
+1300	Lv.
+1301	Content
+1302	Required Level
+1303	Required G P
+1304	Required Guild skill
+1305	Location
+1306	Exploit
+1307	Cumulative points
+1308	Members Online
+1309	Guild Lv.
+1310	Total Members
+1311	Average lv.
+1312	Occupation
+1313	None
+1314	Guild emblem
+1315	[Period : 1 year]
+1316	Guild Point Total
+1317	Exploit point
+1318	Hostile Guilds
+1319	Member Info
+1320	Guild skill
+1321	Guild board
+1322	Guild Control
+1323	Invalid Number
+1324	Off line
+1325	Use a guild board
+1326	Guild notice updated.
+1327	Guild notice successful
+1328	Repaircost: %s
+1329	Tomb Guard
+1330	Enter
+1331	Condition of Dungeon
+1332	Management
+1333	Pollution level
+1334	Level of difficulty
+1335	Controller
+1336	Pollution level %
+1337	Level of Difficulty%
+1338	Control of admission fee
+1339	Admission fee %
+1340	Control of hunting fee
+1341	Hunting fee%
+1342	Merry Christmas!
+1343	Christmas Tree Decoration
+1344	1. Christmas tree decoration.
+1345	2. Christmas gift box.
+1346	21th Dec. 2010 - 4th Jan. 2011
+1347	Happy new year!
+1348	New years event
+1349	PK Wins %s/%s
+1350	guild point (GP)
+1351	Dungeon lords Management
+1352	Completion
+1353	Editing complete.
+1354	Editing failed.
+1355	MC Market
+1356	Move to Stage
+1357	Recall Party Member
+1358	Move to next Stage
+1359	Move to Waiting Room
+1360	Monster Combo
+1361	Murderer
+1362	plunderer
+1363	Hunter
+1364	Rider
+1365	Saint Knight
+1366	chevalier
+1367	Dratan Sand-river gate
+1368	Cherry Tree (Sakura) Event
+1369	Hand over compost.
+1370	Check Email For Activation!
+1371	Exit Shop
+1372	List of hidden treasure
+1373	Event: mm,dd,yyyy ~
+1374	Strayana
+1375	Dark Mist Town
+1376	Holding money: %I64 Gold
+1377	%d Gold %d Points
+1378	Approval
+1379	Connected Server
+1380	Changing party type
+1381	None grade
+1382	Duration: %d second(s)\r\n
+1383	PvP Info\r\n
+1384	Resists\r\n
+1385	Rank\r\n
+1386	None rank\r\n
+1387	Phys Attack\r\n
+1388	Phys Defense \r\n
+1389	Phys Hit Rate
+1390	Phys Evasion\r\n
+1391	Critical\r\n
+1392	Movement Speed\r\n
+1393	Magic Hit Rate\r\n
+1394	Magic Evasion\r\n
+1395	Deadly\r\n
+1396	Fire\r\n
+1397	Earth\r\n
+1398	Light\r\n
+1399	Water\r\n
+1400	Wind\r\n
+1401	Dark\r\n
+1402	Log Out
+1403	PVP Arena
+1404	The Proving Ground
+1405	Trash can
+1406	Basic
+1407	Tribe\r\n
+1408	Human kind\r\n
+1409	Animal kind\r\n
+1410	Sincerity\r\n
+1411	Hunger\r\n
+1412	Accuracy rate\r\n
+1413	Evasion\r\n
+1414	Name : %s
+1415	Pet level : %d
+1416	Strength : %d
+1417	Dexterity : %d
+1418	Intelligence : %d
+1419	Health : %d
+1420	Juno passage
+1421	Dratan passage
+1422	Welcome to Phoenix Club.\r\n
+1423	The Advantages of Phoenix\r\n
+1424	Register as Phoenix.\r\n
+1425	Registration succesfully done.\r\n
+1426	Special Skill
+1427	3. Rebirth of Phoenix
+1428	Receiving crystal of Phoenix
+1429	The Quanian's Cave
+1430	Phoenix Rebirth
+1431	Receipts
+1432	Disposable
+1433	Knife
+1434	Energy Collector
+1435	Leggings
+1436	Charm
+1437	Magic stone
+1438	Shiny stone
+1439	Ear ring
+1440	Offense kind pet
+1441	Merchant Mart
+1442	Amount
+1443	Due date
+1444	State
+1445	Item Info
+1446	# Items : %I64d
+1447	Amount: %s
+1448	# items
+1449	Sell item
+1450	Complete registration
+1451	Canceled Sale
+1452	Complete
+1453	Sale(%d days)
+1454	Return(%d days)
+1455	Complete Receipts
+1456	Purchase(%d days)
+1457	Misty canyon entrance
+1458	Misty canyon
+1459	Ebony Mine entrance
+1460	Ebony Mine
+1461	Good luck for you.
+1462	Purchase an admission ticket.
+1463	Attention
+1464	Recommend Party admission.
+1465	Party admission
+1466	Individual admission
+1467	Guild admission
+1468	Cube status
+1469	Cube Master : %s
+1470	Cube point
+1471	Experience the Merchant Mart.
+1472	Service Error
+1473	Setting for Pet AI
+1474	go over settlement duration
+1475	Buyer : %s
+1476	Seller : %s
+1477	Owner : %s
+1478	The Spirit Cave entrance
+1479	The Quanian's Cave entrance
+1480	The Golem's Cave entrance
+1481	Status of Private CP
+1482	Private CP : %d
+1483	My Guild
+1484	The Floraim's Cave
+1485	The Floraim's Cave entrance
+1486	consumed items
+1487	Str
+1488	Dex
+1489	Int
+1490	Con
+1491	Night Shadow
+1492	Hit Points
+1493	Mana Points
+1494	Lv
+1495	Stash
+1496	Normal (%d)
+1497	scenario (%d)
+1498	supplementary story (%d)
+1499	Night Shadow (%d)
+1500	(Finish)
+1501	(expeditionary team)
+1502	GP
+1503	progress message (%d)
+1504	Changing pattern
+1505	Selecting color
+1506	Selecting pattern
+1507	Red
+1508	Orange
+1509	Yellow
+1510	Green
+1511	Blue
+1512	Dark blue
+1513	Purple
+1514	Black
+1515	White
+1516	Heart
+1517	Clover
+1518	Spade
+1519	Supporter
+1520	Accept Elizabeth's Enhancement
+1521	Refusal to trade
+1522	Refusal to invite
+1523	Ignore
+1524	Offer
+1525	Affinity
+1526	Make a friend
+1527	Welcome to Alien!
+1528	you need 200 million gold.
+1529	Befriend Sio
+1530	Use Sio Merchant
+1531	Info of Affinity point
+1532	Manufactured item
+1533	Bound item
+1534	Speed : %.1f
+1535	Effect : %s
+1536	Set item ( %d / %d )
+1537	Voucher
+1538	Fellowship(@)
+1539	Fellowship
+1540	Group %d
+1541	Check your version
+1542	Upgrade successful. +%d increased.\r\n
+1543	Upgrade failed. -%d decreased.\r\n
+1544	Nightshadow
+1545	Mondshine
+1546	Chapel in Mondshine
+1547	Remaining Time : %d sec
+1548	Delete friend
+1549	Normal item
+1550	Special item
+1551	Gain randomly
+1552	Open the box
+1553	No members available.
+1554	Equal party
+1555	No matching level
+1556	Unable to enter
+1557	Info of distribution
+1558	Party type : %s
+1559	Add a member
+1560	Delegate fellowship leader
+1561	Appoint to commander
+1562	Cancel appointment to commander
+1563	Kick from fellowship
+1564	Investigate
+1565	Info of member
+1566	Battle/Peace Mode
+1567	Auto matching - party
+1568	Disband party
+1569	Quit party
+1570	Change a party type
+1571	Member of party
+1572	Change to fellowship
+1573	Info of party
+1574	Distribute EXP of fellowship
+1575	Member of fellowship
+1576	Manage fellowship
+1577	Disband fellowship
+1578	Quit fellowship
+1579	Info of fellowship
+1580	Accurate Crafting
+1581	Fancy Crafting
+1582	Sharp Crafting
+1583	Strong Crafting
+1584	Material Crafting
+1585	Crafting
+1586	Chairman of Craftsman Association\r\n
+1587	Accurate Armor Craftsman's Certificate \r\n
+1588	Fancy Armor Craftsman's Certificate \r\n
+1589	Sharp Weapon Craftsman's Certificate\r\n
+1590	Strong Weapon Craftsman's Certificate\r\n
+1591	Material Craftsman's Certificate\r\n
+1592	Craftsman NPC
+1593	Accurate Armor Crafting Skills \r\n
+1594	Fancy Armor Crafting Skills\r\n
+1595	Sharp Weapon Crafting Skills\r\n
+1596	Strong Weapon Crafting Skills\r\n
+1597	Material Crafting Skills\r\n
+1598	Required Skill Level\r\n
+1599	Register a fellowship
+1600	Cancel to target
+1601	Target
+1602	Mark : Foot
+1603	Mark : Knife
+1604	Mark : Dung
+1605	Mark : skeleton
+1606	Acquired a Craftsman's Certificate.\r\n
+1607	Combine successful
+1608	Drop successful
+1609	Friendship successful
+1610	You receive all rewards.
+1611	Receive Present
+1612	Unbreakable item
+1613	Fellowship member
+1614	Manage Fellowship
+1615	Fellowship disband
+1616	Fellowship info
+1617	Collect Fellowship item
+1618	No more gain soul.
+1619	Evolve your pet
+1620	Sio`s
+1621	Cool time : %dmin %dsec
+1622	Cool time : %dsec
+1623	Pet Evolve
+1624	Evolve
+1625	used Raid zone : %s
+1626	Weapons
+1627	Collection, failed.
+1628	Collection, Success!!
+1629	Upgrading Character
+1630	Reinforce Equipment
+1631	Empowers Ability
+1632	Convenience
+1633	NightShadow Skills
+1634	Declare Guid Battle
+1635	Surrender Guild Battle
+1636	Opening and Celebrating Event
+1637	Duration:  2010. 1. 7 ~ 2010. 2. 6
+1638	Event 1. Collect Blessed Bottle
+1639	%I64d
+1640	Increased %d additional Attack
+1641	Increased %d additional Defense
+1642	Restore Canceled Quests
+1643	complete
+1644	The title selecting window
+1645	Delete the title
+1646	No option
+1647	Select
+1648	Time: unlimited
+1649	Affinity Info
+1650	Event Period:
+1651	LacaRette
+1652	Receive the Token
+1653	LacaRette error
+1654	Drawing now.
+1655	Insufficient token.\r\n
+1656	The type of token\r\n
+1657	Current token
+1658	Required token
+1659	Remaining token\r\n
+1660	The number of use
+1661	The type of course\r\n
+1662	Event period:
+1663	"World festival event" information
+1664	Cheering event Information
+1665	Register Winning Flag
+1666	Application Status
+1667	Receive Rewards
+1668	Event application
+1669	Successful event application
+1670	Failed event application
+1671	Application method : %s
+1672	Chosen nation : %s
+1673	Chosen nation : %s, %s
+1674	Available only Flag item
+1675	Receive a Cheering Card
+1676	The Tomb of Theos.
+1677	The Lust Trum.
+1678	Welcome traveler!
+1679	Accept Enhancements.
+1680	Enhancements successful!
+1681	The dungeon time.
+1682	Place an item
+1683	Socketing
+1684	Socketing Complete
+1685	Melding
+1686	Melding Complete
+1687	Upgrading
+1688	Upgrade Complete
+1689	Removal
+1690	Retry
+1691	Socket Items
+1692	%d SOCKET SUCCESS!
+1693	SOCKET FAIL!
+1694	Meld Jewels
+1695	Upgrade Jewels
+1696	Remove Jewels
+1697	Cost
+1698	Retry Socketing
+1699	Place a scroll.
+1700	Purchase Materials
+1701	Socket Processing Impossible
+1702	Socket Processing Available
+1703	Sockets:
+1704	Empty\r\n
+1705	One more chance.
+1706	Failed to create Socket
+1707	Use
+1708	See attendance status
+1709	[%s]'s attendance status.
+1710	Use Info
+1711	acquired Info
+1712	GP consumed : %d
+1713	Confirm (Play the tutorial)
+1714	Increased A +% Reputation.
+1715	Professional
+1716	Register as a merchant
+1717	Registration Information
+1718	Required level: 50Lv ~ 55Lv
+1719	Need SP: 2000
+1720	Reputation: 5
+1721	Nas: 100000000
+1722	Akan Temple
+1723	Akan Temple Entrance
+1724	Remaining chances : %d
+1725	Guardian gives up
+1726	%dhour ~ %dhour
+1727	%d
+1728	Guardian System
+1729	Your Guardian's Details
+1730	Login Time (EST)
+1731	Trained
+1732	Active Apprentices
+1733	Apprentices Trained
+1734	Success Rate
+1735	Apprentice Failures
+1736	Registered as [%s]
+1737	Find Scream Halloween mask
+1738	Costume 1
+1739	Costume 2
+1740	3. Find Scream Halloween mask
+1741	Costumes of Castle owner
+1742	Required GP: %d
+1743	Target: Guild members
+1744	Target: A guild member
+1745	Target: Enemies
+1746	Consumable Goods
+1747	Equipment Goods
+1748	Service Goods
+1749	none
+1750	Drop Rates
+1751	Mixed
+1752	HP Extension
+1753	MP Extension
+1754	Velocity of Light
+1755	HP Recovery
+1756	MP Recovery
+1757	Dual Recovery
+1758	Pet items
+1759	Monster Mercenary
+1760	Spell sheets
+1761	Remainders
+1762	Trivia Valley
+1763	physical, magic attack +%d
+1764	defense +%d
+1765	[Mercenary]
+1766	Grade S
+1767	Grade A
+1768	Grade B
+1769	Grade C
+1770	Grade: %s
+1771	Skill: %s
+1772	Summoning mercenary disabled
+1773	Reserved castle siege time
+1774	Area
+1775	Defender information
+1776	My information
+1777	Castle siege connection
+1778	Castle owner's guild
+1779	Defender's mercenary
+1780	Offense's guild
+1781	Offense's mercenary
+1782	Change character's appearance
+1783	Titan Ranking
+1784	Knight Ranking
+1785	Healer Ranking
+1786	Mage Ranking
+1787	Rogue Ranking
+1788	Sorcerer Ranking
+1789	Nightshadow Ranking
+1790	Guardian Ranking
+1791	Achieved Date
+1792	See more ranking info
+1793	Ranking List
+1794	Friend list
+1795	Total AP
+1796	Quantity: %d
+1797	Wishlist
+1798	Transport all
+1799	Empty Cart
+1800	Wear consume
+1801	Add to Shopping Cart
+1802	Add to Wishlist
+1803	Remove from your Wishlist
+1804	Boosts
+1805	Gear
+1806	Misc
+1807	New Items
+1808	Discount Items
+1809	Popular Items
+1810	Boosters
+1811	Enhancements
+1812	Potions
+1813	Mercenaries
+1814	Others
+1815	XP
+1816	Drop
+1817	HP/MP
+1818	Sockets
+1819	Pet Items
+1820	Scrolls
+1821	Cards
+1822	Accessories
+1823	Befriend %s
+1824	Use %s Merchant
+1825	Valley of the Moon
+1826	Payment window
+1827	Release the transformation
+1828	Keep the transformation
+1829	Package Information
+1830	Added to Wishlist.
+1831	Required Affinity: %s %d
+1832	(Input limit, 3 lines)
+1833	Assault Captain
+1834	Support Captain
+1835	Scout Captain
+1836	Assault Squad
+1837	Support Squad
+1838	Scout Squad
+1839	Squads assigned
+1840	Captains assigned
+1841	Beneficial time: Starting from 19:00.
+1842	Today's||Enchant increase probability
+1843	%s acquired item %s.
+1844	Laca Ball
+1845	available
+1846	total
+1847	Receive the Homecoming reward
+1848	Receive Birthday present\r\n
+1849	Check Birthday
+1850	[%s]take item again
+1851	Akan Temple Normal
+1852	Akan Temple Hard
+1853	Unit setting
+1854	Resetting Raid.
+1855	Sacred Tree\r\n
+1856	Drake's Nest\r\n
+1857	Welcome to Last Chaos!\r\n
+1858	Full channel mode\r\n
+1859	Merchant channel mode\r\n
+1860	Channel\r\n
+1861	Channel chatting mode
+1862	Normal chatting mode
+1863	%s shouts, %s.\t\r\n
+1864	Probationary Gladiator\r\n
+1865	Expert Gladiator\r\n
+1866	Senior Gladiator\r\n
+1867	Royal Rumble\r\n
+1868	Cancel Royal Rumble application.\r\n
+1869	The Royal Rumble Application\r\n
+1870	Holding battle field point\r\n
+1871	Accumulated battle field point\r\n
+1872	Royal Rumble schedule\r\n
+1873	Master Stone\r\n
+1874	Upgrade\r\n
+1875	Upgrade using Master Stone\r\n
+1876	Treasure Map\t\r\n
+1877	Unable to mount pet.
+1878	Tarian
+1879	 Register guild emblem
+1880	 Select background
+1881	Guild emblem registration license
+1882	Financial manager
+1883	Guild financial manager
+1884	Guild Tax Depot
+1885	See more
+1886	Guild storage
+1887	Expiration : %s
+1888	Stock or release.
+1889	Item Name(breakdown)
+1890	Already in use.
+1891	Stock
+1892	May use guild storage
+1893	Use storage
+1894	Usable
+1895	Last Rank
+1896	Last week
+1897	This week
+1898	Achieved
+1899	Royal Rumble Ticket
+1900	Time Left
+1901	Chaotic
+1902	Bloody-Mir
+1903	Mondshine Sio\r\n
+1904	Tarian Lakin
+1905	Listing Ranking Information
+1906	User announcement
+1907	Guild data error
+1908	g_apply
+1909	g_invite
+1910	Use EXP
+1911	EXP accumulation info
+1912	EXP accumulation rate
+1913	Accumulated EXP
+1914	Accumulated EXP: %I64d
+1915	Apply to the pet
+1916	Apply to the character\t
+1917	Cool down\t
+1918	Return
+1919	Reply:
+1920	More than 30 minutes
+1921	Less than 30 minutes
+1922	Inbox
+1923	Outbox
+1924	%d ~ MAX
+1925	Transferable EXP: %I64d
+1926	Reply\t
+1927	Mail sent successfully.\t
+1928	Additional HP Increased %d
+1929	EX-Rogue\r\n
+1930	EX-Assassin\r\n
+1931	EX-Ranger\r\n
+1932	EX-Rogue Highest Level
+1933	EX-Rogue Ranking\r\n
+1934	EX-Rogue Weapons\r\n
+1935	Weapon : Short Sword\r\n
+1936	Strength: Increased Physical Defense.\r\n
+1937	Learn EX-Rogue Skills.\r\n
+1938	Re-form\t\r\n
+1939	Middle Grade Re-form\t\r\n
+1940	Advanced Grade Re-form\t\r\n
+1941	Re-form System\t\r\n
+1942	Unjudged Item\t\r\n
+1943	Re-form Unavailable\t\r\n
+1944	Re-form in Process\t\r\n
+1945	World Server
+1946	To log in screen\r\n
+1947	Bag 1.\r\n
+1948	Bag 2.\r\n
+1949	Bag 3.\r\n
+1950	Bag 4.\r\n
+1951	Zoom Out\t
+1952	Atlas
+1953	Testserver EU
+1954	Posteritas
+1955	Transparency
+1956	Find Santa Claus!
+1957	Ramslo's Underground Laboratory
+1958	Archmage
+1959	Archwizard
+1960	Archwitch\t
+1961	Archmage Highest Level
+1962	Archmage Ranking
+1963	Archmage Weapons
+1964	Strength: Increased Physical Defense.
+1965	Bonus Status : Intelligence
+1966	Bonus Status : Dexterity
+1967	Learn Archmage Skills.
+1968	Elemental Info
+1969	%s, Increase %d Affinity
+1970	Offered Item Information
+1971	Affinity Quest Information
+1972	Affinity Value
+1973	Affinity Monster Information
+1974	Fortune Costume
+1975	Personal Dungeon
+1976	Fortune Information
+1977	Advice: %s
+1978	Total Removal of Jewels
+1979	Individual Removal of Jewels
+1980	Proceed Removal
+1981	Take
+1982	Saved
+1983	Pay off
+1984	Press Socket button.
+1985	Back Gear
+1986	Jewel Fusion
+1987	General Jewel Fusion
+1988	Chaos Jewel Fusion
+1989	Load Chaos Jewel
+1990	Load General Jewel
+1991	Jewel Fusion available.
+1992	Fusion
+1993	Jewel created through fusion.
+1994	Gold required for fusion.
+1995	Pet-Fairy
+1996	Pet to train
+1997	Sympathy: %d
+1998	Train
+1999	Security Deposit
+2000	Atk / Def
+2001	Wish List
+2002	Types
+2003	Add to Wish List
+2004	%d sec.
+2005	%d min.
+2006	%d hr.
+2007	%d d.
+2008	Unidentified
+2009	Register
+2010	Enc
+2011	Price: %I64d
+2012	January
+2013	February
+2014	March
+2015	April
+2016	May
+2017	June
+2018	July
+2019	August
+2020	September
+2021	October
+2022	November
+2023	December
+2024	Calendar System
+2025	Event Information
+2026	Event Time - Start
+2027	Event Time - Finish
+2028	Calendar
+2029	Receive
+2030	Receive All
+2031	Grade
+2032	Throw Away
+2033	Throw Away All
+2034	Mysterious Statue
+2035	Weapon Items
+2036	Armor Items
+2037	Other Items
+2038	Item mail
+2039	Mailing Marble
+2040	Failed to apply jewel!
+2041	etc
+2042	Merchant Mart (Purchase Complete)
+2043	Merchant Mart (Sales Complete)
+2044	Merchant Mart (Return)
+2045	Merchant Mart (Sales Canceled)
+2046	Additional bag %d
+2047	Expires:
+2048	Special Skills
+2049	Locked place
+2050	Cancel character-deletion
+2051	Slot information
+2052	Serverinformation
+2053	Switch server
+2054	Character info
+2055	Preview gear
+2056	Preview emotions
+2057	Character preview
+2058	To char-selection
+2059	NightShadow information
+2060	Donate the Creationary Jewel
+2061	Register for Withdrawl
+2062	Withdraw from Faction
+2063	Faction Info
+2064	Affiliated Faction
+2065	Kailux Empire
+2066	Dilamun Order
+2067	Flore Union
+2068	Squire
+2069	Gentor
+2070	Honorise
+2071	Barone
+2072	Visconte
+2073	Conte
+2074	Marquise
+2075	Duka
+2076	Principal
+2077	Neopyte
+2078	Zelator
+2079	Theoricus\t
+2080	Philosophus
+2081	Adeptus
+2082	Magus
+2083	Ipsissimus\t
+2084	Rank and Contribution
+2085	Ranks and Information
+2086	Activity History
+2087	My Rank:
+2088	Rank Benefit:
+2089	Affiliation:\t
+2090	Faction: %s
+2091	Rank: at least %s
+2092	Repair durability\r\n
+2093	Current Durability: %d/%d\r\n
+2094	Recovered Durability: %d/%d\r\n
+2095	Repairing\r\n
+2096	Repairing complete\r\n
+2097	Recovering max durability\r\n
+2098	Recovering\r\n
+2099	Recovering complete\r\n
+2100	Durability: %d/%d\r\n
+2101	Repairing durability.\r\n
+2102	Recovering max durability.\r\n
+2103	Gears in equip\r\n
+2104	Character Management\r\n
+2105	Skill Master\r\n
+2106	Animal Trainer\r\n
+2107	NightShadow
+2108	Ex-Rogue
+2109	Arch Mage
+2110	Highlander
+2111	Royal Knight
+2112	Ele- mentalist
+2113	Ex-Assassin
+2114	Temple Knight
+2115	Cleric
+2116	Witch
+2117	Ranger
+2118	Specialist
+2119	Ex-Ranger
+2120	Archwitch
+2121	Cool time : %.1f seconds
+2122	%s %d Level
+2123	Alber (Trouble Spot)
+2124	Flore Union Temporary Barrack
+2125	Contribution to Faction %d
+2126	Recover\r\n
+2127	Repairing Fee: %s\r\n
+2128	 (Non-PvP)
+2129	 (Raid/Cube)
+2130	 (General Non-PvP)
+2131	 (General PvP)
+2132	Raids
+2133	Battles
+2134	Keep insurance
+2135	Cancel insurance
+2136	Releasing pet's seal\r\n
+2137	Open the friend list\r\n
+2138	Premium Character Package\r\n
+2139	(%d/%d)\r\n
+2140	Teleport\r\n
+2141	Register Items
+2142	Date / Time
+2143	Contents
+2144	Combine Artifacts
+2145	Ready to Combine
+2146	Combination Complete
+2147	PK Zone of Egeha
+2148	Cube Zone
+2149	Character bound
+2150	EXP donation setting change
+2151	EXP donation range.
+2152	Fame donation setting range
+2153	Donation Setting
+2154	Set all
+2155	Guild War Challenge System
+2156	War Time
+2157	Win/ Total of War
+2158	Gold ante
+2159	GP ante
+2160	War Time(Min)
+2161	Challenge
+2162	Apply for guild war
+2163	Challenge to guild war.
+2164	War Zone :
+2165	Inventory Arrangement\t
+2166	Restored Quest\t\r\n
+2167	Complete Quest\t\r\n
+2168	Multiple\t\r\n
+2169	Collecting\t\r\n
+2170	Delivery\t\r\n
+2171	Breaking\t\r\n
+2172	Rescue\t\r\n
+2173	Mining\t\r\n
+2174	Picking\t\r\n
+2175	Charge\t\r\n
+2176	Manufacturing\t\r\n
+2177	Crafting\t\r\n
+2178	Tutorial\t\r\n
+2179	Searching\t\r\n
+2180	One-time\t\r\n
+2181	Umlimited\t\r\n
+2182	Daily Quest\t\r\n
+2183	Normal\t\r\n
+2184	Party\t\r\n
+2185	Fellowship\t\r\n
+2186	Abandon\t\r\n
+2187	Convert Weapon Exchange\t\r\n
+2188	Convert Armor Exchange\t\r\n
+2189	Equipment Slot\t\r\n
+2190	Gold Token Slot\t\r\n
+2191	Iris Item Pictorial Book
+2192	Summary
+2193	Theme
+2194	List of Themes
+2195	Searching List
+2196	Completing progress
+2197	Completed collection
+2198	Searching Type
+2199	Condition - Item
+2200	(%d %%)
+2201	(Completed)
+2202	Need
+2203	Acquired
+2204	Registering Item(s)
+2205	Completed Theme
+2206	Dungeon General Management
+2207	Create custom title
+2208	Register Custom Title Scroll
+2209	Title Word Color
+2210	Title Background Color
+2211	Effects
+2212	Up to 30 characters.
+2213	Chat Setting
+2214	%d hours ago
+2215	%d days ago
+2216	%d years ago
+2217	Repair Gear
+2218	Enables durability repair remotely.
+2219	NEW
+2220	Top Deal
+2221	Powerups
+2222	Healing
+2223	Customize
+2224	Pet Supplies
+2225	Support
+2226	Enemies
+2227	My Account
+2228	My Friends
+2229	Boxes
+2230	Bundles
+2231	Big Packs
+2232	Drop rate
+2233	Morality
+2234	HP
+2235	MP
+2236	Elements
+2237	Sieges
+2238	Bloodseals
+2239	Temp. Upgrade\r\n
+2240	Perm. Upgrade
+2241	Jewels
+2242	Materials
+2243	Tools
+2244	Gear Sets
+2245	Quick Access
+2246	Teleports
+2247	Insurance
+2248	Scanners
+2249	Universal
+2250	Demons
+2251	Attack Animals
+2252	Mountables
+2253	EXP Collecting
+2254	Care
+2255	AI
+2256	Skills
+2257	Misc.
+2258	Totems
+2259	Summons
+2260	Expansions
+2261	Unlock Content
+2262	Resets
+2263	Rescue
+2264	Gifting
+2265	Luckyboxes
+2266	Keys
+2267	Premium Boxes
+2268	For Beginners
+2269	For hours
+2270	For a day
+2271	For a week
+2272	For a month
+2273	For a mission
+2274	Subscriptions
+2275	Weekly Offers
+2276	The greatest hero
+2277	The richest trader
+2278	The courageous adventurer
+2279	Inspect Stats
+2280	NewString
