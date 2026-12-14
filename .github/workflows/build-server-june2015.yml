@@ -21,13 +21,16 @@ jobs:
             libboost-thread-dev libboost-system-dev \
             libmariadb-dev libmariadb-dev-compat \
             liblog4cxx-dev libapr1-dev libaprutil1-dev \
-            libexpat1-dev libjsoncpp-dev libssl-dev zlib1g-dev
+            libexpat1-dev libjsoncpp-dev libssl-dev zlib1g-dev \
+            libbotan-2-dev libcurl4-openssl-dev
 
       - name: Adapt makefile to system boost / mariadb paths
         working-directory: famoh/source/server-june2015
         run: |
           sed -i 's|^BOOST_INCLUDE = .*|BOOST_INCLUDE = /usr/include|' makefile.inc
           sed -i 's|^BOOST_LIB_VER = .*|BOOST_LIB_VER =|' makefile.inc
+          sed -i 's|/usr/local/include/botan-1.10|/usr/include/botan-2|' makefile.inc
+          grep -rl -- '-lbotan-1.10' --include='Makefile*' . | xargs -r sed -i 's/-lbotan-1.10/-lbotan-2/g'
           if [ ! -d /usr/include/mysql ]; then
             sed -i 's|-I/usr/include/mysql|-I/usr/include/mariadb|' makefile.inc
           fi

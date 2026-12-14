@@ -464,7 +464,7 @@ session_handle bnf::CreateConnect( std::string& host, std::string& port, void* u
 	pSession->SetType(SessionBase::CONNECT_SESSION);
 	pSession->_getIp();
 
-	LOG_INFO( "bnf [%s] CreateConnect - connected. fd: %d, handle: %d", pSession->ip().c_str(), pSession->Socket().native(), pSession->GetHandle() );
+	LOG_INFO( "bnf [%s] CreateConnect - connected. fd: %d, handle: %d", pSession->ip().c_str(), pSession->Socket().native_handle(), pSession->GetHandle() );
 
 	pSession->Run();
 

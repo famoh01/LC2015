@@ -338,10 +338,10 @@ void rnSocketIOServiceTcp::NonBlockingIoOff()
 void rnSocketIOServiceTcp::closeOnExecOn()
 {
 #ifndef WIN32
-	int oldflags = fcntl (socket_.native(), F_GETFD, 0);
+	int oldflags = fcntl (socket_.native_handle(), F_GETFD, 0);
 	if ( oldflags >= 0 )
 	{
-		fcntl( socket_.native(), F_SETFD, oldflags | FD_CLOEXEC );
+		fcntl( socket_.native_handle(), F_SETFD, oldflags | FD_CLOEXEC );
 	}
 #endif
 }
@@ -349,10 +349,10 @@ void rnSocketIOServiceTcp::closeOnExecOn()
 void rnSocketIOServiceTcp::closeOnExecOff()
 {
 #ifndef WIN32
-	int oldflags = fcntl (socket_.native(), F_GETFD, 0);
+	int oldflags = fcntl (socket_.native_handle(), F_GETFD, 0);
 	if ( oldflags >= 0 )
 	{
-		fcntl( socket_.native(), F_SETFD, oldflags & ~FD_CLOEXEC );
+		fcntl( socket_.native_handle(), F_SETFD, oldflags & ~FD_CLOEXEC );
 	}
 #endif
 }
@@ -365,7 +365,7 @@ void rnSocketIOServiceTcp::_getIp()
 	if(error)
 	{
 		LOG_ERROR( "bnf - socket_.remote_endpoint error. error[%s] / fd[%d] / handle[%X]",
-				   error.message().c_str(), socket_.native(), GetHandle());
+				   error.message().c_str(), socket_.native_handle(), GetHandle());
 		return;
 	}
 
