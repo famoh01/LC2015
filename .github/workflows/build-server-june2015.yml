@@ -3,8 +3,6 @@ name: build-server-june2015
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '.github/workflows/build-server-june2015.yml'
 
 jobs:
   build:
