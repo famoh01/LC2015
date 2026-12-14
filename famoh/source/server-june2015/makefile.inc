@@ -8,6 +8,7 @@ BOOST_LIB_VER = -gcc44-mt-d-1_58
 
 OPT_CRYPT = -I../ShareLib \
 		-I/usr/include/mysql \
+		-I/usr/include/jsoncpp \
 		-I/usr/local/ssl/include \
 		-I/usr/local/include/botan-1.10 \
 		-I$(BOOST_INCLUDE)
