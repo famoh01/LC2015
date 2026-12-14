@@ -321,18 +321,14 @@ void rnSocketIOServiceTcp::BroadcastOff()
 
 void rnSocketIOServiceTcp::NonBlockingIoOn()
 {
-	boost::asio::socket_base::non_blocking_io command(true);
-
 	boost::system::error_code error;
-	socket_.io_control(command, error);
+	socket_.non_blocking(true, error);
 }
 
 void rnSocketIOServiceTcp::NonBlockingIoOff()
 {
-	boost::asio::socket_base::non_blocking_io command(false);
-
 	boost::system::error_code error;
-	socket_.io_control(command, error);
+	socket_.non_blocking(false, error);
 }
 
 void rnSocketIOServiceTcp::closeOnExecOn()
