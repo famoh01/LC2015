@@ -202,7 +202,7 @@ private:
 
 	int								unique_id_;			// 각 세션이 연결될때마다 부여받는 고유 번호
 
-	boost::asio::strand				boost_strand_;
+	boost::asio::io_context::strand		boost_strand_;
 };
 
 inline bool	rnSocketIOServiceTcp::isInvalidAction()

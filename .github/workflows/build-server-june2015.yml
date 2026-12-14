@@ -52,9 +52,17 @@ jobs:
         shell: bash
         run: |
           if [ -f build.log ]; then
-            grep -E 'error:|fatal error|Error [0-9]|undefined reference|Killed|signal|terminated|cannot find -l' build.log | sort -u | head -30 | while IFS= read -r line; do
+            grep -E 'error:|fatal error|Error [0-9]|Error:|undefined reference|Killed|signal|terminated|cannot find -l' build.log | sort -u | head -30 | while IFS= read -r line; do
               echo "::error::${line}"
             done
+            {
+              echo "### raw error context"
+              echo '```'
+              grep -niE 'error|killed|signal' build.log | head -60
+              echo '--- tail ---'
+              tail -40 build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
             echo "--- last 15 lines ---"
             tail -15 build.log
           fi
