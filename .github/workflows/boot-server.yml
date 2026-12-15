@@ -26,7 +26,7 @@ jobs:
             libmariadb-dev libmariadb-dev-compat \
             liblog4cxx-dev libapr1-dev libaprutil1-dev libexpat1-dev \
             libjsoncpp-dev libssl-dev zlib1g-dev \
-            libbotan-2-dev libcurl4-openssl-dev file
+            libbotan-2-dev libcurl4-openssl-dev file gdb strace
 
       - name: Download server-binaries artifact
         shell: bash
@@ -55,16 +55,31 @@ jobs:
             name=$(basename "$b")
             dir=$(dirname "$b")
             echo "=== booting $name ==="
-            ( cd "$dir" && timeout -k 2 12 "./$name" ) > "/tmp/out_$name.log" 2>&1
+            ( cd "$dir" && timeout -k 2 12 strace -f -tt -o "/tmp/st_$name.txt" "./$name" ) > "/tmp/out_$name.log" 2>&1
             rc=$?
+            missing=$(grep -a 'ENOENT' "/tmp/st_$name.txt" 2>/dev/null | tail -8 | sed 's/.*"\(.*\)".*/\1/' | sort -u | tr '\n' ' ')
+            gdbbt=""
+            if [ "$rc" = "139" ] || [ "$rc" = "134" ]; then
+              ( cd "$dir" && gdb -q -batch -ex run -ex 'bt 8' --args "./$name" ) > "/tmp/gdb_$name.log" 2>&1
+              gdbbt=$(grep -a -E '^#|SIGSEGV|SIGABRT' "/tmp/gdb_$name.log" | head -12)
+            fi
             {
               echo ""
               echo "## $name (exit=$rc)"
+              echo "- last missing files (ENOENT): ${missing:-none}"
+              echo "- stdout: $(head -3 "/tmp/out_$name.log" | tr '\n' ' | ' | cut -c1-200)"
+              if [ -n "$gdbbt" ]; then
+                echo "- gdb backtrace:"
+                echo '```'
+                echo "$gdbbt"
+                echo '```'
+              fi
+              echo "- strace tail:"
               echo '```'
-              head -30 "/tmp/out_$name.log"
+              tail -12 "/tmp/st_$name.txt" 2>/dev/null
               echo '```'
             } >> "$REPORT"
-            echo "::notice::BOOT $name exit=$rc :: $(head -1 "/tmp/out_$name.log" | cut -c1-120)"
+            echo "::notice::BOOT $name exit=$rc missing=[$missing]"
           done
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
           mkdir -p reports
