@@ -1,0 +1,215 @@
+# Client inspect report
+
+- zip: `client.zip` (3698199335 bytes)
+- members: 57427
+- top entries: `Lastchaos Reborn`(57427)
+- selected for extraction: 295
+- members under locale `th`: 323 e.g. `Lastchaos Reborn/Local/th/FontRussia0.tex`, `Lastchaos Reborn/Local/th/FontThailand0.tex`, `Lastchaos Reborn/Local/th/Loading/d_1_2.tex`
+- OUR strClient: recs=7207 ok=True
+- THEIR `strClient_de.lod`: recs=7418 ok=True n1=7419 n2=100038 thai_recs=1015 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_es.lod`: recs=7442 ok=True n1=7442 n2=100038 thai_recs=1501 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_fr.lod`: recs=7436 ok=True n1=7445 n2=100038 thai_recs=2034 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_it.lod`: recs=7444 ok=True n1=7452 n2=100038 thai_recs=758 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_pl.lod`: recs=7442 ok=True n1=7442 n2=100038 thai_recs=3188 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_ru.lod`: recs=6860 ok=True n1=6860 n2=8422 thai_recs=5765 err=None
+  - id sequence identical to ours: **False** (overlap 6549/7207)
+- THEIR `strClient_ru.lod`: recs=6860 ok=True n1=6860 n2=8422 thai_recs=5765 err=None
+  - id sequence identical to ours: **False** (overlap 6549/7207)
+- THEIR `strClient_us.lod`: recs=7455 ok=True n1=7455 n2=100265 thai_recs=10 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient.lod`: recs=8367 ok=True n1=8367 n2=101122 thai_recs=8274 err=None
+  - id sequence identical to ours: **False** (overlap 5955/7207)
+- THEIR `strClient_th.lod`: recs=8367 ok=True n1=8367 n2=101122 thai_recs=8274 err=None
+  - id sequence identical to ours: **False** (overlap 5955/7207)
+- THEIR `strClient_uk.lod`: recs=7454 ok=True n1=7454 n2=100038 thai_recs=10 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_us.lod`: recs=7455 ok=True n1=7455 n2=100265 thai_recs=10 err=None
+  - id sequence identical to ours: **False** (overlap 7195/7207)
+- THEIR `strClient_en.lod`: recs=8367 ok=True n1=8367 n2=101122 thai_recs=0 err=None
+  - id sequence identical to ours: **False** (overlap 5955/7207)
+
+## IP findings
+- `0.0.10.0` in libcef.dll
+- `0.0.100.0` in libcef.dll
+- `0.0.13.0` in libcef.dll
+- `0.0.14.0` in libcef.dll
+- `0.0.15.0` in libcef.dll
+- `0.1.0.0` in libcef.dll
+- `02.4.0.4` in RebornCrashReporter.exe
+- `02.4.0.7` in RebornCrashReporter.exe
+- `1.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe, libcef.dll
+- `1.0.0.1` in libcef.dll
+- `1.0.0.2` in libcef.dll
+- `1.0.0.3` in libcef.dll
+- `1.1.1.1` in libcef.dll
+- `1.1.1.2` in libcef.dll
+- `1.1.1.3` in libcef.dll
+- `1.12.1.3` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `1.3.2.1` in RebornLiveCef.exe, chrome_elf.dll, libcef.dll
+- `1.3.6.1` in libcef.dll
+- `10.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `10.1.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `109.236.119.2` in libcef.dll
+- `109.236.120.2` in libcef.dll
+- `12.4.0.11` in RebornLauncherUpdater.exe
+- `12.4.0.13` in RebornLauncher.exe
+- `12.4.0.17` in RebornLauncher.exe
+- `13.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `149.112.112.10` in libcef.dll
+- `149.112.112.11` in libcef.dll
+- `149.112.112.112` in libcef.dll
+- `15.1.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `15.4.80.20` in libcef.dll
+- `16.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `185.222.222.222` in libcef.dll
+- `185.228.168.10` in libcef.dll
+- `185.228.168.168` in libcef.dll
+- `185.228.168.9` in libcef.dll
+- `185.228.169.11` in libcef.dll
+- `185.228.169.168` in libcef.dll
+- `185.228.169.9` in libcef.dll
+- `185.43.135.1` in libcef.dll
+- `193.17.47.1` in libcef.dll
+- `2.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `2.0.1.0` in libcef.dll
+- `2.1.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `2.23.140.1` in libcef.dll
+- `2.4.0.11` in RebornLauncherUpdater.exe
+- `2.4.0.13` in RebornLauncher.exe
+- `2.4.0.17` in RebornLauncher.exe
+- `2.4.0.4` in RebornCrashReporter.exe
+- `2.4.0.7` in RebornCrashReporter.exe
+- `2.5.29.10` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `2.5.29.37` in libcef.dll
+- `208.67.220.123` in libcef.dll
+- `208.67.220.220` in libcef.dll
+- `208.67.222.123` in libcef.dll
+- `208.67.222.222` in libcef.dll
+- `209.18.47.61` in libcef.dll
+- `209.18.47.62` in libcef.dll
+- `212.60.61.246` in libcef.dll
+- `212.60.63.246` in libcef.dll
+- `224.0.0.251` in libcef.dll
+- `239.255.255.250` in libcef.dll
+- `3.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `3.5.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `31.0.2.0` in libcef.dll
+- `4.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `4.2.1.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `45.11.45.11` in libcef.dll
+- `5.5.7.3` in libcef.dll
+- `6.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe, RebornLiveCef.exe
+- `6.6.2.3` in libcef.dll
+- `68.105.28.11` in libcef.dll
+- `68.105.28.12` in libcef.dll
+- `7.1.5.4` in libcef.dll
+- `7.3.11.4` in libcef.dll
+- `75.75.75.75` in libcef.dll
+- `75.75.76.76` in libcef.dll
+- `8.0.0.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `8.0.26.0` in RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe
+- `8.16.0.0` in libcef.dll
+- `8.8.4.4` in libcef.dll
+- `8.8.8.8` in libcef.dll
+- `86.54.11.1` in libcef.dll
+- `86.54.11.201` in libcef.dll
+- `9.18.0.0` in libcef.dll
+- `9.9.9.10` in libcef.dll
+- `9.9.9.11` in libcef.dll
+- `9.9.9.9` in libcef.dll
+
+## Version-ish findings
+- `JFIF APP0 marker: version %d.%02d, density %dx%d  %d` (d3dx9_43.dll, libcef.dll)
+- `Adobe APP14 marker: version %d, flags 0x%04x 0x%04x, transform %d` (d3dx9_43.dll, libcef.dll)
+- `Wrong JPEG library version: library is %d, caller expects %d` (d3dx9_43.dll, libcef.dll)
+- `Incompatible libpng version in application and library` (d3dx9_43.dll)
+- `zlib version error` (d3dx9_43.dll)
+- `incompatible version` (Engine.dll, RebornCrashReporter.exe, RebornLauncher.exe)
+- `<?xml version="1.0" encoding="UTF-8" ?>` (HardCoreServerWarning.xml)
+- `VERSION.dll` (Nksp.exe, RebornCrashReporter.exe, RebornLauncher.exe)
+- `pieces ofcompetingReferencetennesseewhich has version=</span> <</heade` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `keywords" content="w3.org/1999/xhtml"><a target="_blank" text/html; ch` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `MVID mismatch between loaded assembly '%s' (MVID = %s) and version of ` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `TieredCompilationManager::ActivateCodeVersion: Method %pM failed to pu` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `Ready to Run disabled - unsupported header version` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `JitPatchpointWorker: failed to add native code version for Method=0x%p` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `Platform not supported: Windows 7 is the minimum supported version` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+
+## URL findings
+- `www.risktabsprev10pxrise25pxBlueding300,ballfordearnwildbox.fair` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http:// &nbsp;driverseternalsame asnoticedviewers})();` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://dictionaryperceptionrevolutionfoundationpx;height:successfulsup` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://mathematicsmargin-top:eventually description) no-repeatcollecti` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://Descriptionrelatively .substring(each of theexperimentsinfluent` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://applicationslink" href="specifically//<![CDATA[` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `www.googleorganizationautocompleterequirementsconservative<form ` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://navigation" half of the substantial &nbsp;</div>advantage ofdis` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `http://px; height: available tomanufacturerhuman rightslink href="/ava` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+- `https://www.World War IItestimonialsfound in therequired to and that t` (RebornCrashReporter.exe, RebornLauncher.exe, RebornLauncherUpdater.exe)
+
+## Extracted files
+- Lastchaos Reborn/Bin/CWebPage.dll (42496 B)
+- Lastchaos Reborn/Bin/dxvk.dll (4050958 B)
+- Lastchaos Reborn/Bin/Engine.dll (19077632 B)
+- Lastchaos Reborn/Bin/EntitiesMP.dll (2889216 B)
+- Lastchaos Reborn/Bin/GameMP.dll (100864 B)
+- Lastchaos Reborn/Bin/libogg.dll (26112 B)
+- Lastchaos Reborn/Bin/libvorbis.dll (730624 B)
+- Lastchaos Reborn/Bin/libvorbisfile.dll (34816 B)
+- Lastchaos Reborn/Bin/Nksp.exe (698880 B)
+- Lastchaos Reborn/Bin/Shaders.dll (123392 B)
+- Lastchaos Reborn/Data/Character/Titan/Effect_snd.dat (44468 B)
+- Lastchaos Reborn/Data/Effect/BGEffect.dat (27294 B)
+- Lastchaos Reborn/Data/Effect/Effect.dat (3619614 B)
+- Lastchaos Reborn/Data/Effect/Effect_back.dat (2061351 B)
+- Lastchaos Reborn/Data/Effect/Effect_snd.dat (183980 B)
+- Lastchaos Reborn/Data/Effect/ItemEffect.dat (105899 B)
+- Lastchaos Reborn/Data/Effect/rogue.dat (48843 B)
+- Lastchaos Reborn/Data/Etc/DisplaySize.txt (10 B)
+- Lastchaos Reborn/Data/Etc/GfxAPI.txt (2 B)
+- Lastchaos Reborn/Data/Etc/ps.dat (20884 B)
+- Lastchaos Reborn/Data/Etc/Setting.ini (2851 B)
+- Lastchaos Reborn/Data/help1.dta (31013 B)
+- Lastchaos Reborn/Data/help1_german_corrupt.dta (79042 B)
+- Lastchaos Reborn/Data/Interface/SelectServer.tex (262240 B)
+- Lastchaos Reborn/Data/Interface/server_select_fire_ember_fx.tex (524384 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn.tex (1048672 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v11.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v12_layered.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v13_generated_text_layer.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v15_ref_text_sheet_tuned.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v16_premium_restrained_text.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v17_layout_text_fit.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v18_title_down_button_left.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v19_select_overlay_clean.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v20_soft_select_button_motion.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v26_copy_clean_row_button_glow.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v27_channel_select_no_side.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v29_select_clean_button_pad.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v3.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v4.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v8.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/server_select_panel_reborn_v9.tex (4194400 B)
+- Lastchaos Reborn/Data/Interface/xml/HardCoreServerWarning.xml (1186 B)
+- Lastchaos Reborn/Data/Interface/xml/server_select.xml (6620 B)
+- Lastchaos Reborn/Data/Map.dta (11048 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/Damager.ini (231 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/Debug_EntityStack.ini (241 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/EffectMarker.ini (272 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/EnvironmentParticlesHolder.ini (249 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/TacticsChanger.ini (238 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/TacticsHolder.ini (237 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/TacticsManager.ini (238 B)
+- Lastchaos Reborn/Data/ModelsMP/Editor/TimeControler.ini (238 B)
+- Lastchaos Reborn/Data/ModelsMP/Weapons/Flamer/Projectile/Invisible.ini (196 B)
+- Lastchaos Reborn/Data/Models/Editor/AmbientLight.ini (49 B)
+- Lastchaos Reborn/Data/Models/Editor/AngleVector.ini (228 B)
+- Lastchaos Reborn/Data/Models/Editor/AnimationChanger.ini (238 B)
+- Lastchaos Reborn/Data/Models/Editor/Axis.ini (228 B)
+- Lastchaos Reborn/Data/Models/Editor/Axis_Invisible.ini (196 B)
+- Lastchaos Reborn/Data/Models/Editor/BlendController.ini (237 B)
