@@ -124,6 +124,20 @@ case_map = {}                      # lower -> exact (first seen wins)
 
 def exact(name):
     return case_map.get(name.lower(), name.lower())
+
+# C++ FindField is case-SENSITIVE; MySQL metadata returns DEFINED case ->
+# preserve first-seen spelling exactly (dedupe case-insensitively)
+col_seen = {}
+
+def addcol(t, col):
+    if not col or col == "*":
+        return
+    seen = col_seen.setdefault(t, {})
+    key = col.lower()
+    if key in seen:
+        return
+    seen[key] = col
+    tables[t].add(col)
 arity = defaultdict(set)  # table -> required column counts (insert-select)
 files_scanned = 0
 
@@ -148,8 +162,8 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             # loader-file harvest: every a_* literal in these files is a column
             _base = os.path.basename(fn)
             for _tbl in FILE_TABLES.get(_base, ()):
-                for tok in re.findall(r"\ba_[a-z0-9_]+\b", lit, re.I):
-                    tables[_tbl].add(tok.lower())
+                for tok in re.findall(r"\ba_[a-zA-Z0-9_]+\b", lit):
+                    addcol(_tbl, tok)
             # alias -> table map for this literal
             alias_map = {}
             for m in FROM_ALIAS_RE.finditer(lit):
@@ -161,17 +175,16 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                 al = m.group(1).lower()
                 col = m.group(2).lower()
                 if al in alias_map and col not in ("*",):
-                    tables[exact(alias_map[al])].add(col)
+                    addcol(exact(alias_map[al]), col)
             # single-table query: bare a_* tokens are columns of that table
             _tbls = [m.group(1) for m in TABLE_RE.finditer(lit)]
             _uniq = list(dict.fromkeys(t.lower() for t in _tbls))
             if len(_uniq) == 1:
                 _t = exact(_uniq[0])
-                for tok in re.findall(r"\b[a-z][a-z0-9_]*\b", lit, re.I):
-                    tl = tok.lower()
-                    if tl == _t.lower() or tl in case_map:
+                for tok in re.findall(r"\b[a-zA-Z][a-zA-Z0-9_]*\b", lit):
+                    if tok.lower() == _t.lower() or tok.lower() in case_map:
                         continue  # skip table names
-                    tables[_t].add(tl)
+                    addcol(_t, tok)
             for m in INSERT_SEL_RE.finditer(lit):
                 t = exact(m.group(1))
                 expr = m.group(2)
@@ -191,19 +204,19 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             for m in SELECT_RE.finditer(lit):
                 t = exact(m.group(2))
                 for c in split_select_list(m.group(1)):
-                    tables[t].add(c.lower())
+                    addcol(t, c)
             for m in INSERT_RE.finditer(lit):
                 t = exact(m.group(1))
                 for c in m.group(2).split(","):
                     c = c.strip().strip("`")
                     if IDENT.match(c):
-                        tables[t].add(c.lower())
+                        addcol(t, c)
             for m in UPDATE_RE.finditer(lit):
                 t = exact(m.group(1))
                 for c in split_set_list(m.group(2)):
-                    tables[t].add(c.lower())
+                    addcol(t, c)
             for m in DOTCOL_RE.finditer(lit):
-                tables[exact(m.group(1))].add(m.group(2).lower())
+                addcol(exact(m.group(1)), m.group(2))
 
 # --- type guessing ----------------------------------------------------------
 INT_NAME = re.compile(r"(index|idx|count|num|no$|^no|point|level|exp|rate|prob|price|money|cash|point|flag|type|kind|grade|step|slot|pos|state|status|enable|disable|limit|max|min|total|value|delay|time$|date$|year|month|day|hour|minute|second|zone|server|port|hp|mp|atk|def|str|int|dex|con|wis| Luk|gender|job|class|race|region|guild|char|user|item|npc|monster|skill|quest|qty|amount|count)", re.I)
@@ -270,10 +283,13 @@ OVERRIDE = {
 }
 EVENT_COLS = {"a_enable_usa", "a_extra_usa"}  # EVENT_ENABLE_FIELD / EVENT_EXTRA_FILED
 for t, need in OVERRIDE.items():
-    tables[exact(t)].update(need)
+    te = exact(t)
+    for c in need:
+        addcol(te, c)
 for t in list(tables.keys()):
     if t.lower().startswith("t_event"):
-        tables[t].update(EVENT_COLS)
+        for c in EVENT_COLS:
+            addcol(t, c)
 
 lines = []
 lines.append("-- schema_boot.sql -- auto-generated from server source SQL usage")
