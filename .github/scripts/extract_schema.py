@@ -111,6 +111,7 @@ FILE_TABLES = {
     "RaidData.cpp": ["t_raid_object_data", "t_raid_data", "t_raid_zone_data",
                      "t_raid_object_list", "t_trigger_saveinfo"],
     "TrigerSet.cpp": ["t_trigger_set"],
+    "eventAutomation.cpp": ["t_event"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -372,6 +373,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # event automation: SELECT * FROM t_event, Open||MoveFirst -> false
+    "INSERT IGNORE INTO `t_event` (`a_index`) VALUES (DEFAULT);",
     # raid data + trigger set + ox quiz (country=9 per OX_QUIZ_COUNTRY_CODE)
     "INSERT IGNORE INTO `t_raid_object_data` (`a_index`) VALUES (DEFAULT);",
     "INSERT IGNORE INTO `t_raid_data` (`a_index`) VALUES (DEFAULT);",
