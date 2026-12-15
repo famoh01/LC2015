@@ -231,7 +231,15 @@ INT_NAME = re.compile(r"(index|idx|count|num|no$|^no|point|level|exp|rate|prob|p
 DATE_NAME = re.compile(r"(date$|time$|_at$|update$)", re.I)
 
 
+TYPE_FORCE = {
+    "a_next_war_time": "INT NOT NULL DEFAULT 0",   # code writes unix %d (WarCastle)
+    "a_last_war_time": "INT NOT NULL DEFAULT 0",   # code writes unix %d (WarCastle)
+}
+
+
 def col_type(name):
+    if name in TYPE_FORCE:
+        return TYPE_FORCE[name]
     if DATE_NAME.search(name):
         return "DATETIME DEFAULT NULL"
     if INT_NAME.search(name) or name.endswith("_idx") or name.endswith("_idx".upper()) or re.search(r"(index|idx|count|num)$", name, re.I):
