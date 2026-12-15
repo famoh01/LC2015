@@ -258,7 +258,17 @@ if "t_ct_item" in tables:
 OVERRIDE = {
     "t_clientversion": {"a_min", "a_max"},
     # built via #define ITEM_NAME_FIELD / NPC_NAME_FIELD (Config_Localize_USA.h)
-    "t_npc": {"a_name_usa"},
+    # NPC loader dynamic GetRecs: a_item_%d etc (MAX_NPC_DROPITEM=20,
+    # MAX_NPC_PRODUCT=5, MAX_NPC_SKILL=4) + USA name field
+    "t_npc": {
+        "a_name_usa",
+        *[f"a_item_{i}" for i in range(20)],
+        *[f"a_item_percent_{i}" for i in range(20)],
+        *[f"a_jewel_{i}" for i in range(20)],
+        *[f"a_jewel_percent_{i}" for i in range(20)],
+        *[f"a_product{i}" for i in range(5)],
+        *[f"a_skill{i}" for i in range(4)],
+    },
     # CItemProtoList::Load: all Item.cpp "a_*" literals + dynamic GetRec names
     "t_item": sorted({
         "a_cash", "a_castle_war", "a_category", "a_ctid", "a_ctname",
