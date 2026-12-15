@@ -296,7 +296,9 @@ SEED_SQL = [
     # CItemList::Load hard-fails on empty
     "INSERT IGNORE INTO `t_item` (`a_enable`) VALUES (1);",
     # CCatalogList::Load: MoveFirst on empty result -> return false
+    "INSERT IGNORE INTO `t_catalog` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
     "INSERT IGNORE INTO `t_catalog_1` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
+    "INSERT IGNORE INTO `t_catalog_hardcore` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
 ]
 for stmt in SEED_SQL:
     lines.append(stmt)
