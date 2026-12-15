@@ -216,16 +216,27 @@ OVERRIDE = {
     "t_clientversion": {"a_min", "a_max"},
     # built via #define ITEM_NAME_FIELD / NPC_NAME_FIELD (Config_Localize_USA.h)
     "t_npc": {"a_name_usa"},
-    # CItemProtoList::Load GetRec columns (Item.cpp) + USA name/price fields
-    "t_item": {
-        "a_index", "a_type_idx", "a_subtype_idx", "a_name_usa", "a_job_flag",
-        "a_num_0", "a_num_1", "a_num_2", "a_num_3", "a_num_4",
-        "a_weight", "a_level", "a_level2", "a_price", "a_wearing", "a_max_use",
-        "a_fame", "a_set_0", "a_set_1", "a_set_2", "a_set_3", "a_set_4",
-        "a_flag", "a_durability", "a_grade", "a_castle_war",
-        "a_need_sskill", "a_need_sskill2", "a_need_sskill_level", "a_need_sskill_level2",
-        "a_rvr_grade", "a_rvr_value", "a_enable",
-    },
+    # CItemProtoList::Load: all Item.cpp "a_*" literals + dynamic GetRec names
+    "t_item": sorted({
+        "a_cash", "a_castle_war", "a_category", "a_ctid", "a_ctname",
+        "a_durability", "a_enable", "a_fame", "a_flag", "a_grade", "a_index",
+        "a_item_flag", "a_item_idx", "a_item_num", "a_item_plus",
+        "a_job_flag", "a_level", "a_level2", "a_max_use", "a_mileage",
+        "a_need_sskill", "a_need_sskill2", "a_need_sskill_level",
+        "a_need_sskill_level2", "a_num_0", "a_num_1", "a_num_2", "a_num_3",
+        "a_num_4", "a_rvr_grade", "a_rvr_value", "a_set_0", "a_set_1",
+        "a_set_2", "a_set_3", "a_set_4", "a_subtype", "a_subtype_idx",
+        "a_type", "a_type_idx", "a_wearing", "a_weight",
+        "a_name_usa", "a_price",
+        # a_need_item%d / a_need_item_count%d (MAX_MAKE_ITEM_MATERIAL=10)
+        *[f"a_need_item{i}" for i in range(10)],
+        *[f"a_need_item_count{i}" for i in range(10)],
+        # a_rare_index_%d / a_rare_prob_%d (MAX_RARE_OPTION_ITEM=10)
+        *[f"a_rare_index_{i}" for i in range(10)],
+        *[f"a_rare_prob_{i}" for i in range(10)],
+        # a_origin_variation%d (MAX_VARIATION_COUNT=6, % (i+1))
+        *[f"a_origin_variation{i}" for i in range(1, 7)],
+    }),
 }
 EVENT_COLS = {"a_enable_usa", "a_extra_usa"}  # EVENT_ENABLE_FIELD / EVENT_EXTRA_FILED
 for t, need in OVERRIDE.items():
