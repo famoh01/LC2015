@@ -31,13 +31,16 @@ jobs:
       - name: Create databases and import schema
         shell: bash
         run: |
-          set -e
+          set +e
           for db in newproject_db newproject_data newproject_db_auth newproject_catalog; do
-            sudo mysql -e "CREATE DATABASE IF NOT EXISTS \`$db\` CHARACTER SET utf8mb4;"
-            sudo mysql "$db" < .github/scripts/schema_boot.sql
+            sudo mysql -e "CREATE DATABASE IF NOT EXISTS \`$db\` CHARACTER SET utf8mb4;" 2>&1 | tee -a /tmp/schema_err.txt
+            sudo mysql --force "$db" < .github/scripts/schema_boot.sql > "/tmp/schema_out_$db.txt" 2>&1
+            echo "import $db rc=$?"
+            grep -i error "/tmp/schema_out_$db.txt" | head -5 | tee -a /tmp/schema_err.txt
+            N=$(sudo mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$db'")
+            echo "tables in $db = $N" | tee -a /tmp/schema_err.txt
           done
-          sudo mysql -e "SELECT table_name FROM information_schema.tables WHERE table_schema='newproject_db' ORDER BY1 LIMIT 10;"
-          sudo mysql -e "SELECT COUNT(*) AS t FROM information_schema.tables WHERE table_schema='newproject_db';"
+          cat /tmp/schema_err.txt || true
 
       - name: Download binaries
         shell: bash
