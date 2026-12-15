@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Extract table/column usage from server source -> schema_boot.sql.
+
+One-shot generator for the CI full-boot test: reconstructs CREATE TABLE
+statements from the SQL the code itself issues (SELECT/INSERT/UPDATE/WHERE
+identifiers). Types are intentionally loose (MySQL coerces); the goal is
+query-shape compatibility, not production fidelity.
+"""
+import os
+import re
+import sys
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, ".github", "scripts", "schema_boot.sql")
+
+SQL_EXT = (".cpp", ".h", ".c", ".hpp")
+
+# --- collect SQL string literals -------------------------------------------
+LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+def literals(text):
+    for m in LIT.finditer(text):
+        s = m.group(1)
+        # join C string concatenation happens across literals; keep raw
+        yield s.replace('\\"', '"').replace("\\n", " ").replace("\\t", " ")
+
+TABLE_RE = re.compile(r"\b(?:from|into|update|table)\s+`?(t_[a-zA-Z0-9_]+)`?", re.I)
+SELECT_RE = re.compile(r"\bselect\s+(.*?)\s+from\s+`?(t_[a-zA-Z0-9_]+)`?", re.I | re.S)
+INSERT_RE = re.compile(r"\binsert\s+into\s+`?(t_[a-zA-Z0-9_]+)`?\s*\(([^)]*)\)", re.I)
+UPDATE_RE = re.compile(r"\bupdate\s+`?(t_[a-zA-Z0-9_]+)`?\s+set\s+(.*?)(?:\bwhere\b|$)", re.I | re.S)
+# t_x.col references (WHERE / expressions)
+DOTCOL_RE = re.compile(r"\b(t_[a-zA-Z0-9_]+)\s*\.\s*([a-zA-Z_][a-zA-Z0-9_]*)")
+# bare column tokens in SELECT lists
+IDENT = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
+
+def split_select_list(expr):
+    cols = []
+    depth = 0
+    cur = ""
+    for ch in expr:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            cols.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        cols.append(cur.strip())
+    out = []
+    for c in cols:
+        c = c.strip()
+        if not c:
+            continue
+        # only strip an alias when the item actually has whitespace / AS
+        if IDENT.match(c):
+            out.append(c)
+            continue
+        m = re.match(r"^(?:`?([a-zA-Z_][a-zA-Z0-9_]*)`?)\s+(?:as\s+)?([a-zA-Z_][a-zA-Z0-9_]*)$", c, re.I)
+        if m:
+            out.append(m.group(1))
+    return out
+
+def split_set_list(expr):
+    cols = []
+    depth = 0
+    cur = ""
+    for ch in expr:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            cols.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        cols.append(cur.strip())
+    out = []
+    for c in cols:
+        m = re.match(r"^`?([a-zA-Z_][a-zA-Z0-9_]*)`?\s*=", c)
+        if m:
+            out.append(m.group(1))
+    return out
+
+tables = defaultdict(set)
+files_scanned = 0
+
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "__pycache__")]
+    for fn in filenames:
+        if not fn.endswith(SQL_EXT):
+            continue
+        path = os.path.join(dirpath, fn)
+        try:
+            with open(path, "r", encoding="utf-8", errors="replace") as f:
+                text = f.read()
+        except OSError:
+            continue
+        files_scanned += 1
+        # merge adjacent string literals roughly: just scan the whole text
+        for lit in list(literals(text)) + [text]:
+            for m in TABLE_RE.finditer(lit):
+                tables[m.group(1).lower()].add(())  # ensure table exists
+            for m in SELECT_RE.finditer(lit):
+                t = m.group(2).lower()
+                for c in split_select_list(m.group(1)):
+                    tables[t].add(c.lower())
+            for m in INSERT_RE.finditer(lit):
+                t = m.group(1).lower()
+                for c in m.group(2).split(","):
+                    c = c.strip().strip("`")
+                    if IDENT.match(c):
+                        tables[t].add(c.lower())
+            for m in UPDATE_RE.finditer(lit):
+                t = m.group(1).lower()
+                for c in split_set_list(m.group(2)):
+                    tables[t].add(c.lower())
+            for m in DOTCOL_RE.finditer(lit):
+                tables[m.group(1).lower()].add(m.group(2).lower())
+
+# --- type guessing ----------------------------------------------------------
+INT_NAME = re.compile(r"(index|idx|count|num|no$|^no|point|level|exp|rate|prob|price|money|cash|point|flag|type|kind|grade|step|slot|pos|state|status|enable|disable|limit|max|min|total|value|delay|time$|date$|year|month|day|hour|minute|second|zone|server|port|hp|mp|atk|def|str|int|dex|con|wis| Luk|gender|job|class|race|region|guild|char|user|item|npc|monster|skill|quest|qty|amount|count)", re.I)
+DATE_NAME = re.compile(r"(^a_.*_(date|time)$|_at$|^regdate|^enddate|^startdate)", re.I)
+
+def col_type(name):
+    if DATE_NAME.search(name):
+        return "DATETIME DEFAULT NULL"
+    if INT_NAME.search(name) or name.endswith("_idx") or name.endswith("_idx".upper()) or re.search(r"(index|idx|count|num)$", name, re.I):
+        return "INT NOT NULL DEFAULT 0"
+    return "VARCHAR(255) NOT NULL DEFAULT ''"
+
+# --- known-critical columns (startup queries) --------------------------------
+OVERRIDE = {
+    "t_clientversion": {"a_min", "a_max"},
+}
+for t, need in OVERRIDE.items():
+    tables[t].update(need)
+
+lines = []
+lines.append("-- schema_boot.sql -- auto-generated from server source SQL usage")
+lines.append("-- purpose: CI full-boot probe (query-shape compatibility)")
+lines.append("SET NAMES utf8;")
+lines.append("SET sql_mode '';")
+
+for t in sorted(tables.keys()):
+    cols = sorted(c for c in tables[t] if c)
+    if not cols:
+        cols = ["a_dummy"]
+    # prefer a_index-like PK
+    pk = None
+    for cand in ("a_index", "index", "a_idx", "idx", "a_id", "id"):
+        if cand in cols:
+            pk = cand
+            break
+    lines.append(f"CREATE TABLE IF NOT EXISTS `{t}` (")
+    decls = []
+    for c in cols:
+        if c == pk:
+            decls.append(f"  `{c}` INT NOT NULL AUTO_INCREMENT PRIMARY KEY")
+        else:
+            decls.append(f"  `{c}` {col_type(c)}")
+    lines.append(",\n".join(decls))
+    lines.append(") ENGINE=InnoDB DEFAULT CHARSET=utf8;")
+
+# seed client version gate (LoadSettings: SELECT a_min, a_max FROM t_clientversion)
+lines.append("INSERT IGNORE INTO `t_clientversion` (`a_min`, `a_max`) VALUES (0, 99999999);")
+
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, "w", encoding="utf-8") as f:
+    f.write("\n".join(lines) + "\n")
+
+print(f"files_scanned={files_scanned} tables={len(tables)} out={OUT} bytes={os.path.getsize(OUT)}")
