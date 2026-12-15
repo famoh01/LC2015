@@ -19,10 +19,14 @@ SQL_EXT = (".cpp", ".h", ".c", ".hpp")
 # --- collect SQL string literals -------------------------------------------
 LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
+ADJ = re.compile(r'"(?:[^"\\]|\\.)*"(?:\s*\+?\s*"(?:[^"\\]|\\.)*")*')
+
 def literals(text):
-    for m in LIT.finditer(text):
-        s = m.group(1)
-        # join C string concatenation happens across literals; keep raw
+    # merge adjacent "..." + "..." runs so aliases/tables stay in one chunk
+    for m in ADJ.finditer(text):
+        raw = m.group(0)
+        parts = re.findall(r'"((?:[^"\\]|\\.)*)"', raw)
+        s = "".join(parts)
         yield s.replace('\\"', '"').replace("\\n", " ").replace("\\t", " ")
 
 TABLE_RE = re.compile(r"\b(?:from|into|update|table)\s+`?(t_[a-zA-Z0-9_]+)`?", re.I)
@@ -116,7 +120,7 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             continue
         files_scanned += 1
         # merge adjacent string literals roughly: just scan the whole text
-        for lit in list(literals(text)) + [text]:
+        for lit in literals(text):
             for m in TABLE_RE.finditer(lit):
                 _t = m.group(1)
                 _ex = case_map.setdefault(_t.lower(), _t)
@@ -177,6 +181,14 @@ def col_type(name):
     if INT_NAME.search(name) or name.endswith("_idx") or name.endswith("_idx".upper()) or re.search(r"(index|idx|count|num)$", name, re.I):
         return "INT NOT NULL DEFAULT 0"
     return "VARCHAR(255) NOT NULL DEFAULT ''"
+
+# --- numbered table families (t_questdata%02d etc.) --------------------------
+NUMBERED = ["t_friend", "t_gift", "t_inven", "t_pddata", "t_questdata", "t_quickslot", "t_stash"]
+for fam in NUMBERED:
+    src = case_map.get(fam, fam)
+    if src in tables and tables[src]:
+        for i in range(100):
+            tables[f"{fam}{i:02d}"] = set(tables[src])
 
 # --- known-critical columns (startup queries) --------------------------------
 OVERRIDE = {
