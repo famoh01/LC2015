@@ -406,6 +406,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_castle_tower` (`a_zone_num`) VALUES (4);",
     # zone data: LoadZone requires >=1 row (remote path cols unconditional)
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (4);",
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (7);",
     # monster mercenary: MoveFirst -> false (both ifdef variants)
     "INSERT IGNORE INTO `t_monster_mercenary` (`a_class`) VALUES (1);",
     "INSERT IGNORE INTO `t_monster_mercenary_ex` (`a_class`) VALUES (1);",
