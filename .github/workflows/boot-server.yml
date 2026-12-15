@@ -45,6 +45,7 @@ jobs:
           REPORT=/tmp/boot_report.md
           {
             echo "# Server boot probe (GitHub runner)"
+            echo "- probe: strace+gdb v2 (post MemoryPoolBase pool-fix)"
             echo ""
             echo "- artifact run: $(gh run list -R "$GITHUB_REPOSITORY" -w build-server-june2015 -s success -L 1 --json databaseId,headSha --jq '.[0] | "run \(.databaseId) @ \(.headSha[0:7])"' 2>/dev/null)"
           } > "$REPORT"
