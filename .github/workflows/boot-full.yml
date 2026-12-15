@@ -6,7 +6,7 @@ on:
       - '.github/workflows/boot-full.yml'
       - '.github/scripts/gen_configs.py'
       - '.github/scripts/extract_schema.py'
-      - '.github/scripts/schema_boot.sql'
+      - '.github/scripts/schema_boot.sql.gz'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
           set +e
           for db in newproject_db newproject_data newproject_db_auth newproject_catalog; do
             sudo mysql -e "CREATE DATABASE IF NOT EXISTS \`$db\` CHARACTER SET utf8mb4;" 2>&1 | tee -a /tmp/schema_err.txt
-            sudo mysql --force "$db" < .github/scripts/schema_boot.sql > "/tmp/schema_out_$db.txt" 2>&1
+            gunzip -c .github/scripts/schema_boot.sql.gz | sudo mysql --force "$db" > "/tmp/schema_out_$db.txt" 2>&1
             echo "import $db rc=$?"
             grep -i error "/tmp/schema_out_$db.txt" | head -5 | tee -a /tmp/schema_err.txt
             N=$(sudo mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$db'")
