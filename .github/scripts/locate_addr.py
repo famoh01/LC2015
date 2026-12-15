@@ -93,6 +93,29 @@ with zipfile.ZipFile(ZIP_PATH) as zf:
         sw = sorted({m.group(0).decode() for m in SWITCH_RE.finditer(data)})[:30]
         out.append(f"- arg-like switches: {', '.join(sw) or '-'}")
 
+    # 4) raw dump + decode lccnct files (the initial-address store)
+    for n in names:
+        if re.search(r"lccnct\w*\.dta$", n, re.I):
+            data = zf.read(n)
+            out.append(f"\n## RAW {n} ({len(data)} B)")
+            out.append("```hex\n" + data.hex() + "\n```")
+            # ascii runs (min 4)
+            asc = [m.group(0).decode("latin-1") for m in re.finditer(rb"[\x20-\x7e]{4,}", data)]
+            out.append(f"- ascii runs: {asc or 'none'}")
+            # decode candidates
+            if len(data) >= 4:
+                a, b, c, d = data[0:4]
+                out.append(f"- bytes[0:4] as A.B.C.D = {a}.{b}.{c}.{d}")
+                out.append(f"- bytes[0:4] reversed = {d}.{c}.{b}.{a}")
+            if len(data) >= 6:
+                out.append(f"- u16 BE @4 = {int.from_bytes(data[4:6], 'big')}, LE = {int.from_bytes(data[4:6], 'little')}")
+            if len(data) >= 8:
+                out.append(f"- u16 BE @6 = {int.from_bytes(data[6:8], 'big')}, LE = {int.from_bytes(data[6:8], 'little')}")
+            if len(data) >= 8:
+                out.append(f"- u32 LE @0 = {int.from_bytes(data[0:4], 'little')} (ip as u32 LE)")
+                out.append(f"- u32 BE @0 = {int.from_bytes(data[0:4], 'big')} (ip as u32 BE)")
+            out.append(f"- size={len(data)} tail bytes: {data[-8:].hex() if len(data) >= 8 else data.hex()}")
+
 text = "\n".join(out) + "\n"
 open(REPORT_PATH, "w", encoding="utf-8").write(text)
 print(text[:7000])
