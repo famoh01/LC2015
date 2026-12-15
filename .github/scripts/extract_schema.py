@@ -254,6 +254,15 @@ for t in sorted(tables.keys()):
 # seed client version gate (LoadSettings: SELECT a_min, a_max FROM t_clientversion)
 lines.append("INSERT IGNORE INTO `t_clientversion` (`a_min`, `a_max`) VALUES (0, 99999999);")
 
+# seed one row per table so startup loaders ("item db is empty" etc.) pass
+for t in sorted(tables.keys()):
+    cols = sorted(c for c in tables[t] if c)
+    if "a_enable" in cols:
+        lines.append(f"INSERT IGNORE INTO `{t}` (`a_enable`) VALUES (1);")
+    elif cols:
+        first = cols[0]
+        lines.append(f"INSERT IGNORE INTO `{t}` (`{first}`) VALUES (DEFAULT);")
+
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
