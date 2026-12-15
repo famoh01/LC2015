@@ -35,7 +35,7 @@ UPDATE_RE = re.compile(r"\bupdate\s+`?(t_[a-zA-Z0-9_]+)`?\s+set\s+(.*?)(?:\bwher
 DOTCOL_RE = re.compile(r"\b(t_[a-zA-Z0-9_]+)\s*\.\s*([a-zA-Z_][a-zA-Z0-9_]*)")
 # alias.col references: map alias -> table first
 FROM_ALIAS_RE = re.compile(
-    r"\b(?:from|join)\s+`?(t_[a-zA-Z0-9_]+)`?(?:\s+(?:as\s+)?([a-zA-Z_][a-zA-Z0-9_]*))?",
+    r"\b(?:from|join|,)\s+`?(t_[a-zA-Z0-9_]+)`?(?:\s+(?:as\s+)?([a-zA-Z_][a-zA-Z0-9_]*))?",
     re.I)
 ALIASCOL_RE = re.compile(r"\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\.\s*([a-zA-Z_][a-zA-Z0-9_]*)")
 TABLEISH = set()  # filled later with known table names per pass
@@ -95,7 +95,11 @@ def split_set_list(expr):
             out.append(m.group(1))
     return out
 
-tables = defaultdict(set)
+tables = defaultdict(set)          # exact-case table name -> columns
+case_map = {}                      # lower -> exact (first seen wins)
+
+def exact(name):
+    return case_map.get(name.lower(), name.lower())
 arity = defaultdict(set)  # table -> required column counts (insert-select)
 files_scanned = 0
 
@@ -114,7 +118,9 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         # merge adjacent string literals roughly: just scan the whole text
         for lit in list(literals(text)) + [text]:
             for m in TABLE_RE.finditer(lit):
-                tables[m.group(1).lower()]  # ensure table exists
+                _t = m.group(1)
+                _ex = case_map.setdefault(_t.lower(), _t)
+                tables[_ex]  # ensure table exists
             # alias -> table map for this literal
             alias_map = {}
             for m in FROM_ALIAS_RE.finditer(lit):
@@ -126,9 +132,9 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                 al = m.group(1).lower()
                 col = m.group(2).lower()
                 if al in alias_map and col not in ("*",):
-                    tables[alias_map[al]].add(col)
+                    tables[exact(alias_map[al])].add(col)
             for m in INSERT_SEL_RE.finditer(lit):
-                t = m.group(1).lower()
+                t = exact(m.group(1))
                 expr = m.group(2)
                 # count top-level commas before any trailing FROM/WHERE clause
                 depth = 0
@@ -144,25 +150,26 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                 if n <= 64:
                     arity.setdefault(t, set()).add(n)
             for m in SELECT_RE.finditer(lit):
-                t = m.group(2).lower()
+                t = exact(m.group(2))
                 for c in split_select_list(m.group(1)):
                     tables[t].add(c.lower())
             for m in INSERT_RE.finditer(lit):
-                t = m.group(1).lower()
+                t = exact(m.group(1))
                 for c in m.group(2).split(","):
                     c = c.strip().strip("`")
                     if IDENT.match(c):
                         tables[t].add(c.lower())
             for m in UPDATE_RE.finditer(lit):
-                t = m.group(1).lower()
+                t = exact(m.group(1))
                 for c in split_set_list(m.group(2)):
                     tables[t].add(c.lower())
             for m in DOTCOL_RE.finditer(lit):
-                tables[m.group(1).lower()].add(m.group(2).lower())
+                tables[exact(m.group(1))].add(m.group(2).lower())
 
 # --- type guessing ----------------------------------------------------------
 INT_NAME = re.compile(r"(index|idx|count|num|no$|^no|point|level|exp|rate|prob|price|money|cash|point|flag|type|kind|grade|step|slot|pos|state|status|enable|disable|limit|max|min|total|value|delay|time$|date$|year|month|day|hour|minute|second|zone|server|port|hp|mp|atk|def|str|int|dex|con|wis| Luk|gender|job|class|race|region|guild|char|user|item|npc|monster|skill|quest|qty|amount|count)", re.I)
-DATE_NAME = re.compile(r"(^a_.*_(date|time)$|_at$|^regdate|^enddate|^startdate)", re.I)
+DATE_NAME = re.compile(r"(date$|time$|_at$|update$)", re.I)
+
 
 def col_type(name):
     if DATE_NAME.search(name):
@@ -176,7 +183,7 @@ OVERRIDE = {
     "t_clientversion": {"a_min", "a_max"},
 }
 for t, need in OVERRIDE.items():
-    tables[t].update(need)
+    tables[exact(t)].update(need)
 
 lines = []
 lines.append("-- schema_boot.sql -- auto-generated from server source SQL usage")
