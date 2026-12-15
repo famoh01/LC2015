@@ -137,6 +137,13 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                 col = m.group(2).lower()
                 if al in alias_map and col not in ("*",):
                     tables[exact(alias_map[al])].add(col)
+            # single-table query: bare a_* tokens are columns of that table
+            _tbls = [m.group(1) for m in TABLE_RE.finditer(lit)]
+            _uniq = list(dict.fromkeys(t.lower() for t in _tbls))
+            if len(_uniq) == 1:
+                _t = exact(_uniq[0])
+                for tok in re.findall(r"\ba_[a-z0-9_]+\b", lit, re.I):
+                    tables[_t].add(tok.lower())
             for m in INSERT_SEL_RE.finditer(lit):
                 t = exact(m.group(1))
                 expr = m.group(2)
@@ -193,9 +200,16 @@ for fam in NUMBERED:
 # --- known-critical columns (startup queries) --------------------------------
 OVERRIDE = {
     "t_clientversion": {"a_min", "a_max"},
+    # built via #define ITEM_NAME_FIELD / NPC_NAME_FIELD (Config_Localize_USA.h)
+    "t_item": {"a_name_usa", "a_price"},
+    "t_npc": {"a_name_usa"},
 }
+EVENT_COLS = {"a_enable_usa", "a_extra_usa"}  # EVENT_ENABLE_FIELD / EVENT_EXTRA_FILED
 for t, need in OVERRIDE.items():
     tables[exact(t)].update(need)
+for t in list(tables.keys()):
+    if t.lower().startswith("t_event"):
+        tables[t].update(EVENT_COLS)
 
 lines = []
 lines.append("-- schema_boot.sql -- auto-generated from server source SQL usage")
