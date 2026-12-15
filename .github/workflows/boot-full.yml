@@ -57,18 +57,21 @@ jobs:
 
       - name: Layout configs
         shell: bash
-        run: python3 .github/scripts/gen_configs.py /tmp/boot
+        run: |
+          set +e
+          python3 .github/scripts/gen_configs.py /tmp/boot/run > /tmp/gen.log 2>&1
+          echo "gen rc=$?" >> /tmp/gen.log
+          cat /tmp/gen.log
 
       - name: Start services and probe
         shell: bash
         run: |
           set +e
-          cd /tmp/boot
-          mkdir -p Helper Messenger SubHelper Connector LoginServer GameServer/data
+          cd /tmp/boot/run
           start() {
             d="$1"; b="$2"
             ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
-            echo "started $b from $d"
+            echo "started $b from run/$d"
           }
           start Helper Helper;            sleep 3
           start Messenger Messenger;      sleep 3
@@ -99,7 +102,7 @@ jobs:
           PYEOF
 
           echo "== query errors =="
-          grep -h "query error" */out.log 2>/dev/null | sort -u | head -30 | tee /tmp/qerrors.txt
+          grep -h "query error" */out.log run/*/out.log 2>/dev/null | sort -u | head -30 | tee /tmp/qerrors.txt
 
           REPORT=/tmp/full_report.md
           {
@@ -117,11 +120,17 @@ jobs:
             cat /tmp/probe.txt
             echo '```'
             echo
+            echo "## gen configs"
+            echo '```'
+            cat /tmp/gen.log 2>/dev/null
+            echo '```'
+            echo
             echo "## Query errors (first30)"
             echo '```'
             cat /tmp/qerrors.txt
             echo '```'
             for d in Helper Messenger SubHelper Connector LoginServer GameServer; do
+              d="run/$d"
               echo
               echo "## $d"
               if [ -f "$d/pid" ] && kill -0 "$(cat "$d/pid")" 2>/dev/null; then
