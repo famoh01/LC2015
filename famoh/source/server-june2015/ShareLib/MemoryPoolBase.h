@@ -15,7 +15,7 @@ public:
 	void * operator new (size_t size)
 	{
 		(void)size;
-		return (void *)(m_pool.malloc());
+		return (void *)(pool_ref().malloc());
 	}
 
 	void * operator new (size_t size, void *p)
@@ -25,7 +25,7 @@ public:
 
 	void operator delete (void *ptr)
 	{
-		m_pool.free( (T *)ptr );
+		pool_ref().free( (T *)ptr );
 	}
 
 	void operator delete (void *ptr, T *p)
@@ -33,11 +33,15 @@ public:
 	}
 
 private:
-	static boost::pool<>	m_pool;
+	// init-on-first-use: static-member pool used to be constructed by a dynamic
+	// initializer whose order vs other TUs is undefined (gcc11 crashed in bnf's
+	// global ctor before the pool existed). Function-local static removes that.
+	static boost::pool<>& pool_ref()
+	{
+		static boost::pool<> s_pool(sizeof(T), 32);
+		return s_pool;
+	}
 };
-
-template <class T>
-boost::pool<>	MemoryPoolBase<T>::m_pool(sizeof(T), 32);
 
 //////////////////////////////////////////////////////////////////////////
 
@@ -52,8 +56,8 @@ public:
 	{
 		(void)size;
 
-		boost::recursive_mutex::scoped_lock lock(m_mutex);
-		return (void *)(m_pool.malloc());
+		boost::recursive_mutex::scoped_lock lock(mutex_ref());
+		return (void *)(pool_ref().malloc());
 	}
 
 	void * operator new (size_t size, void *p)
@@ -63,8 +67,8 @@ public:
 
 	void operator delete (void *ptr)
 	{
-		boost::recursive_mutex::scoped_lock lock(m_mutex);
-		m_pool.free( (T *)ptr );
+		boost::recursive_mutex::scoped_lock lock(mutex_ref());
+		pool_ref().free( (T *)ptr );
 	}
 
 	void operator delete (void *ptr, T *p)
@@ -72,14 +76,17 @@ public:
 	}
 
 private:
-	static boost::pool<>	m_pool;
-	static boost::recursive_mutex	m_mutex;
+	static boost::pool<>& pool_ref()
+	{
+		static boost::pool<> s_pool(sizeof(T), 32);
+		return s_pool;
+	}
+
+	static boost::recursive_mutex& mutex_ref()
+	{
+		static boost::recursive_mutex s_mutex;
+		return s_mutex;
+	}
 };
-
-template <class T>
-boost::pool<>	MemoryPoolBaseWithMutex<T>::m_pool(sizeof(T), 32);
-
-template <class T>
-boost::recursive_mutex	MemoryPoolBaseWithMutex<T>::m_mutex;
 
 #endif
