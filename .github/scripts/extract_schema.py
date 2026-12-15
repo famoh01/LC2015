@@ -28,9 +28,17 @@ def literals(text):
 TABLE_RE = re.compile(r"\b(?:from|into|update|table)\s+`?(t_[a-zA-Z0-9_]+)`?", re.I)
 SELECT_RE = re.compile(r"\bselect\s+(.*?)\s+from\s+`?(t_[a-zA-Z0-9_]+)`?", re.I | re.S)
 INSERT_RE = re.compile(r"\binsert\s+into\s+`?(t_[a-zA-Z0-9_]+)`?\s*\(([^)]*)\)", re.I)
+# insert into t select ... (no column list) -> target arity = top-level commas+1
+INSERT_SEL_RE = re.compile(r"\binsert\s+into\s+`?(t_[a-zA-Z0-9_]+)`?\s+select\b([^;]*)", re.I)
 UPDATE_RE = re.compile(r"\bupdate\s+`?(t_[a-zA-Z0-9_]+)`?\s+set\s+(.*?)(?:\bwhere\b|$)", re.I | re.S)
 # t_x.col references (WHERE / expressions)
 DOTCOL_RE = re.compile(r"\b(t_[a-zA-Z0-9_]+)\s*\.\s*([a-zA-Z_][a-zA-Z0-9_]*)")
+# alias.col references: map alias -> table first
+FROM_ALIAS_RE = re.compile(
+    r"\b(?:from|join)\s+`?(t_[a-zA-Z0-9_]+)`?(?:\s+(?:as\s+)?([a-zA-Z_][a-zA-Z0-9_]*))?",
+    re.I)
+ALIASCOL_RE = re.compile(r"\b([a-zA-Z_][a-zA-Z0-9_]*)\s*\.\s*([a-zA-Z_][a-zA-Z0-9_]*)")
+TABLEISH = set()  # filled later with known table names per pass
 # bare column tokens in SELECT lists
 IDENT = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
@@ -88,6 +96,7 @@ def split_set_list(expr):
     return out
 
 tables = defaultdict(set)
+arity = defaultdict(set)  # table -> required column counts (insert-select)
 files_scanned = 0
 
 for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -105,7 +114,35 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
         # merge adjacent string literals roughly: just scan the whole text
         for lit in list(literals(text)) + [text]:
             for m in TABLE_RE.finditer(lit):
-                tables[m.group(1).lower()].add(())  # ensure table exists
+                tables[m.group(1).lower()]  # ensure table exists
+            # alias -> table map for this literal
+            alias_map = {}
+            for m in FROM_ALIAS_RE.finditer(lit):
+                tbl = m.group(1).lower()
+                al = m.group(2)
+                if al and al.lower() not in ("select", "where", "group", "order", "left", "right", "inner", "outer", "join", "on", "set", "values"):
+                    alias_map[al.lower()] = tbl
+            for m in ALIASCOL_RE.finditer(lit):
+                al = m.group(1).lower()
+                col = m.group(2).lower()
+                if al in alias_map and col not in ("*",):
+                    tables[alias_map[al]].add(col)
+            for m in INSERT_SEL_RE.finditer(lit):
+                t = m.group(1).lower()
+                expr = m.group(2)
+                # count top-level commas before any trailing FROM/WHERE clause
+                depth = 0
+                n = 1
+                for ch in expr:
+                    if ch == "(":
+                        depth += 1
+                    elif ch == ")":
+                        depth -= 1
+                    elif ch == "," and depth == 0:
+                        n += 1
+                # cap runaway (multi-statement junk)
+                if n <= 64:
+                    arity.setdefault(t, set()).add(n)
             for m in SELECT_RE.finditer(lit):
                 t = m.group(2).lower()
                 for c in split_select_list(m.group(1)):
@@ -151,6 +188,17 @@ for t in sorted(tables.keys()):
     cols = sorted(c for c in tables[t] if c)
     if not cols:
         cols = ["a_dummy"]
+    # insert-select arity: pad if fewer columns than required
+    if t in arity:
+        need = max(arity[t])
+        i = 1
+        while len(cols) < need:
+            cand = f"a_extra{i}"
+            i += 1
+            if cand not in cols:
+                cols.append(cand)
+        # if MORE refs than arity we keep the extras (extra cols are legal;
+        # the positional insert may then fail but it is non-fatal in code)
     # prefer a_index-like PK
     pk = None
     for cand in ("a_index", "index", "a_idx", "idx", "a_id", "id"):
