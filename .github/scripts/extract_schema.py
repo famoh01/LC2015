@@ -112,6 +112,7 @@ FILE_TABLES = {
                      "t_raid_object_list", "t_trigger_saveinfo"],
     "TrigerSet.cpp": ["t_trigger_set"],
     "eventAutomation.cpp": ["t_event"],
+    "MonsterMercenary.cpp": ["t_monster_mercenary", "t_monster_mercenary_ex"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -375,6 +376,9 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # monster mercenary: MoveFirst -> false (both ifdef variants)
+    "INSERT IGNORE INTO `t_monster_mercenary` (`a_class`) VALUES (1);",
+    "INSERT IGNORE INTO `t_monster_mercenary_ex` (`a_class`) VALUES (1);",
     # moonstone reward: nrecords==0 -> false; child Load(type) same table
     "INSERT IGNORE INTO `t_moonstone_reward` (`a_type`, `a_giftindex`, `a_giftcount`, `a_giftflag`, `a_giftprob`) VALUES (1, 1, 1, 0, 0);",
     # event automation: SELECT * FROM t_event, Open||MoveFirst -> false
