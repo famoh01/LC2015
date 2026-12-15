@@ -165,7 +165,9 @@ CREATE TABLE IF NOT EXISTS `t_auto_give` (
   `a_item_plus` INT NOT NULL DEFAULT 0,
   `a_item_socket` INT NOT NULL DEFAULT 0,
   `a_item_used` INT NOT NULL DEFAULT 0,
-  `a_item_used_2` INT NOT NULL DEFAULT 0
+  `a_item_used_2` INT NOT NULL DEFAULT 0,
+  `rlim_cur` VARCHAR(255) NOT NULL DEFAULT '',
+  `rlim_max` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_block_friend` (
   `a_block_idx_list` INT NOT NULL DEFAULT 0,
@@ -242,6 +244,7 @@ CREATE TABLE IF NOT EXISTS `t_catalog_hardcore` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_characters` (
   `a_createdate` INT NOT NULL DEFAULT 0,
+  `a_cubepoint` INT NOT NULL DEFAULT 0,
   `a_datestamp` INT NOT NULL DEFAULT 0,
   `a_deletedelay` INT NOT NULL DEFAULT 0,
   `a_enable` INT NOT NULL DEFAULT 0,
@@ -253,6 +256,7 @@ CREATE TABLE IF NOT EXISTS `t_characters` (
   `a_guildoutdate` INT NOT NULL DEFAULT 0,
   `a_hair_style` VARCHAR(255) NOT NULL DEFAULT '',
   `a_index` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `a_insert_week` VARCHAR(255) NOT NULL DEFAULT '',
   `a_job` INT NOT NULL DEFAULT 0,
   `a_job2` INT NOT NULL DEFAULT 0,
   `a_level` INT NOT NULL DEFAULT 0,
@@ -261,6 +265,7 @@ CREATE TABLE IF NOT EXISTS `t_characters` (
   `a_nas` VARCHAR(255) NOT NULL DEFAULT '',
   `a_nick` VARCHAR(255) NOT NULL DEFAULT '',
   `a_phoenix` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_rank` VARCHAR(255) NOT NULL DEFAULT '',
   `a_superstone` VARCHAR(255) NOT NULL DEFAULT '',
   `a_syndicate_join_bit` VARCHAR(255) NOT NULL DEFAULT '',
   `a_syndicate_point_d` INT NOT NULL DEFAULT 0,
@@ -272,6 +277,8 @@ CREATE TABLE IF NOT EXISTS `t_characters` (
   `a_teach_list` VARCHAR(255) NOT NULL DEFAULT '',
   `a_teach_sec` VARCHAR(255) NOT NULL DEFAULT '',
   `a_teach_type` INT NOT NULL DEFAULT 0,
+  `a_type` INT NOT NULL DEFAULT 0,
+  `a_typeidx` INT NOT NULL DEFAULT 0,
   `a_user_index` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_characters_factory` (
@@ -336,13 +343,16 @@ CREATE TABLE IF NOT EXISTS `t_ctype` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_cubepoint` (
   `a_cubepoint` INT NOT NULL DEFAULT 0,
+  `a_enable` INT NOT NULL DEFAULT 0,
   `a_guild_index` INT NOT NULL DEFAULT 0,
+  `a_index` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `a_update_date` DATETIME DEFAULT NULL,
   `a_week_date` DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_cubepoint_personal` (
   `a_char_idx` INT NOT NULL DEFAULT 0,
   `a_cubepoint` INT NOT NULL DEFAULT 0,
+  `a_guild_index` INT NOT NULL DEFAULT 0,
   `a_update_date` DATETIME DEFAULT NULL,
   `a_week_date` DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -376,7 +386,11 @@ CREATE TABLE IF NOT EXISTS `t_event_2007_parentsday` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_event_char_birthday` (
   `a_count` INT NOT NULL DEFAULT 0,
-  `a_gift_date` DATETIME DEFAULT NULL
+  `a_gift_date` DATETIME DEFAULT NULL,
+  `a_extra1` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_extra2` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_extra3` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_extra4` VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_event_dev` (
   `a_event_type` INT NOT NULL DEFAULT 0,
@@ -516,6 +530,7 @@ CREATE TABLE IF NOT EXISTS `t_extend_guildmember` (
   `a_contribute_exp` INT NOT NULL DEFAULT 0,
   `a_contribute_fame` INT NOT NULL DEFAULT 0,
   `a_guild_index` INT NOT NULL DEFAULT 0,
+  `a_guild_point` INT NOT NULL DEFAULT 0,
   `a_point` INT NOT NULL DEFAULT 0,
   `a_position_name` INT NOT NULL DEFAULT 0,
   `a_stash_auth` VARCHAR(255) NOT NULL DEFAULT ''
@@ -529,7 +544,12 @@ CREATE TABLE IF NOT EXISTS `t_factory_item` (
   `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_fortune_head` (
-  `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
+  `a_enable` INT NOT NULL DEFAULT 0,
+  `a_item_idx` INT NOT NULL DEFAULT 0,
+  `a_prob_type` INT NOT NULL DEFAULT 0,
+  `begin` VARCHAR(255) NOT NULL DEFAULT '',
+  `end` VARCHAR(255) NOT NULL DEFAULT '',
+  `push_back` VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_friend` (
   `a_char_index` INT NOT NULL DEFAULT 0,
@@ -629,7 +649,15 @@ CREATE TABLE IF NOT EXISTS `t_guild_stash_info` (
   `a_nas` VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_guild_stash_log` (
-  `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
+  `a_char_idx` INT NOT NULL DEFAULT 0,
+  `a_count` INT NOT NULL DEFAULT 0,
+  `a_date` INT NOT NULL DEFAULT 0,
+  `a_guild_idx` INT NOT NULL DEFAULT 0,
+  `a_index` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `a_item_idx` INT NOT NULL DEFAULT 0,
+  `a_nas` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_plus` VARCHAR(255) NOT NULL DEFAULT '',
+  `a_state` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_guild_stash_log_backup` (
   `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
@@ -645,7 +673,11 @@ CREATE TABLE IF NOT EXISTS `t_guildmark` (
 CREATE TABLE IF NOT EXISTS `t_guildmember` (
   `a_char_index` INT NOT NULL DEFAULT 0,
   `a_char_name` INT NOT NULL DEFAULT 0,
+  `a_enable` INT NOT NULL DEFAULT 0,
   `a_guild_index` INT NOT NULL DEFAULT 0,
+  `a_index` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `a_level` INT NOT NULL DEFAULT 0,
+  `a_name` VARCHAR(255) NOT NULL DEFAULT '',
   `a_pos` INT NOT NULL DEFAULT 0,
   `a_regdate` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
@@ -1056,7 +1088,7 @@ CREATE TABLE IF NOT EXISTS `t_ranking_ex` (
   `a_refresh_date` DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_ranking_ex_backup` (
-  `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
+  `a_refresh_date` DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_rareoption` (
   `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
@@ -1231,7 +1263,8 @@ CREATE TABLE IF NOT EXISTS `t_tradeagent_iteminfo` (
   `a_num1` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_tradeagent_like` (
-  `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
+  `a_char_index` INT NOT NULL DEFAULT 0,
+  `a_tradeagent_index` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_trigger_saveinfo` (
   `a_difficulty` VARCHAR(255) NOT NULL DEFAULT '',
@@ -1243,7 +1276,9 @@ CREATE TABLE IF NOT EXISTS `t_trigger_saveinfo` (
   `a_zoneno` INT NOT NULL DEFAULT 0,
   `nnewbossindex` INT NOT NULL DEFAULT 0,
   `noldbossindex` INT NOT NULL DEFAULT 0,
-  `nzoneno` INT NOT NULL DEFAULT 0
+  `nzoneno` INT NOT NULL DEFAULT 0,
+  `rlim_cur` VARCHAR(255) NOT NULL DEFAULT '',
+  `rlim_max` INT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 CREATE TABLE IF NOT EXISTS `t_trigger_set` (
   `a_group_index` INT NOT NULL DEFAULT 0,
