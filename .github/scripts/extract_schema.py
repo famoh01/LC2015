@@ -99,6 +99,26 @@ def split_set_list(expr):
             out.append(m.group(1))
     return out
 
+FILE_TABLES = {
+    "APetProto.cpp": ["t_attack_pet", "t_attack_pet_ev", "t_attack_pet_exp",
+                      "t_attack_pet_ai", "t_attack_pet_inven"],
+    "Reward.cpp": ["t_reward_head", "t_reward_data"],
+    "DropItem.cpp": ["t_drop_item_head", "t_drop_item_data"],
+    "Option.cpp": ["t_option"],
+    "RareOptionProto.cpp": ["t_rareoption"],
+    "NPCProto.cpp": ["t_npc", "t_npc_dropjob", "t_npc_drop_all", "t_npc_dropraid"],
+    "LuckyDrawBox.cpp": ["t_luckydrawbox", "t_luckydrawNeed", "t_luckydrawResult"],
+    "RaidData.cpp": ["t_raid_object_data", "t_raid_data", "t_raid_zone_data",
+                     "t_raid_object_list", "t_trigger_saveinfo"],
+    "TrigerSet.cpp": ["t_trigger_set"],
+    "SSkill.cpp": ["t_special_skill"],
+    "Quest.cpp": ["t_quest"],
+    "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
+    "SetItemProto.cpp": ["t_set_item"],
+    "Factory.cpp": ["t_factory_item"],
+    "LacaRette.cpp": ["t_lacarette"],
+}
+
 tables = defaultdict(set)          # exact-case table name -> columns
 case_map = {}                      # lower -> exact (first seen wins)
 
@@ -125,6 +145,11 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
                 _t = m.group(1)
                 _ex = case_map.setdefault(_t.lower(), _t)
                 tables[_ex]  # ensure table exists
+            # loader-file harvest: every a_* literal in these files is a column
+            _base = os.path.basename(fn)
+            for _tbl in FILE_TABLES.get(_base, ()):
+                for tok in re.findall(r"\ba_[a-z0-9_]+\b", lit, re.I):
+                    tables[_tbl].add(tok.lower())
             # alias -> table map for this literal
             alias_map = {}
             for m in FROM_ALIAS_RE.finditer(lit):
@@ -299,6 +324,34 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_catalog` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
     "INSERT IGNORE INTO `t_catalog_1` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
     "INSERT IGNORE INTO `t_catalog_hardcore` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
+    # CAPetProtoList: Open||MoveFirst -> false
+    "INSERT IGNORE INTO `t_attack_pet` (`a_enable`) VALUES (1);",
+    "INSERT IGNORE INTO `t_attack_pet_ev` (`a_pet_index`) VALUES (1);",
+    "INSERT IGNORE INTO `t_attack_pet_exp` (`a_pet_index`) VALUES (1);",
+    # loadReward: head needs row + per-head data row
+    "INSERT IGNORE INTO `t_reward_head` (`a_reward_idx`, `a_rand_type`) VALUES (1, 0);",
+    "INSERT IGNORE INTO `t_reward_data` (`a_reward_idx`) VALUES (1);",
+    # loadDropData: head + per-drop data row
+    "INSERT IGNORE INTO `t_drop_item_head` (`a_drop_idx`) VALUES (1);",
+    "INSERT IGNORE INTO `t_drop_item_data` (`a_drop_idx`) VALUES (1);",
+    # option / rare option (a_grade != -1 filter)
+    "INSERT IGNORE INTO `t_option` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_rareoption` (`a_grade`) VALUES (0);",
+    # NPC (a_enable=1) + per-npc children (a_npc_idx = a_index = 1)
+    "INSERT IGNORE INTO `t_npc` (`a_enable`) VALUES (1);",
+    "INSERT IGNORE INTO `t_npc_dropjob` (`a_npc_idx`) VALUES (1);",
+    "INSERT IGNORE INTO `t_npc_drop_all` (`a_npc_idx`) VALUES (1);",
+    "INSERT IGNORE INTO `t_npc_dropraid` (`a_npc_index`) VALUES (1);",
+    # LuckyDrawBox (a_enable=1) + children
+    "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
+    "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
+    "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # raid data + trigger set + ox quiz (country=9 per OX_QUIZ_COUNTRY_CODE)
+    "INSERT IGNORE INTO `t_raid_object_data` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_raid_data` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_raid_zone_data` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_trigger_set` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_oxquiz` (`a_country`) VALUES (9);",
 ]
 for stmt in SEED_SQL:
     lines.append(stmt)
