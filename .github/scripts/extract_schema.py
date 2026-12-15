@@ -113,6 +113,7 @@ FILE_TABLES = {
     "TrigerSet.cpp": ["t_trigger_set"],
     "eventAutomation.cpp": ["t_event"],
     "MonsterMercenary.cpp": ["t_monster_mercenary", "t_monster_mercenary_ex"],
+    "Zone.cpp": ["t_zonedata", "t_shop", "t_npc_regen", "t_speed_zone"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -292,6 +293,10 @@ OVERRIDE = {
         # a_origin_variation%d (MAX_VARIATION_COUNT=6, % (i+1))
         *[f"a_origin_variation{i}" for i in range(1, 7)],
     }),
+    # CZone::LoadZone remote-path GetRecs
+    "t_zonedata": {"a_zone_index", "a_canusemempos", "a_cansummonpet",
+                   "a_canmountpet", "a_poscount", "a_posylayer", "a_posleft",
+                   "a_postop", "a_posright", "a_posbottom", "a_continent_no"},
     # CMoonStoneRewardData::Load GetRecs (Server.cpp)
     "t_moonstone_reward": {"a_type", "a_giftindex", "a_giftcount", "a_giftflag", "a_giftprob"},
 }
@@ -376,6 +381,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # zone data: LoadZone requires >=1 row (remote path cols unconditional)
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
     # monster mercenary: MoveFirst -> false (both ifdef variants)
     "INSERT IGNORE INTO `t_monster_mercenary` (`a_class`) VALUES (1);",
     "INSERT IGNORE INTO `t_monster_mercenary_ex` (`a_class`) VALUES (1);",
