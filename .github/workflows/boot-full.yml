@@ -68,6 +68,17 @@ jobs:
         run: |
           set +e
           cd /tmp/boot/run
+          echo "== artifact listing =="
+          ls -la /tmp/boot | head -40 | tee /tmp/artlist.txt
+          echo "== diagnostic: foreground strace Helper (config present) =="
+          ( cd Helper && timeout 8 strace -f -tt -o /tmp/st_diag.txt /tmp/boot/Helper > diag_out.log 2>&1; echo "diag rc=$?" > diag_rc.txt )
+          echo "== diagnostic2: strace with LD_LIBRARY_PATH=/tmp/boot =="
+          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot timeout 8 strace -f -tt -o /tmp/st_diag2.txt /tmp/boot/Helper > diag2_out.log 2>&1; echo "diag2 rc=$?" > diag2_rc.txt )
+          cat Helper/diag_rc.txt Helper/diag2_rc.txt
+          echo "-- diag_out --"; cat Helper/diag_out.log
+          echo "-- diag2_out --"; cat Helper/diag2_out.log
+          echo "-- st_diag tail --"; tail -15 /tmp/st_diag.txt
+          echo "-- st_diag2 tail --"; tail -15 /tmp/st_diag2.txt
           start() {
             d="$1"; b="$2"
             ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
@@ -118,6 +129,27 @@ jobs:
             echo "## Port probes"
             echo '```'
             cat /tmp/probe.txt
+            echo '```'
+            echo
+            echo "## artifact listing"
+            echo '```'
+            cat /tmp/artlist.txt
+            echo '```'
+            echo
+            echo "## diagnostic (Helper foreground)"
+            echo '```'
+            cat Helper/diag_rc.txt 2>/dev/null
+            cat Helper/diag_out.log 2>/dev/null | tail -20
+            echo "-- strace tail --"
+            tail -25 /tmp/st_diag.txt 2>/dev/null
+            echo '```'
+            echo
+            echo "## diagnostic2 (LD_LIBRARY_PATH)"
+            echo '```'
+            cat Helper/diag2_rc.txt 2>/dev/null
+            cat Helper/diag2_out.log 2>/dev/null | tail -10
+            echo "-- strace tail --"
+            tail -20 /tmp/st_diag2.txt 2>/dev/null
             echo '```'
             echo
             echo "## gen configs"
