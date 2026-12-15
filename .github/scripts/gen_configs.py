@@ -175,6 +175,13 @@ def main():
         with open(path, "w", encoding="utf-8", errors="replace") as f:
             f.write(body)
         print("wrote", path)
+    # GameServer binary data stubs (all-zero counts = valid empty dataset)
+    gs_data = os.path.join(root, "GameServer", "data")
+    os.makedirs(gs_data, exist_ok=True)
+    with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
+        f.write(b"\x00" * 16)  # nOptionCount, nFrontCount, nBackCount, nEffectCount = 0
+    print("wrote", os.path.join(gs_data, "customtitle.bin"))
+
     # log configs: root + each service dir (LoginServer wants ../log.xml)
     log_targets = [root] + [os.path.dirname(os.path.join(root, k)) for k in CONFIGS]
     for d in dict.fromkeys(log_targets):
