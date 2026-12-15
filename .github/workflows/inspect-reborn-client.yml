@@ -72,6 +72,34 @@ jobs:
           git commit -m "CI report: client inspect run ${RUN_ID}" || true
           git push origin "HEAD:${GITHUB_REF_NAME}" || true
 
+      - name: Fingerprint protocol (round 2)
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          python3 .github/scripts/fingerprint_client.py \
+            /tmp/client.zip /tmp/client_extract /tmp/fp_report.md \
+            famoh/source/server-june2015
+
+      - name: Publish fingerprint report
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          set +e
+          if [ -f /tmp/fp_report.md ]; then
+            cat /tmp/fp_report.md >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'version-like|ports seen|LC_VER|15000|enforcement|keywords' /tmp/fp_report.md | head -25 | while IFS= read -r l; do
+              echo "::notice::FP ${l}"
+            done
+            cp /tmp/fp_report.md "reports/client-fingerprint-${GITHUB_RUN_ID}.md"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "reports/client-fingerprint-${GITHUB_RUN_ID}.md"
+            git commit -m "CI report: client fingerprint run ${GITHUB_RUN_ID}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          else
+            echo "::error::fingerprint report missing"
+          fi
+
       - name: Failure note
         if: env.MAGIC != '504b'
         shell: bash
