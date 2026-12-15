@@ -1,0 +1,77 @@
+name: inspect-reborn-client
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download client zip from Drive
+        shell: bash
+        run: |
+          set +e
+          URL1="https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download&confirm=t"
+          curl -L --retry 3 --retry-delay 5 -c /tmp/gcookie -b /tmp/gcookie \
+            -A "Mozilla/5.0" -o /tmp/client.zip "$URL1" -w "HTTP %{http_code} size %{size_download}\n"
+          MAGIC=$(head -c2 /tmp/client.zip | od -An -tx1 | tr -d ' \n')
+          echo "magic=$MAGIC"
+          if [ "$MAGIC" != "504b" ]; then
+            echo "not a zip yet, trying confirm-token parse"
+            HTML=$(curl -sL -c /tmp/gcookie -b /tmp/gcookie -A "Mozilla/5.0" \
+              "https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download")
+            CONFIRM=$(printf '%s' "$HTML" | grep -o 'name="confirm" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
+            UUID=$(printf '%s' "$HTML" | grep -o 'name="uuid" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
+            echo "confirm=$CONFIRM uuid=$UUID"
+            curl -L --retry 3 -c /tmp/gcookie -b /tmp/gcookie -A "Mozilla/5.0" -o /tmp/client.zip \
+              "https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download&confirm=${CONFIRM}&uuid=${UUID}" \
+              -w "HTTP %{http_code} size %{size_download}\n"
+            MAGIC=$(head -c2 /tmp/client.zip | od -An -tx1 | tr -d ' \n')
+            echo "magic2=$MAGIC"
+          fi
+          ls -la /tmp/client.zip
+          echo "MAGIC=$MAGIC" >> "$GITHUB_ENV"
+
+      - name: Inspect zip (structure / IP / version / strClient compat)
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          python3 .github/scripts/inspect_client.py \
+            /tmp/client.zip /tmp/client_extract /tmp/client_report.md \
+            famoh/mirrors/strClient_th.lod.mirror
+
+      - name: Publish report (summary + annotations + commit)
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          set +e
+          if [ ! -f /tmp/client_report.md ]; then
+            echo "::error::report missing (script failed)"
+            exit 0
+          fi
+          cat /tmp/client_report.md >> "$GITHUB_STEP_SUMMARY"
+          grep -E 'identical to|IP findings|`[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+`|locale `th`|recs=' /tmp/client_report.md | head -25 | while IFS= read -r l; do
+            echo "::notice::${l}"
+          done
+          RUN_ID="${GITHUB_RUN_ID}"
+          mkdir -p reports
+          cp /tmp/client_report.md "reports/client-inspect-${RUN_ID}.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/client-inspect-${RUN_ID}.md"
+          git commit -m "CI report: client inspect run ${RUN_ID}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true
+
+      - name: Failure note
+        if: env.MAGIC != '504b'
+        shell: bash
+        run: |
+          echo "::error::Drive download did not produce a zip (magic=${MAGIC}) - check confirm flow / quota"
+          head -c 400 /tmp/client.zip || true
