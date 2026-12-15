@@ -114,6 +114,11 @@ FILE_TABLES = {
     "eventAutomation.cpp": ["t_event"],
     "MonsterMercenary.cpp": ["t_monster_mercenary", "t_monster_mercenary_ex"],
     "Zone.cpp": ["t_zonedata", "t_shop", "t_npc_regen", "t_speed_zone"],
+    "MonsterCombo.cpp": ["t_missioncase", "t_npc_regen_combo", "t_penalty"],
+    "ExtremeCube.cpp": ["t_npc_cube", "t_npc_regen_cube", "t_regdate"],
+    "Affinity.cpp": ["t_affinity", "t_affinity_work", "t_affinity_npc"],
+    "DratanCastle.cpp": ["t_castle_guard", "t_castle_tower"],
+    "WarCastle.cpp": ["t_castle"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -381,6 +386,16 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # missioncase: per-case t_npc_regen_combo nrecords==0 -> false; cube nrecords==0 x3; affinity enable; dratan guard
+    "INSERT IGNORE INTO `t_missioncase` (`a_enable`) VALUES (1);",
+    "INSERT IGNORE INTO `t_npc_regen_combo` (`a_enable`, `a_missioncase_idx`, `a_step`) VALUES (1, 1, 1);",
+    "INSERT IGNORE INTO `t_npc_cube` (`a_type`) VALUES (0);",
+    "INSERT IGNORE INTO `t_npc_cube` (`a_type`) VALUES (1);",
+    "INSERT IGNORE INTO `t_npc_regen_cube` (`a_index`) VALUES (DEFAULT);",
+    "INSERT IGNORE INTO `t_regdate` (`a_day`, `a_time`) VALUES (1, 0);",
+    "INSERT IGNORE INTO `t_affinity` (`a_enable`) VALUES (1);",
+    "INSERT IGNORE INTO `t_castle_guard` (`a_zone_num`) VALUES (4);",
+    "INSERT IGNORE INTO `t_castle_tower` (`a_zone_num`) VALUES (4);",
     # zone data: LoadZone requires >=1 row (remote path cols unconditional)
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
     # monster mercenary: MoveFirst -> false (both ifdef variants)
