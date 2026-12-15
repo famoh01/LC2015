@@ -1,0 +1,143 @@
+name: boot-full
+
+on:
+  push:
+    paths:
+      - '.github/workflows/boot-full.yml'
+      - '.github/scripts/gen_configs.py'
+      - '.github/scripts/extract_schema.py'
+      - '.github/scripts/schema_boot.sql'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fullboot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install and start MariaDB
+        shell: bash
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mariadb-server
+          sudo service mariadb start
+          for i in $(seq 1 60); do sudo mysql -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done
+          sudo mysql -e "CREATE USER IF NOT EXISTS 'lc'@'%' IDENTIFIED BY 'lc'; CREATE USER IF NOT EXISTS 'lc'@'localhost' IDENTIFIED BY 'lc'; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'%' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'localhost' WITH GRANT OPTION; FLUSH PRIVILEGES;"
+
+      - name: Create databases and import schema
+        shell: bash
+        run: |
+          set -e
+          for db in newproject_db newproject_data newproject_db_auth newproject_catalog; do
+            sudo mysql -e "CREATE DATABASE IF NOT EXISTS \`$db\` CHARACTER SET utf8mb4;"
+            sudo mysql "$db" < .github/scripts/schema_boot.sql
+          done
+          sudo mysql -e "SELECT table_name FROM information_schema.tables WHERE table_schema='newproject_db' ORDER BY1 LIMIT 10;"
+          sudo mysql -e "SELECT COUNT(*) AS t FROM information_schema.tables WHERE table_schema='newproject_db';"
+
+      - name: Download binaries
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          RUN_ID=$(gh run list -R "$GITHUB_REPOSITORY" -L 20 --json databaseId,workflowName,conclusion \
+            --jq '[.[] | select(.workflowName=="build-server-june2015" and .conclusion=="success")][0].databaseId')
+          echo "artifact run=$RUN_ID"
+          test -n "$RUN_ID" && test "$RUN_ID" != "null"
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n server-binaries -D /tmp/boot
+          ls -la /tmp/boot
+
+      - name: Layout configs
+        shell: bash
+        run: python3 .github/scripts/gen_configs.py /tmp/boot
+
+      - name: Start services and probe
+        shell: bash
+        run: |
+          set +e
+          cd /tmp/boot
+          mkdir -p Helper Messenger SubHelper Connector LoginServer GameServer/data
+          start() {
+            d="$1"; b="$2"
+            ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
+            echo "started $b from $d"
+          }
+          start Helper Helper;            sleep 3
+          start Messenger Messenger;      sleep 3
+          start SubHelper SubHelper;      sleep 3
+          start Connector Connector;      sleep 3
+          start LoginServer LoginServer;  sleep 4
+          start GameServer GameServer_d;  sleep 10
+
+          echo "== listening =="
+          ss -tlnp | tee /tmp/listen.txt
+
+          python3 - <<'PYEOF' | tee /tmp/probe.txt
+          import socket, binascii
+          ports = [3000, 4001, 4006, 4101, 4112, 50401]
+          for p in ports:
+              s = socket.socket(); s.settimeout(2)
+              try:
+                  s.connect(('127.0.0.1', p))
+                  try:
+                      data = s.recv(256)
+                  except socket.timeout:
+                      data = b''
+                  print(f"port {p}: OPEN recv={len(data)}B hex={binascii.hexlify(data[:64]).decode()}")
+              except Exception as e:
+                  print(f"port {p}: FAIL {e}")
+              finally:
+                  s.close()
+          PYEOF
+
+          echo "== query errors =="
+          grep -h "query error" */out.log 2>/dev/null | sort -u | head -30 | tee /tmp/qerrors.txt
+
+          REPORT=/tmp/full_report.md
+          {
+            echo "# Server full boot (CI runner)"
+            echo "- run: ${GITHUB_RUN_ID}"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe"
+            echo
+            echo "## Listening"
+            echo '```'
+            cat /tmp/listen.txt
+            echo '```'
+            echo
+            echo "## Port probes"
+            echo '```'
+            cat /tmp/probe.txt
+            echo '```'
+            echo
+            echo "## Query errors (first30)"
+            echo '```'
+            cat /tmp/qerrors.txt
+            echo '```'
+            for d in Helper Messenger SubHelper Connector LoginServer GameServer; do
+              echo
+              echo "## $d"
+              if [ -f "$d/pid" ] && kill -0 "$(cat "$d/pid")" 2>/dev/null; then
+                echo "- alive: yes"
+              else
+                echo "- alive: no"
+              fi
+              echo "- out.log tail:"
+              echo '```'
+              tail -30 "$d/out.log" 2>/dev/null
+              echo '```'
+            done
+          } > "$REPORT"
+
+          mkdir -p "$GITHUB_WORKSPACE/reports"
+          cp "$REPORT" "$GITHUB_WORKSPACE/reports/server-full-${GITHUB_RUN_ID}.md"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/server-full-${GITHUB_RUN_ID}.md"
+          git commit -m "CI report: full boot run ${GITHUB_RUN_ID}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true
