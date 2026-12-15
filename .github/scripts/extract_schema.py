@@ -210,6 +210,11 @@ for fam in NUMBERED:
 
 for i in range(10):
     tables[f"t_catalog_{i}"] = set(tables["t_catalog"])
+# t_ct_item_%d (GAMEID) - catalog package contents
+if "t_ct_item" in tables:
+    for i in range(10):
+        tables[f"t_ct_item_{i}"] = set(tables["t_ct_item"])
+    tables["t_ct_item_hardcore"] = set(tables["t_ct_item"])
 
 # --- known-critical columns (startup queries) --------------------------------
 OVERRIDE = {
@@ -287,10 +292,14 @@ lines.append("INSERT IGNORE INTO `t_clientversion` (`a_min`, `a_max`) VALUES (0,
 
 # seed ONLY tables whose loaders hard-fail on empty (others tolerate empty);
 # junk rows crash parsers (lacarette etc.), so keep the whitelist minimal
-SEED_TABLES = ["t_item"]
-for t in SEED_TABLES:
-    if t in tables:
-        lines.append(f"INSERT IGNORE INTO `{t}` (`a_enable`) VALUES (1);")
+SEED_SQL = [
+    # CItemList::Load hard-fails on empty
+    "INSERT IGNORE INTO `t_item` (`a_enable`) VALUES (1);",
+    # CCatalogList::Load: MoveFirst on empty result -> return false
+    "INSERT IGNORE INTO `t_catalog_1` (`a_ctid`, `a_ctname`, `a_type`, `a_category`, `a_subtype`, `a_cash`, `a_mileage`, `a_flag`, `a_enable`) VALUES (1, 'seed', 0, 0, 0, 0, 0, 0, 1);",
+]
+for stmt in SEED_SQL:
+    lines.append(stmt)
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
