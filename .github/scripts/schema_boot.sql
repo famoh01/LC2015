@@ -1,7 +1,7 @@
 -- schema_boot.sql -- auto-generated from server source SQL usage
 -- purpose: CI full-boot probe (query-shape compatibility)
 SET NAMES utf8;
-SET sql_mode '';
+SET sql_mode = '';
 CREATE TABLE IF NOT EXISTS `t_affinity` (
   `a_dummy` VARCHAR(255) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
