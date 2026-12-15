@@ -79,7 +79,9 @@ jobs:
           ( cd Helper && timeout 8 strace -f -tt -o /tmp/st_diag.txt /tmp/boot/Helper > diag_out.log 2>&1; echo "diag rc=$?" > diag_rc.txt )
           echo "== diagnostic2: strace with LD_LIBRARY_PATH=/tmp/boot =="
           ( cd Helper && LD_LIBRARY_PATH=/tmp/boot timeout 8 strace -f -tt -o /tmp/st_diag2.txt /tmp/boot/Helper > diag2_out.log 2>&1; echo "diag2 rc=$?" > diag2_rc.txt )
-          cat Helper/diag_rc.txt Helper/diag2_rc.txt
+          ( cd SubHelper && timeout 10 strace -f -tt -o /tmp/st_sub.txt /tmp/boot/SubHelper > diag_out.log 2>&1; echo "sub rc=$?" > diag_rc.txt )
+          ( cd GameServer && timeout 15 strace -f -tt -o /tmp/st_gs.txt /tmp/boot/GameServer_d > diag_out.log 2>&1; echo "gs rc=$?" > diag_rc.txt )
+          cat Helper/diag_rc.txt Helper/diag2_rc.txt SubHelper/diag_rc.txt GameServer/diag_rc.txt
           echo "-- diag_out --"; cat Helper/diag_out.log
           echo "-- diag2_out --"; cat Helper/diag2_out.log
           echo "-- st_diag tail --"; tail -15 /tmp/st_diag.txt
@@ -94,7 +96,7 @@ jobs:
           start SubHelper SubHelper;      sleep 3
           start Connector Connector;      sleep 3
           start LoginServer LoginServer;  sleep 4
-          start GameServer GameServer_d;  sleep 10
+          start GameServer GameServer_d;  sleep 20
 
           echo "== listening =="
           ss -tlnp | tee /tmp/listen.txt
@@ -149,6 +151,20 @@ jobs:
             tail -25 /tmp/st_diag.txt 2>/dev/null
             echo '```'
             echo
+            echo "## diagnostic SubHelper"
+            echo '```'
+            cat SubHelper/diag_rc.txt 2>/dev/null
+            grep -E "ERROR|Setting|Cannot|rc=" SubHelper/diag_out.log 2>/dev/null | tail -20
+            tail -8 /tmp/st_sub.txt 2>/dev/null
+            echo '```'
+            echo
+            echo "## diagnostic GameServer"
+            echo '```'
+            cat GameServer/diag_rc.txt 2>/dev/null
+            grep -E "ERROR|Setting|Cannot|Load|rc=" GameServer/diag_out.log 2>/dev/null | tail -25
+            tail -8 /tmp/st_gs.txt 2>/dev/null
+            echo '```'
+            echo
             echo "## diagnostic2 (LD_LIBRARY_PATH)"
             echo '```'
             cat Helper/diag2_rc.txt 2>/dev/null
@@ -167,7 +183,6 @@ jobs:
             cat /tmp/qerrors.txt
             echo '```'
             for d in Helper Messenger SubHelper Connector LoginServer GameServer; do
-              d="run/$d"
               echo
               echo "## $d"
               if [ -f "$d/pid" ] && kill -0 "$(cat "$d/pid")" 2>/dev/null; then
