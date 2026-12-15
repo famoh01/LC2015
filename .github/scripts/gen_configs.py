@@ -62,7 +62,8 @@ CONFIGS = {
         "[Messenger Server]\n"
         f"IP={DB_IP}\n"
         f"Port={P_MESSENGER_SUB}\n"
-        "\n" + db_section("Char DB", DB_CHAR)
+        "\n" + db_section("Char DB", DB_CHAR) + "\n"
+        + db_section("Data DB", DB_DATA)
     ),
     "Connector/newStobm.bin": (
         "[Server]\n"
