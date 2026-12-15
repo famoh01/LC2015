@@ -145,7 +145,7 @@ lines = []
 lines.append("-- schema_boot.sql -- auto-generated from server source SQL usage")
 lines.append("-- purpose: CI full-boot probe (query-shape compatibility)")
 lines.append("SET NAMES utf8;")
-lines.append("SET sql_mode '';")
+lines.append("SET sql_mode = '';")
 
 for t in sorted(tables.keys()):
     cols = sorted(c for c in tables[t] if c)
