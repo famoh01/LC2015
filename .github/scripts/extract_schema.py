@@ -142,8 +142,11 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
             _uniq = list(dict.fromkeys(t.lower() for t in _tbls))
             if len(_uniq) == 1:
                 _t = exact(_uniq[0])
-                for tok in re.findall(r"\ba_[a-z0-9_]+\b", lit, re.I):
-                    tables[_t].add(tok.lower())
+                for tok in re.findall(r"\b[a-z][a-z0-9_]*\b", lit, re.I):
+                    tl = tok.lower()
+                    if tl == _t.lower() or tl in case_map:
+                        continue  # skip table names
+                    tables[_t].add(tl)
             for m in INSERT_SEL_RE.finditer(lit):
                 t = exact(m.group(1))
                 expr = m.group(2)
