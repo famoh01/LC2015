@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/inspect-reborn-client.yml'
+      - '.github/scripts/**'
 
 permissions:
   contents: write
