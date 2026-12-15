@@ -100,6 +100,33 @@ jobs:
             echo "::error::fingerprint report missing"
           fi
 
+      - name: Locate server address (round 3)
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          python3 .github/scripts/locate_addr.py \
+            /tmp/client.zip /tmp/client_extract /tmp/addr_report.md
+
+      - name: Publish address-hunt report
+        if: env.MAGIC == '504b'
+        shell: bash
+        run: |
+          set +e
+          if [ -f /tmp/addr_report.md ]; then
+            cat /tmp/addr_report.md >> "$GITHUB_STEP_SUMMARY"
+            grep -E 'port constants|`4001`|`4101`|lccnct|stobm|count-ish|TEXT ' /tmp/addr_report.md | head -25 | while IFS= read -r l; do
+              echo "::notice::ADDR ${l}"
+            done
+            cp /tmp/addr_report.md "reports/client-address-${GITHUB_RUN_ID}.md"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "reports/client-address-${GITHUB_RUN_ID}.md"
+            git commit -m "CI report: client address hunt run ${GITHUB_RUN_ID}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}" || true
+          else
+            echo "::error::address report missing"
+          fi
+
       - name: Failure note
         if: env.MAGIC != '504b'
         shell: bash
