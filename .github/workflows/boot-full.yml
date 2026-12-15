@@ -126,7 +126,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off build)"
             echo
             echo "## Listening"
             echo '```'
