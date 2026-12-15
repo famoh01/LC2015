@@ -192,6 +192,14 @@ def col_type(name):
         return "INT NOT NULL DEFAULT 0"
     return "VARCHAR(255) NOT NULL DEFAULT ''"
 
+# --- catalog tables: select * from t_catalog_%d (GAMEID=1) --------------------
+CATALOG_COLS = {
+    "a_ctid", "a_ctname", "a_type", "a_subtype", "a_category",
+    "a_cash", "a_flag", "a_mileage", "a_enable", "a_index",
+}
+tables["t_catalog"].update(CATALOG_COLS)
+tables["t_catalog_hardcore"].update(CATALOG_COLS)
+
 # --- numbered table families (t_questdata%02d etc.) --------------------------
 NUMBERED = ["t_friend", "t_gift", "t_inven", "t_pddata", "t_questdata", "t_quickslot", "t_stash"]
 for fam in NUMBERED:
@@ -200,12 +208,24 @@ for fam in NUMBERED:
         for i in range(100):
             tables[f"{fam}{i:02d}"] = set(tables[src])
 
+for i in range(10):
+    tables[f"t_catalog_{i}"] = set(tables["t_catalog"])
+
 # --- known-critical columns (startup queries) --------------------------------
 OVERRIDE = {
     "t_clientversion": {"a_min", "a_max"},
     # built via #define ITEM_NAME_FIELD / NPC_NAME_FIELD (Config_Localize_USA.h)
-    "t_item": {"a_name_usa", "a_price"},
     "t_npc": {"a_name_usa"},
+    # CItemProtoList::Load GetRec columns (Item.cpp) + USA name/price fields
+    "t_item": {
+        "a_index", "a_type_idx", "a_subtype_idx", "a_name_usa", "a_job_flag",
+        "a_num_0", "a_num_1", "a_num_2", "a_num_3", "a_num_4",
+        "a_weight", "a_level", "a_level2", "a_price", "a_wearing", "a_max_use",
+        "a_fame", "a_set_0", "a_set_1", "a_set_2", "a_set_3", "a_set_4",
+        "a_flag", "a_durability", "a_grade", "a_castle_war",
+        "a_need_sskill", "a_need_sskill2", "a_need_sskill_level", "a_need_sskill_level2",
+        "a_rvr_grade", "a_rvr_value", "a_enable",
+    },
 }
 EVENT_COLS = {"a_enable_usa", "a_extra_usa"}  # EVENT_ENABLE_FIELD / EVENT_EXTRA_FILED
 for t, need in OVERRIDE.items():
@@ -254,14 +274,12 @@ for t in sorted(tables.keys()):
 # seed client version gate (LoadSettings: SELECT a_min, a_max FROM t_clientversion)
 lines.append("INSERT IGNORE INTO `t_clientversion` (`a_min`, `a_max`) VALUES (0, 99999999);")
 
-# seed one row per table so startup loaders ("item db is empty" etc.) pass
-for t in sorted(tables.keys()):
-    cols = sorted(c for c in tables[t] if c)
-    if "a_enable" in cols:
+# seed ONLY tables whose loaders hard-fail on empty (others tolerate empty);
+# junk rows crash parsers (lacarette etc.), so keep the whitelist minimal
+SEED_TABLES = ["t_item"]
+for t in SEED_TABLES:
+    if t in tables:
         lines.append(f"INSERT IGNORE INTO `{t}` (`a_enable`) VALUES (1);")
-    elif cols:
-        first = cols[0]
-        lines.append(f"INSERT IGNORE INTO `{t}` (`{first}`) VALUES (DEFAULT);")
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
