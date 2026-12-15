@@ -23,7 +23,12 @@ jobs:
         run: |
           set -e
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mariadb-server
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mariadb-server \
+            libboost-thread-dev libboost-system-dev \
+            libmariadb-dev libmariadb-dev-compat \
+            liblog4cxx-dev libapr1-dev libaprutil1-dev libexpat1-dev \
+            libjsoncpp-dev libssl-dev zlib1g-dev \
+            libbotan-2-dev libcurl4-openssl-dev file gdb strace
           sudo service mariadb start
           for i in $(seq 1 60); do sudo mysql -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done
           sudo mysql -e "CREATE USER IF NOT EXISTS 'lc'@'%' IDENTIFIED BY 'lc'; CREATE USER IF NOT EXISTS 'lc'@'localhost' IDENTIFIED BY 'lc'; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'%' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'localhost' WITH GRANT OPTION; FLUSH PRIVILEGES;"
