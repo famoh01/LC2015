@@ -291,6 +291,8 @@ OVERRIDE = {
         # a_origin_variation%d (MAX_VARIATION_COUNT=6, % (i+1))
         *[f"a_origin_variation{i}" for i in range(1, 7)],
     }),
+    # CMoonStoneRewardData::Load GetRecs (Server.cpp)
+    "t_moonstone_reward": {"a_type", "a_giftindex", "a_giftcount", "a_giftflag", "a_giftprob"},
 }
 EVENT_COLS = {"a_enable_usa", "a_extra_usa"}  # EVENT_ENABLE_FIELD / EVENT_EXTRA_FILED
 for t, need in OVERRIDE.items():
@@ -373,6 +375,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # moonstone reward: nrecords==0 -> false; child Load(type) same table
+    "INSERT IGNORE INTO `t_moonstone_reward` (`a_type`, `a_giftindex`, `a_giftcount`, `a_giftflag`, `a_giftprob`) VALUES (1, 1, 1, 0, 0);",
     # event automation: SELECT * FROM t_event, Open||MoveFirst -> false
     "INSERT IGNORE INTO `t_event` (`a_index`) VALUES (DEFAULT);",
     # raid data + trigger set + ox quiz (country=9 per OX_QUIZ_COUNTRY_CODE)
