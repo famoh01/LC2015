@@ -143,7 +143,11 @@ jobs:
           if [ -z "$CSRC" ]; then
             gh release download drive-cache-v1 -R famoh01/LC2015 --pattern 'GG185.zip' -D /tmp/relcache >> /tmp/step3.txt 2>&1 || true
             if [ -f /tmp/relcache/GG185.zip ] && [ "$(md5sum /tmp/relcache/GG185.zip 2>/dev/null | cut -d' ' -f1)" = "1116a4e0b7889289034856e6b4a891a7" ]; then
-              cp /tmp/relcache/GG185.zip /tmp/C.zip; CSRC=ggrelease; echo "GG185 from release cache" | tee -a /tmp/step3.txt
+              if unzip -l /tmp/relcache/GG185.zip 2>/dev/null | grep -qi 'Nksp\.exe'; then
+                cp /tmp/relcache/GG185.zip /tmp/C.zip; CSRC=ggrelease; echo "GG185 from release cache" | tee -a /tmp/step3.txt
+              else
+                echo "GG185 ใน cache เป็น installer ล้วน -> ข้าม" | tee -a /tmp/step3.txt
+              fi
             fi
           fi
           if [ -z "$CSRC" ]; then
