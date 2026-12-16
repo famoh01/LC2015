@@ -120,6 +120,7 @@ FILE_TABLES = {
     "DratanCastle.cpp": ["t_castle_guard", "t_castle_tower"],
     "WarCastle.cpp": ["t_castle"],
     "TitleSystem.cpp": ["t_title"],
+    "JewelData.cpp": ["t_jewel_data"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -313,6 +314,13 @@ OVERRIDE = {
                    "a_postop", "a_posright", "a_posbottom", "a_continent_no"},
     # DratanCastle t_castle_tower GetRecs are non-a_ columns (rowid/status)
     "t_castle_tower": {"a_zone_num", "rowid", "status"},
+    # CJewelDataList::Load GetRecs (JewelData.cpp)
+    "t_jewel_data": {"a_index", "a_normal_compose_neednas", "a_chaos_compose_neednas",
+                     "a_normal_compose_prob", "a_chaos_compose_prob", "a_compose_normalToChaos_prob",
+                     "a_normal_plus2_prob", "a_normal_plus3_prob", "a_chaos_plus2_prob",
+                     "a_chaos_plus3_prob", "a_normal_minus1_prob", "a_normal_minus2_prob",
+                     "a_normal_minus3_prob", "a_chaos_minus1_prob", "a_chaos_minus2_prob",
+                     "a_chaos_minus3_prob"},
     # CTitleProtoList::Load GetRecs (TitleSystem.cpp)
     "t_title": {"a_index", "a_time", "a_item_index", "a_castle_num",
                 *[f"a_option_index{i}" for i in range(5)],
@@ -401,6 +409,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # jewel data: SELECT * FROM t_jewel_data, no data -> false
+    "INSERT IGNORE INTO `t_jewel_data` (`a_index`) VALUES (1);",
     # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
     "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
     # local zones4/7: CArea::LoadNPC reads m_infoList[nonpeaceful] -> needs >=1 real non-peaceful regen row
