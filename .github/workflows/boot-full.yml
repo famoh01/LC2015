@@ -307,8 +307,15 @@ jobs:
                           send_pkt(s2, bytes([5, 0]))
                           fs4 = frames_recv(s2, 10.0)
                           print('after START_GAME frames=%d' % len(fs4))
-                          for i, (sz, pl) in enumerate(fs4[:8]):
-                              print('game f%d type=%d sub=%d len=%d hex=%s' % (i, pl[0] if pl else -1, pl[1] if len(pl) > 1 else -1, len(pl), binascii.hexlify(pl[:80]).decode()))
+                          for i, (sz, pl) in enumerate(fs4):
+                              t = pl[0] if pl else -1
+                              sub = pl[1] if len(pl) > 1 else -1
+                              hx = binascii.hexlify(pl[:64]).decode()
+                              print('game f%d type=%d sub=%d len=%d hex=%s' % (i, t, sub, len(pl), hx))
+                          # MSG_MOVE frames (type=5): walk/run/place contain coords
+                          for i, (sz, pl) in enumerate(fs4):
+                              if pl and pl[0] == 5:
+                                  print('MOVE f%d hex=%s' % (i, binascii.hexlify(pl[:40]).decode()))
               finally:
                   s2.close()
           except Exception:
@@ -335,7 +342,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + sealquest knight + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + fullframes knight + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
