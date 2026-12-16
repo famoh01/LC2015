@@ -432,7 +432,9 @@ jobs:
                   print("INSERT:", sql)
                   _, e2 = q(db, sql)
                   print("insert stderr:", e2)
-              out,_ = q(db, "SELECT a_index,a_name,a_user_index,a_job,a_level FROM t_characters")
+              _, e3 = q(db, "UPDATE t_characters SET a_nick='HeroTH01' WHERE a_name='HeroTH01'")
+              print("nick fix stderr:", e3)
+              out,_ = q(db, "SELECT a_index,a_name,a_nick,a_user_index,a_job,a_level FROM t_characters")
               print("chars now:", out)
           EOP
           python3 /tmp/makechar.py > /tmp/chars.txt 2>&1
