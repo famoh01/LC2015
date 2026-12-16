@@ -15,19 +15,23 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: minimal quota probe (single range GET on C-copy, then full+mirror if refilled)
+      - name: minimal quota probe (single range GET per id; full+mirror only if refilled)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           exec > /tmp/probe.txt 2>&1
           echo "probe start $(date)"
-          curl -sL --max-time 120 -r 0-16777215 "https://drive.usercontent.google.com/download?id=1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w&export=download&confirm=t" -o /tmp/r.bin
-          SZ=$(stat -c%s /tmp/r.bin 2>/dev/null)
-          echo "C-copy range16MB size=$SZ"; head -c 60 /tmp/r.bin; echo; file /tmp/r.bin
-          if [ "$SZ" = "16777216" ]; then
-            echo RANGE_OK_QUOTA_REFILLED
-            curl -fsSL --retry 2 -o /tmp/C.zip "https://drive.usercontent.google.com/download?id=1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w&export=download&confirm=t"
+          GOODID=""
+          for ID in 1hRBRsm6h5zhqT0SmnEXRW3LKSGrwGVAM 1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w 1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS; do
+            curl -sL --max-time 120 -r 0-16777215 "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o /tmp/r.bin
+            SZ=$(stat -c%s /tmp/r.bin 2>/dev/null)
+            echo "range16 id=$ID size=$SZ"
+            if [ "$SZ" = "16777216" ]; then GOODID=$ID; break; fi
+          done
+          if [ -n "$GOODID" ]; then
+            echo "RANGE_OK id=$GOODID"
+            curl -fsSL -o /tmp/C.zip "https://drive.usercontent.google.com/download?id=$GOODID&export=download&confirm=t"
             echo "C full rc=$? size=$(stat -c%s /tmp/C.zip 2>/dev/null) md5=$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1) (expected md5=9592ac5ad2a48effdf2cfd7d79c12671)"
             if [ "$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1)" = "9592ac5ad2a48effdf2cfd7d79c12671" ]; then
               gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1 || gh release create drive-cache-v1 -R famoh01/LC2015 --title 'Drive cache mirror (playtest)' --notes 'Mirror of Drive client zips for CI, md5-verified. Delete anytime.'
@@ -35,7 +39,7 @@ jobs:
               gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/C.zip.part-* --clobber && echo C_MIRRORED_OK
             fi
             rm -f /tmp/C.zip /tmp/C.zip.part-*
-            curl -fsSL --retry 2 -o /tmp/A.zip "https://drive.usercontent.google.com/download?id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET&export=download&confirm=t"
+            curl -fsSL -o /tmp/A.zip "https://drive.usercontent.google.com/download?id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET&export=download&confirm=t"
             echo "A2 full rc=$? size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
             if [ "$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1)" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then
               gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/A.zip --clobber && echo A_MIRRORED_OK
