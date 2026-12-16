@@ -1,4 +1,4 @@
-name: probe-drive  # cheap Drive quota probe
+name: probe-drive  # Drive chunked-download test + one-time mirror to GitHub Release
 
 permissions:
   contents: write
@@ -15,7 +15,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: probe chunked Range download
+      - name: chunked-download C.zip + A.zip from Drive, verify, mirror to Release drive-cache-v1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           exec > /tmp/probe.txt 2>&1
@@ -26,13 +28,12 @@ jobs:
             while [ $off -lt $TOTAL ]; do
               local end=$((off+CHUNK-1)); [ $end -ge $TOTAL ] && end=$((TOTAL-1))
               local want=$((end-off+1)) got=0 ok=0
-              for try in 1 2 3 4 5 6; do
+              for try in 1 2 3 4 5 6 7 8; do
                 curl -sL --retry 1 -r $off-$end "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o /tmp/chunk.bin
                 got=$(stat -c%s /tmp/chunk.bin 2>/dev/null || echo 0)
                 if [ "$got" = "$want" ]; then ok=1; break; fi
-                local wait=$((5 * (1 << (try-1)))); [ $wait -gt 60 ] && wait=60
-                echo "chunk $off try$try got=$got want=$want -> sleep ${wait}s $(date +%T)"
-                sleep $wait
+                local wait=$((5 * (1 << (try-1)))); [ $wait -gt 120 ] && wait=120
+                echo "chunk $off try$try got=$got want=$want -> sleep ${wait}s $(date +%T)"; sleep $wait
               done
               if [ $ok != 1 ]; then echo "CHUNK_FAIL off=$off $(date +%T)"; return 1; fi
               cat /tmp/chunk.bin >> "$OUT"
@@ -41,9 +42,42 @@ jobs:
             done
             return 0
           }
-          echo "=== A-original paced chunked download ==="
-          time dl_chunked2 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT /tmp/A.zip 554364253
-          echo "rc=$? A-orig size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+          ensure_release() {
+            if gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1; then
+              echo "release drive-cache-v1 exists"
+            else
+              gh release create drive-cache-v1 -R famoh01/LC2015 --title "Drive cache mirror (playtest)" --notes "One-time mirror of Drive client zips for CI playtest (chunked Range download, md5-verified). Delete anytime; re-mirror via probe-drive workflow." && echo "release created"
+            fi
+          }
+          echo "=== C.zip (1_) chunked ==="
+          time dl_chunked2 1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS /tmp/C.zip 2185504177
+          CRC=$?
+          echo "C rc=$CRC size=$(stat -c%s /tmp/C.zip 2>/dev/null) md5=$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1) (expected size=2185504177 md5=9592ac5ad2a48effdf2cfd7d79c12671)"
+          if [ $CRC = 0 ] && [ "$(md5sum /tmp/C.zip | cut -d' ' -f1)" = "9592ac5ad2a48effdf2cfd7d79c12671" ]; then
+            ensure_release
+            split -b 1090m -d /tmp/C.zip /tmp/C.zip.part-
+            ls -la /tmp/C.zip.part-*
+            gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/C.zip.part-* --clobber && echo "C_MIRRORED_OK"
+          else
+            echo "C_MIRROR_SKIPPED (download incomplete)"
+          fi
+          rm -f /tmp/C.zip /tmp/C.zip.part-*
+          echo "=== A.zip chunked (original, then copy) ==="
+          AOK=0
+          for ID in 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__; do
+            time dl_chunked2 $ID /tmp/A.zip 554364253
+            ARC=$?
+            AMD5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1)
+            echo "A id=$ID rc=$ARC size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$AMD5 (expected md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+            if [ $ARC = 0 ] && [ "$AMD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then AOK=1; break; fi
+          done
+          if [ $AOK = 1 ]; then
+            ensure_release
+            gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/A.zip --clobber && echo "A_MIRRORED_OK"
+          else
+            echo "A_MIRROR_SKIPPED (download incomplete)"
+          fi
+          rm -f /tmp/A.zip
           exit 0
       - name: publish probe result
         if: always()
