@@ -1,0 +1,563 @@
+{
+ "package": "FamHawaii TH2018 complete set, assembled 2026-12-16 from Drive LC2018 + GitHub famoh01/LC- (main + arena/1f7b8050-lc restore branch)",
+ "github": {
+  "repo": "famoh01/LC-",
+  "main": "407d07c4f1b1ba28eb95e762639e3cb66d96a3bb",
+  "restore_branch": "arena/1f7b8050-lc@4c282a7c0449fc2ffc3a9bd4746e9006503778de",
+  "releases": [
+   "th2018-server-playable-v1 (LastChaos_TH2018_SERVER_Playable_Linux_x64.zip 104787499)",
+   "th2018-full-client-server-v1 (LastChaos_TH2018_FULL_CLIENT_SERVER_Playable.zip 129786961)",
+   "th2018-client-ready-v1 (LastChaos_TH2018_Client_Ready_v3.zip 7661730)",
+   "th2018-official-client-v1 (LastChaos_TH2018_Official_Client_v1.zip 9555536)",
+   "th2018-bundle-v1 (LastChaos_TH2018_Bundle_CLIENT_SERVER.zip 18014893)"
+  ]
+ },
+ "drive_lc2018_folder_id": "1OBB1qCtI_EewCrHOXYwtCkS-CVtyL7Fb",
+ "drive_files": [
+  [
+   "0_install.sh",
+   "1nCJl9oWLXxxBMuSfpUMTZLu94-kQBeEf",
+   2066402
+  ],
+  [
+   "1_FamHawaii_Complete_TH2018.zip",
+   "1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS",
+   2185504177
+  ],
+  [
+   "2_FamHawaii_Update_CashShop_IP.zip",
+   "1x-k_p9ehI6biO3hn1OsqBA1_0FO5fY8Q",
+   311879
+  ],
+  [
+   "3_FamHawaii_Update_Kris_4CH_v2.zip",
+   "1ITPbs0aGViCZNYRgfzH5MrudS6VA0szh",
+   190671
+  ],
+  [
+   "4_FamHawaii_Complete_TH2018_PLAYABLE.zip",
+   "18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT",
+   2206435556
+  ],
+  [
+   "4_FamHawaii_Complete_TH2018_PLAYABLE.zip (alt public copy used by install.sh)",
+   "1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB",
+   2206435556
+  ],
+  [
+   "4b_FamHawaii_Launcher_v2.zip",
+   "10oFLMEdBk9NjQSxzbZRVkLr9cxgMNMqU",
+   53287496
+  ],
+  [
+   "5_FamHawaii_Update_Launcher_TH.zip",
+   "14JfQRLd71IwynD3pgYm6S9MpAFQDvJsS",
+   431251
+  ],
+  [
+   "6_FamHawaii_TH2018_ClientFix.zip",
+   "1iFGaEPIFtpgMM-yT8mZFc8FFbO0O_mCI",
+   220841
+  ],
+  [
+   "7_FamHawaii_Handoff.zip",
+   "1fkCxDZw6voghDsFVRDvR99mK9LzHOJjb",
+   1812975
+  ],
+  [
+   "8_FamHawaii_Client_ALL.zip",
+   "1NmTufT5XkkaVzwLMOmrBIvlWkwqM6Imk",
+   1105024
+  ],
+  [
+   "9_FamHawaii_Bot_Server_TH.zip",
+   "1pDfJuN6wVSUVAJt0Gp9o4pv9wYzZ0LYJ",
+   113213
+  ],
+  [
+   "10_FamHawaii_SkillPoint_50000_TH.zip",
+   "10TsFbWT-WcviYm7WIL5KZHJPdW3EiAcH",
+   4258
+  ]
+ ],
+ "in_big_zips": [
+  {
+   "zip": "1_FamHawaii_Complete_TH2018.zip",
+   "contains": [
+    "FamHawaii_Complete_TH2018/server_ready/scripts/famhawaii.sh (2700)",
+    "scripts/install_deps.sh (2410)",
+    "scripts/setup_database.sh (3858)",
+    "scripts/create_account.sh (1086)",
+    "GameServer/data/*.sht (full set)",
+    "server binaries + DB dumps per handoff (proven running in restore-play runs 49654702576/49653389747/49645785631)"
+   ],
+   "evidence": "evidence/zip_srv_scripts_listing.txt"
+  },
+  {
+   "zip": "4_FamHawaii_Complete_TH2018_PLAYABLE.zip (either Drive ID copy)",
+   "contains": [
+    "client_game/Bin/Nksp.exe fkzktlfgod! + Engine.dll/EntitiesMP.dll/GameMP.dll/Shaders.dll/ogg/vorbis/d3dx",
+    "client_game/Data/itemAll.lod + itemALL_th.lod (11190 items, 5024314 bytes each, same sha256 as shipped overlay copies)",
+    "client_game/sl.dta x2 (50 bytes)",
+    "client_game/Data/Etc/ps.dat"
+   ],
+   "evidence": "evidence/sl_dta_evidence.txt + docs/README_HANDOFF_TH.md"
+  }
+ ],
+ "crosschecks": [
+  {
+   "check": "drive#8 vs LC- Client_ALL copies",
+   "matched": 19,
+   "diff": 0
+  },
+  {
+   "check": "drive#7 itemAll.lod == LC- handoff itemAll.lod",
+   "result": true,
+   "sha256": "9e2f598f19eb71738c17d3e8a3407cb314cb17933559c0a1a15eafdf8bbca284"
+  },
+  {
+   "check": "drive#10 grant sql == LC- server_sql copy",
+   "result": true
+  }
+ ],
+ "files": [
+  {
+   "path": "client_overlay_fixed/Data/catalog.lod",
+   "size": 1187195,
+   "sha256": "bc783f766eae3f8e3ef34f104cb0a669b8c83da88fb6687215414817fdfeab60",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Data/catalog.lod",
+   "git_blob": "a670e6e88822dffd5e3053eef48490e993882474"
+  },
+  {
+   "path": "client_overlay_fixed/Data/strClient_th.lod",
+   "size": 223832,
+   "sha256": "94c5383653dbf9eea88d648da0bb45c03bc1dc8a927d878e447369d8eb182423",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Data/strClient_th.lod",
+   "git_blob": "9e7be5131fbf2356c0e357dec7d67624f6f8204e"
+  },
+  {
+   "path": "client_overlay_fixed/Data/strItem_th.lod",
+   "size": 585552,
+   "sha256": "8316a31f60129fd259f0ee7c7474840cd6c80652b70c5242ccdc4d56f24ceef9",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Data/strItem_th.lod",
+   "git_blob": "e7fe207dacf09426a448da86708016b602679fe9"
+  },
+  {
+   "path": "client_overlay_fixed/Data/titletool.lod",
+   "size": 50548,
+   "sha256": "63afcd412b697dccd181f5aebdbcf509e4dd7fa443dfc3d995b252973816de75",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Data/titletool.lod",
+   "git_blob": "929799415acb14c5f8a231167b669ec698780849"
+  },
+  {
+   "path": "client_overlay_fixed/FamHawaii_SetIP.bat",
+   "size": 7251,
+   "sha256": "f7f05146b0ba3de6a3080e62dedcb161df80a8c5ec03405cfe86248aec006b2f",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/FamHawaii_SetIP.bat",
+   "git_blob": "1bc599617ab1d8c1c149d9991908e4b88224589a"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strAction_th.lod",
+   "size": 2358,
+   "sha256": "a80e048dbf93c3b23122631c53f78456228067766d828ed1bdc7fcb439505743",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strAction_th.lod",
+   "git_blob": "53025f5eea1d91aaac104bdc4a3593c1d23aa5ed"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strAffinity_th.lod",
+   "size": 293,
+   "sha256": "f7251c3819856cff731d611e3e40cd8d3cb3e8d7ac0d0882360db387ebe2c2cd",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strAffinity_th.lod",
+   "git_blob": "89fc23952edb6950b3b237b866e9250b28e0ecc9"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strClient_th.lod",
+   "size": 248647,
+   "sha256": "fd4b2c17d6989668cc97af68916ebba2f0f2e5ceae51b7da18290a1e2f674168",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strClient_th.lod",
+   "git_blob": "a11858353b2ed521fbcaacafb7a389f5ecd32414"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strItem_th.lod",
+   "size": 1123850,
+   "sha256": "6e986dfc9cb4a9dfd6b803780bf7265649cb67f80c7feca96ce24551c34d0ddf",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strItem_th.lod",
+   "git_blob": "54875f51fbf651542e35150468c389cb4080c418"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strNpcName_th.lod",
+   "size": 59143,
+   "sha256": "716e8fb72d28837b5e463c4babbeb22020b9d257e4143bdd9571c54f5029f6bc",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strNpcName_th.lod",
+   "git_blob": "81d6f3a5f45d7a2f6f47d480d5430e6594f88048"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strOption_th.lod",
+   "size": 2815,
+   "sha256": "5ea0ba761edc1854ff59abe8df0b1723762142754919b6e1cdd4817d064ea588",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strOption_th.lod",
+   "git_blob": "d528d5c62f3c24786bc53a6a313349f0d190bac0"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strQuest_th.lod",
+   "size": 431607,
+   "sha256": "5522f14397e20b3d60b4203df85849ced84338999f503a5a3683b32c95f1df4d",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strQuest_th.lod",
+   "git_blob": "511a3074b41f4c4a15ae224df1000fbd0836d152"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strRareOption_th.lod",
+   "size": 1747,
+   "sha256": "5c67cb7791833a887353c4fcc4ffbe3235234d37cb6e2035e0aa8a0c95e60ee9",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strRareOption_th.lod",
+   "git_blob": "46dde82d298ac86117f1e6b04f89c0ad3365c3dd"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strSSkill_th.lod",
+   "size": 1357,
+   "sha256": "a70184442c705ae297e8e7033c08d47df00e85cba3c4acf44c5541f91b9e870c",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strSSkill_th.lod",
+   "git_blob": "14907c0ad70f0791953d81975e616c19c7749a5c"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strSetItem_th.lod",
+   "size": 5514,
+   "sha256": "e52ea7321a24b2d9a941b8db030c835fc3c8cfda5e8a3cf885c58a0976bc239f",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strSetItem_th.lod",
+   "git_blob": "000036f37b674b6c0f4d4d27fc550c099e216aa2"
+  },
+  {
+   "path": "client_overlay_fixed/Local/th/String/strSkill_th.lod",
+   "size": 170693,
+   "sha256": "4f8b3b2ff5b4ce6860f3626be314faa86bddc73de363226fdd98655c684e6946",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/Local/th/String/strSkill_th.lod",
+   "git_blob": "17933cda6e6f98135327d28ae4516b3582f1d760"
+  },
+  {
+   "path": "client_overlay_fixed/lua5.1.dll",
+   "size": 49152,
+   "sha256": "ae7f50b87619f8395bdeac9a3fc231c695d4fa648237f73cd17de01108ba8f3a",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/lua5.1.dll",
+   "git_blob": "0fab1ae2533c9ee439cf5867be5197a6ad71d70e"
+  },
+  {
+   "path": "client_overlay_fixed/lua51j.dll",
+   "size": 346624,
+   "sha256": "b52ed6b8c05c20cc8072f165483b8be6132ddfa6892b20370cc5814f828b7629",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/2_ใส่ในโฟลเดอร์เกม/lua51j.dll",
+   "git_blob": "d6bf6829275be114b74b8c9c12ef706f7e5b2add"
+  },
+  {
+   "path": "client_overlay_fixed/Data/itemAll.lod",
+   "size": 5024314,
+   "sha256": "9e2f598f19eb71738c17d3e8a3407cb314cb17933559c0a1a15eafdf8bbca284",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/client_update/Data/itemAll.lod",
+   "git_blob": "a8dde856dea9788957c566b6234d39d67d0b651f"
+  },
+  {
+   "path": "client_overlay_fixed/Data/itemALL_th.lod",
+   "size": 5024314,
+   "sha256": "9e2f598f19eb71738c17d3e8a3407cb314cb17933559c0a1a15eafdf8bbca284",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/client_update/Data/itemALL_th.lod",
+   "git_blob": "a8dde856dea9788957c566b6234d39d67d0b651f"
+  },
+  {
+   "path": "client_overlay_fixed/Data/setItemALL_th.lod",
+   "size": 15522,
+   "sha256": "c499b271d5a9bd8110a21a06e6c9feb2f03f2f14fb2927be2d638af36e31abce",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/client_update/Data/setItemALL_th.lod",
+   "git_blob": "b67ed4e830473ed4b720d34bceaeb7786100e539"
+  },
+  {
+   "path": "client_overlay_fixed/Data/Etc/ps.dat",
+   "size": 20394,
+   "sha256": "a22763cc11ce2e53e8a10a6bc1d8932db33e9a5405dd3f7542532fefdbbe13be",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc restore_files/cl/ps.dat.orig",
+   "github_path": "restore_files/cl/ps.dat.orig",
+   "git_blob": "a7c7fd6233540ccdf03fa23f90d368557a363335"
+  },
+  {
+   "path": "client_overlay_fixed/sl.dta",
+   "size": 50,
+   "sha256": "8332c91ebc3f71706da3f94302e74afbf1e484a99865597b4904687134a595ae",
+   "source": "generated:make_sl_dta(127.0.0.1,4001) per restore-play.yml"
+  },
+  {
+   "path": "client_overlay_fixed/Bin/sl.dta",
+   "size": 50,
+   "sha256": "8332c91ebc3f71706da3f94302e74afbf1e484a99865597b4904687134a595ae",
+   "source": "generated:make_sl_dta(127.0.0.1,4001) per restore-play.yml"
+  },
+  {
+   "path": "server_ready/scripts/online.sh",
+   "size": 1515,
+   "sha256": "ac29d069c1154e0e93fda8d608f624bcd72b2ca64ceb5f7b2891529e59876046",
+   "source": "drive:#3_FamHawaii_Update_Kris_4CH_v2.zip"
+  },
+  {
+   "path": "server_ready/scripts/set_ip.sh",
+   "size": 3034,
+   "sha256": "d390a2e3d493f5638815975fc5d4b5d31d477a07fad4df2b296ed8164301ea3f",
+   "source": "drive:#3_FamHawaii_Update_Kris_4CH_v2.zip"
+  },
+  {
+   "path": "server_ready/scripts/famhawaii.sh",
+   "size": 3393,
+   "sha256": "1406ed9fba8da3431b47248d051959f1d04fe4d3bb2c69ea2726ad070ebe07e7",
+   "source": "drive:#3_FamHawaii_Update_Kris_4CH_v2.zip"
+  },
+  {
+   "path": "server_ready/scripts/configure.py",
+   "size": 7677,
+   "sha256": "42c73fa39fda67f184884b47a53281286704b1671fee8a4c8daf02a73b01abbc",
+   "source": "drive:#3_FamHawaii_Update_Kris_4CH_v2.zip"
+  },
+  {
+   "path": "server_ready/config/famhawaii.env.example",
+   "size": 2311,
+   "sha256": "c8712f94f3ec2e7c96b34acaa4b1e80ba9f080fcebb0f6d2685e0bc6653acbe7",
+   "source": "drive:#3_FamHawaii_Update_Kris_4CH_v2.zip (server_ready/config)"
+  },
+  {
+   "path": "server_ready/scripts/fix_expiry.sh",
+   "size": 1634,
+   "sha256": "01d06e305484c41409d8bf0f07069147331edd48d8e7061e38595192c172133e",
+   "source": "drive:#2_FamHawaii_Update_CashShop_IP.zip"
+  },
+  {
+   "path": "server_ready/scripts/add_cash.sh",
+   "size": 1927,
+   "sha256": "537a7a9e146797e563fb7c9cff75b0617396c4300bb3118d664deae0dfbe21b6",
+   "source": "drive:#2_FamHawaii_Update_CashShop_IP.zip"
+  },
+  {
+   "path": "server_ready/Billing/fh_billing.py",
+   "size": 7488,
+   "sha256": "7d8c56b096f64ebb62c03bf0aa7a3a4df188b5273220203e8896edd888b7ebb2",
+   "source": "drive:#2_FamHawaii_Update_CashShop_IP.zip"
+  },
+  {
+   "path": "server_ready/Billing/newStobm.bin",
+   "size": 19,
+   "sha256": "43f91a540f6b462bcd1ce9458e22b307f2d5bb5d44c97fba8b613adcf41a712b",
+   "source": "drive:#2_FamHawaii_Update_CashShop_IP.zip"
+  },
+  {
+   "path": "server_ready/scripts/setup_database.sh",
+   "size": 3858,
+   "sha256": "6adc27e241b99528e9ff0ede0ec3beb58e633c4fd992f6a2326008801a2c944e",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/server_scripts.txt (from Drive #1 server_ready)"
+  },
+  {
+   "path": "server_ready/scripts/create_account.sh",
+   "size": 1086,
+   "sha256": "865685a19e83b6b714055b654bd6a31678f6397e473c1bf4559e33fd6ad44129",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/server_scripts.txt (from Drive #1 server_ready)"
+  },
+  {
+   "path": "server_ready/scripts/configure.sh",
+   "size": 137,
+   "sha256": "4dac139e225e5170a5322c51fb506ab93dea3a04446a3dbdc32d13caddb62072",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/server_scripts.txt (from Drive #1 server_ready)"
+  },
+  {
+   "path": "server_ready/conf/60-famhawaii.cnf",
+   "size": 1025,
+   "sha256": "e83db67146def1263ffc4551a8ecdecd2635406a4e0dcf296f0b3cebcb49fdb7",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/server_scripts.txt (from Drive #1 server_ready)"
+  },
+  {
+   "path": "server_ready/sql/01_title95_gm_light.sql",
+   "size": 262,
+   "sha256": "2840f5bd1f4b81173fadbdcc56c879dd4fd45fe9d5a82e4edc79b1eccbfde0c5",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/sql/01_title95_gm_light.sql",
+   "git_blob": "74d9887866fc802e7607e6f43900f06410de591f"
+  },
+  {
+   "path": "server_ready/sql/02_make_gm_knight.sql",
+   "size": 2157,
+   "sha256": "b57056e5b468af655f58ce6a37bd3e5faedebbc56567c6d2264ae1dde1b402a0",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/sql/02_make_gm_knight.sql",
+   "git_blob": "87b3f296d8412f4d38ccfc79a29e204899cef167"
+  },
+  {
+   "path": "server_ready/sql/03_shop_prices.sql",
+   "size": 1084,
+   "sha256": "7d802b010cba303e2c18a276e9aede90f2802b8d95729799a348e9bba2dbb24c",
+   "source": "github:famoh01/LC-@main + drive:#7",
+   "github_path": "handoff/FamHawaii_Handoff/sql/03_shop_prices.sql",
+   "git_blob": "f2f9b47f7535819670fbbc46c326f5fb60d5426d"
+  },
+  {
+   "path": "server_ready/sql/tools_grant_skill_points_50000.sql",
+   "size": 2115,
+   "sha256": "c45f1071bd7479da26a9c3e19ccd323fc673592963f81ae49bb2a851e3418460",
+   "source": "drive:#10_FamHawaii_SkillPoint_50000_TH.zip"
+  },
+  {
+   "path": "deploy/install.sh",
+   "size": 2066402,
+   "sha256": "93a12bad3a8903e4e235c6b5f7b8d584acf5264ce9be5949adfda74541e28425",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "deploy/install.sh",
+   "git_blob": "488ad036abd9eb5415e8408d3dd0aeb0f30887c5"
+  },
+  {
+   "path": "docs/README_HANDOFF_TH.md",
+   "size": 13109,
+   "sha256": "91f6a419953a97a4a6e0db4f922960366efd742802038be9cf511e974d0af109",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "docs/handoff_2026-12/README_HANDOFF_TH.md",
+   "git_blob": "0c0684ce0db71c75b2f9896716196dd8dd1e3950"
+  },
+  {
+   "path": "docs/TODO_สิ่งที่ขาด_TH.md",
+   "size": 11222,
+   "sha256": "ebf5a7b279a53ba27dada7ec554e1caaa47b7c400704a28664d00c6449f94f20",
+   "source": "github:famoh01/LC-@main",
+   "github_path": "docs/handoff_2026-12/TODO_สิ่งที่ขาด_TH.md",
+   "git_blob": "284104668a00b6c6d6e9ed0cc98f43f6a25f4306"
+  },
+  {
+   "path": "docs/RESTORE_FROM_DRIVE_TH.md",
+   "size": 2667,
+   "sha256": "9ee25c62fcaf06c5936efc98a6675d14f9aefa56d868e9bffe8ec96eaa253de3",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc",
+   "github_path": "docs/RESTORE_FROM_DRIVE_TH.md",
+   "git_blob": "2a85707e4af5b973f633ec2bfbba62a35078d8fd"
+  },
+  {
+   "path": "evidence/zip_srv_scripts_listing.txt",
+   "size": 6716,
+   "sha256": "7c58c6a6d53f10abdec8722169386c1828d9a993e3a44b4ddedfec034a03a11b",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/zip_srv.txt",
+   "github_path": "diag/restore/zip_srv.txt",
+   "git_blob": "8f9177636a4c70e1abe76b0f354258d6177fcf81"
+  },
+  {
+   "path": "evidence/sl_dta_evidence.txt",
+   "size": 1127,
+   "sha256": "b8912959dad147f90e982cb2d973ce54cabc3ddfd78adaecc386b6bd73b45eb9",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/sl.txt",
+   "github_path": "diag/restore/sl.txt",
+   "git_blob": "3dc30747fe821299ee6aee8ed578050f85d0bf83"
+  },
+  {
+   "path": "evidence/diag_restore_report.txt",
+   "size": 12557,
+   "sha256": "0f9b2055d39acde03fafd73387c9761c66810be81c70c6575aaf5977c4feacfb",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc",
+   "github_path": "diag_restore_report.txt",
+   "git_blob": "960b8b0bbb49353d0c2bab4f95ed95de05136339"
+  },
+  {
+   "path": "tools/psdat.py",
+   "size": 822,
+   "sha256": "d173d1c1ff0f469c7817970fcd8a751144f68d6e5bc7b592dbe5e916321ed715",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc",
+   "github_path": "restore_files/cl/psdat.py",
+   "git_blob": "d68ac1a5ccc0e9a71aaebab5723451803065611a"
+  },
+  {
+   "path": "evidence/07_final.jpg",
+   "size": 129503,
+   "sha256": "f38c34c14733637592da16b3101c55bd34e508e8fb886319940f21b6ed7aed74",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/ (restore-play last run 49654702576)",
+   "github_path": "diag/restore/07_final.jpg",
+   "git_blob": "598db875aa25dd0605a84b057083f7d978433e2a"
+  },
+  {
+   "path": "evidence/11_final.jpg",
+   "size": 171031,
+   "sha256": "05bc5f7b9717e25dc56220f93be1bae3a710798f26d55dcd223e2ae7385d6c5d",
+   "source": "github:famoh01/LC-@arena/1f7b8050-lc diag/restore/ (restore-play last run 49654702576)",
+   "github_path": "diag/restore/11_final.jpg",
+   "git_blob": "d08609b997ad4c8dd1625e302fcd30948a096c58"
+  },
+  {
+   "path": "optional/launcher_th/patch_server_ng/style2.html",
+   "size": 826,
+   "sha256": "bb95a455958bc07adfc84e57fafa75f6f34dbb0afbaeadee2ef8c0ea953d2672",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/patch_server_ng/style3.html",
+   "size": 826,
+   "sha256": "bb95a455958bc07adfc84e57fafa75f6f34dbb0afbaeadee2ef8c0ea953d2672",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/patch_server_ng/style1.html",
+   "size": 826,
+   "sha256": "bb95a455958bc07adfc84e57fafa75f6f34dbb0afbaeadee2ef8c0ea953d2672",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/patch_server_ng/style4.html",
+   "size": 826,
+   "sha256": "bb95a455958bc07adfc84e57fafa75f6f34dbb0afbaeadee2ef8c0ea953d2672",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/source/proxy.c",
+   "size": 3764,
+   "sha256": "f54bd0174539b80fd6b16beb10bea85a4f83d74239fa236850dc7ebccdb58432",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/source/gen.py",
+   "size": 2010,
+   "sha256": "472de0084afb8364b07c54ef3fc22bb536cb2a78e1c5c886ba60bbb909b315a0",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "optional/launcher_th/source/proxy.def",
+   "size": 4909,
+   "sha256": "4371bc664f98561f1f458a343e28ecf3035fb36453fae769fd5ffb9448053676",
+   "source": "drive:#5_FamHawaii_Update_Launcher_TH.zip"
+  },
+  {
+   "path": "client_overlay_fixed/อ่านก่อน.txt",
+   "size": 3982,
+   "sha256": "22edd5dbe394ba3f8a0d978ec7c197d9469bf47b67fcc1b75ce14800bfbfe307",
+   "source": "github:famoh01/LC-@main + drive:#8 (txt identical)",
+   "github_path": "client_overlay/FamHawaii_Client_ALL/อ่านก่อน.txt",
+   "git_blob": "ee607e876853e0008ab92f73113333a17d82ebf2"
+  },
+  {
+   "path": "README_COMPLETE_TH.md",
+   "size": 9906,
+   "sha256": "dba93858c07e8a3e865680e68849369ce44a4ac0873404dbe853768d4a93c03b",
+   "source": "local-generated 2026-12-16 (ประกอบชุดนี้)"
+  },
+  {
+   "path": "tools/check_complete.py",
+   "size": 5022,
+   "sha256": "0622a7500258246d6e4cf537e29530bf208bcd053f70856c1fe4a57a463ef8d0",
+   "source": "local-generated 2026-12-16 (ประกอบชุดนี้)"
+  }
+ ]
+}

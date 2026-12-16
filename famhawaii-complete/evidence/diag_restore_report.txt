@@ -1,0 +1,205 @@
+== top-level entries (dir = first path segment)
+   2771 LastChaos_EP4_Workspace
+    235 shots
+    123 cl
+     27 nlaunch
+     17 pack
+     15 thui
+     13 shopcheck
+     12 thitem
+     11 thlaunch
+      9 srv
+      8 thshop
+      8 lt
+      6 handoff
+      5 deploy
+      5 ch4
+      4 uploads
+      4 fh
+      3 dl
+      2 shop_th2
+      1 setup_dl.sh
+      1 setup_apt.sh
+      1 restore_env.sh
+      1 restore.log
+      1 patchtest
+      1 ipkit
+      1 dl_run.log
+      1 db_run.log
+      1 cx.log
+      1 client_overlay
+      1 apt_run.log
+
+== top 2 levels
+    669 LastChaos_EP4_Workspace/Logs
+    667 LastChaos_EP4_Workspace/Backups
+    602 LastChaos_EP4_Workspace/Source
+    332 LastChaos_EP4_Workspace/Build
+    307 LastChaos_EP4_Workspace/Documentation
+    110 LastChaos_EP4_Workspace/StartupTest
+     53 LastChaos_EP4_Workspace/Tools
+     19 LastChaos_EP4_Workspace/Database
+     16 nlaunch/lc_updater
+     12 cl/th_old_backup
+     11 shopcheck/sheets
+      8 shots/rogue
+      7 LastChaos_EP4_Workspace/ProjectConfig
+      5 srv/server
+      5 nlaunch/Release v7.0.0.6
+      4 thlaunch/html
+      4 cl/FamHawaii_Complete_TH2018
+      4 LastChaos_EP4_Workspace/Export
+      3 nlaunch/src
+      3 handoff/FamHawaii_Handoff
+      2 thitem/backup_shop_th2
+      2 srv/sr
+      2 shop_th2/Data
+      2 fh/srv
+      2 fh/orig
+      2 deploy/web
+      1 uploads/Screenshot_20261211_004706.jpg
+      1 uploads/Screenshot_20261211_004502.jpg
+      1 uploads/Screenshot_20261210_042918.jpg
+      1 uploads/FB_IMG_1797154030946.jpg
+      1 thui/tr_title.py
+      1 thui/tr_skill.py
+      1 thui/tr_skdesc.py
+      1 thui/tr_quest.py
+      1 thui/tr_npc.py
+      1 thui/tr_misc.py
+      1 thui/tr_client.py
+      1 thui/title_recs.json
+      1 thui/skill_names_pl.json
+      1 thui/rest_client.json
+      1 thui/quest_rest.json
+      1 thui/left.json
+      1 thui/dbtab.py
+      1 thui/common.py
+      1 thui/build.py
+      1 thshop/ราคาใหม่_ร้านแคช.png
+      1 thshop/th_names_v3.py
+      1 thshop/shop_th_v3_preview.png
+      1 thshop/lodlib.py
+      1 thshop/fix_prices_v3.py
+
+== interesting names
+1980-01-02 00:00:00 .....         3778         3778  LastChaos_EP4_Workspace/Database/Phase3_Reconstruction/minimal_fixture_TH.sql
+1980-01-02 00:00:00 .....        22446        22446  LastChaos_EP4_Workspace/Database/Phase3_Reconstruction/schema_reconstructed.sql
+1980-01-02 00:00:00 .....        44717        44717  LastChaos_EP4_Workspace/Database/Phase4_P11_CharDB/01_gameserver_chardb_schema.sql
+1980-01-02 00:00:00 .....         1513         1513  LastChaos_EP4_Workspace/Database/Phase4_P7_Helper/helper_guild_runtime_alter.sql
+1980-01-02 00:00:00 .....         2847         2847  LastChaos_EP4_Workspace/Database/Phase4_P9_P10_AuthUser/01_connector_login_schema.sql
+1980-01-02 00:00:00 .....         1669         1669  LastChaos_EP4_Workspace/Database/Phase5_P12_ThaiLocalization/01_chardb_guild_utf8mb4_thai_migration.sql
+1980-01-02 00:00:00 .....         1320         1320  LastChaos_EP4_Workspace/Database/Phase5_P12_ThaiLocalization/01b_optional_tis620_cp874_mode.sql
+1980-01-02 00:00:00 .....        10550        10550  LastChaos_EP4_Workspace/Database/Phase5_P12_ThaiLocalization/02_localization_resource_tables_TH.sql
+1980-01-02 00:00:00 .....        13419        13419  LastChaos_EP4_Workspace/Database/Phase6_P13_Gameplay/01_gameplay_quest_item_mob_shop_fixtures_TH.sql
+1980-01-02 00:00:00 .....        11725        11725  LastChaos_EP4_Workspace/Database/Phase7_P14_AdminEvent/01_event_luckybag_and_options_TH.sql
+1980-01-02 00:00:00 .....         2061         2061  LastChaos_EP4_Workspace/Database/bootstrap_famhawaii_full_db.sh
+1980-01-02 00:00:00 .....         1722         1722  LastChaos_EP4_Workspace/Documentation/patches/0046-Messenger-graceful-shutdown-signal-and-mysql-cleanup.patch
+1980-01-02 00:00:00 .....         1580         1580  LastChaos_EP4_Workspace/Documentation/patches/0050-Connector-graceful-shutdown-signal-and-mysql-cleanup.patch
+1980-01-02 00:00:00 .....         2343         2343  LastChaos_EP4_Workspace/Documentation/patches/0054-LoginServer-graceful-shutdown-signal-and-mysql-cleanup.patch
+1980-01-02 00:00:00 .....        10834        10834  LastChaos_EP4_Workspace/Documentation/patches/0063-p12-thai-all-daemons-configurable-mysql-charset-and-ctype-safety.patch
+1980-01-02 00:00:00 .....          235          235  LastChaos_EP4_Workspace/Logs/TH2018_compile_link/ShareLib_mysqldb.cpp.log
+1980-01-02 00:00:00 .....         3062         3062  LastChaos_EP4_Workspace/Logs/TH2018_compile_link/schema_mariadb.log
+1980-01-02 00:00:00 .....         1522         1522  LastChaos_EP4_Workspace/Logs/build_GameServer_attempt29_restore_release.log
+1980-01-02 00:00:00 .....          719          719  LastChaos_EP4_Workspace/Tools/client_config/package_template/Restore-Original.ps1
+1980-01-02 00:00:00 .....         6061         6061  LastChaos_EP4_Workspace/Tools/round42/ctl_scratch_env.sh
+1980-01-02 00:00:00 .....        14723        14723  LastChaos_EP4_Workspace/Tools/round42/setup_scratch_env.sh
+1980-01-02 00:00:00 .....          137          137  LastChaos_EP4_Workspace/Tools/server2018/package_template/scripts/configure.sh
+1980-01-02 00:00:00 .....         1086         1086  LastChaos_EP4_Workspace/Tools/server2018/package_template/scripts/create_account.sh
+1980-01-02 00:00:00 .....         2700         2700  LastChaos_EP4_Workspace/Tools/server2018/package_template/scripts/famhawaii.sh
+1980-01-02 00:00:00 .....         2410         2410  LastChaos_EP4_Workspace/Tools/server2018/package_template/scripts/install_deps.sh
+1980-01-02 00:00:00 .....         3858         3858  LastChaos_EP4_Workspace/Tools/server2018/package_template/scripts/setup_database.sh
+1980-01-02 00:00:00 .....         1760         1760  LastChaos_EP4_Workspace/Tools/server2018/package_template/sql/10_famhawaii_thai_auth.sql
+1980-01-02 00:00:00 .....         3393         3393  ch4/famhawaii.sh
+1980-01-02 00:00:00 .....         1515         1515  ch4/online.sh
+1980-01-02 00:00:00 .....         3034         3034  ch4/set_ip.sh
+1980-01-02 00:00:00 .....          470          470  cl/all.sh
+1980-01-02 00:00:00 .....          299          299  cl/dbg.sh
+1980-01-02 00:00:00 .....          365          365  cl/dbg3.sh
+1980-01-02 00:00:00 .....          366          366  cl/dbg4.sh
+1980-01-02 00:00:00 .....          216          216  cl/freeze.sh
+1980-01-02 00:00:00 .....          296          296  cl/keepalive.sh
+1980-01-02 00:00:00 .....          942          942  cl/login.sh
+1980-01-02 00:00:00 .....        20394        20394  cl/ps.dat.orig
+1980-01-02 00:00:00 .....         1014         1014  cl/rec.sh
+1980-01-02 00:00:00 .....          687          687  cl/regoto.sh
+1980-01-02 00:00:00 .....          171          171  cl/run.sh
+1980-01-02 00:00:00 .....          207          207  cl/run_fh.sh
+1980-01-02 00:00:00 .....          256          256  cl/runb.sh
+1980-01-02 00:00:00 .....          237          237  cl/trace.sh
+1980-01-02 00:00:00 .....          458          458  cl/try.sh
+1980-01-02 00:00:00 .....         1770         1770  deploy/client/section_patch.sh
+1980-01-02 00:00:00 .....      1263927      1263927  deploy/install.sh
+1980-01-02 00:00:00 .....         3552         3552  deploy/web/section.sh
+1980-01-02 00:00:00 .....       564888       564888  restore.log
+1980-01-02 00:00:00 .....         2480         2480  restore_env.sh
+1980-01-02 00:00:00 .....          959          959  setup_apt.sh
+1980-01-02 00:00:00 .....          474          474  setup_dl.sh
+1980-01-02 00:00:00 .....       397563       397563  shopcheck/cat.sql
+1980-01-02 00:00:00 .....          537          537  srv/server/check.sh
+1980-01-02 00:00:00 .....         1211         1211  srv/server/set_ip.sh
+1980-01-02 00:00:00 .....          589          589  srv/server/start_all.sh
+1980-01-02 00:00:00 .....          237          237  srv/server/stop_all.sh
+1980-01-02 00:00:00 .....         1084         1084  thshop/03_shop_prices.sql
+
+== last 60 lines
+1980-01-02 00:00:00 .....       135627       135627  shots/z6.jpg
+1980-01-02 00:00:00 .....            9            9  srv/S.zip
+1980-01-02 00:00:00 .....         1349         1349  srv/server/build_manifest.json
+1980-01-02 00:00:00 .....          537          537  srv/server/check.sh
+1980-01-02 00:00:00 .....         1211         1211  srv/server/set_ip.sh
+1980-01-02 00:00:00 .....          589          589  srv/server/start_all.sh
+1980-01-02 00:00:00 .....          237          237  srv/server/stop_all.sh
+1980-01-02 00:00:00 .....         5400         5400  srv/sr/README_TH.md
+1980-01-02 00:00:00 .....          520          520  srv/sr/log.xml
+1980-01-02 00:00:00 .....          573          573  srv/u.txt
+1980-01-02 00:00:00 .....       582190       582190  thitem/backup_shop_th2/Data_strItem_th.lod
+1980-01-02 00:00:00 .....      1119319      1119319  thitem/backup_shop_th2/Local_strItem_th.lod
+1980-01-02 00:00:00 .....         3638         3638  thitem/build_names.py
+1980-01-02 00:00:00 .....        71363        71363  thitem/left_names.tsv
+1980-01-02 00:00:00 .....         8228         8228  thitem/manual2.txt
+1980-01-02 00:00:00 .....        24048        24048  thitem/manual_todo.tsv
+1980-01-02 00:00:00 .....        12566        12566  thitem/notT.tsv
+1980-01-02 00:00:00 .....         1190         1190  thitem/parse_titem.py
+1980-01-02 00:00:00 .....        28199        28199  thitem/tr_ko.py
+1980-01-02 00:00:00 .....        29643        29643  thitem/tr_manual.py
+1980-01-02 00:00:00 .....        25735        25735  thitem/tr_more.py
+1980-01-02 00:00:00 .....        13765        13765  thitem/tr_rules.py
+1980-01-02 00:00:00 .....         2010         2010  thlaunch/gen.py
+1980-01-02 00:00:00 .....          826          826  thlaunch/html/style1.html
+1980-01-02 00:00:00 .....          826          826  thlaunch/html/style2.html
+1980-01-02 00:00:00 .....          826          826  thlaunch/html/style3.html
+1980-01-02 00:00:00 .....          826          826  thlaunch/html/style4.html
+1980-01-02 00:00:00 .....        49152        49152  thlaunch/lua5.1.dll
+1980-01-02 00:00:00 .....        51200        51200  thlaunch/lua5.1_test.dll
+1980-01-02 00:00:00 .....       346624       346624  thlaunch/lua51j.dll
+1980-01-02 00:00:00 .....         3764         3764  thlaunch/proxy.c
+1980-01-02 00:00:00 .....         4909         4909  thlaunch/proxy.def
+1980-01-02 00:00:00 .....         3826         3826  thlaunch/repl.h
+1980-01-02 00:00:00 .....         1084         1084  thshop/03_shop_prices.sql
+1980-01-02 00:00:00 .....         3801         3801  thshop/apply_th_v3.py
+1980-01-02 00:00:00 .....         8696         8696  thshop/build_th_shop.py
+1980-01-02 00:00:00 .....         1372         1372  thshop/fix_prices_v3.py
+1980-01-02 00:00:00 .....         1852         1852  thshop/lodlib.py
+1980-01-02 00:00:00 .....       423764       423764  thshop/shop_th_v3_preview.png
+1980-01-02 00:00:00 .....         7440         7440  thshop/th_names_v3.py
+1980-01-02 00:00:00 .....        87594        87594  thshop/ราคาใหม่_ร้านแคช.png
+1980-01-02 00:00:00 .....         7070         7070  thui/build.py
+1980-01-02 00:00:00 .....          866          866  thui/common.py
+1980-01-02 00:00:00 .....          830          830  thui/dbtab.py
+1980-01-02 00:00:00 .....            2            2  thui/left.json
+1980-01-02 00:00:00 .....         5540         5540  thui/quest_rest.json
+1980-01-02 00:00:00 .....         6207         6207  thui/rest_client.json
+1980-01-02 00:00:00 .....         8947         8947  thui/skill_names_pl.json
+1980-01-02 00:00:00 .....         2839         2839  thui/title_recs.json
+1980-01-02 00:00:00 .....        10701        10701  thui/tr_client.py
+1980-01-02 00:00:00 .....        19911        19911  thui/tr_misc.py
+1980-01-02 00:00:00 .....        15742        15742  thui/tr_npc.py
+1980-01-02 00:00:00 .....        16139        16139  thui/tr_quest.py
+1980-01-02 00:00:00 .....        11359        11359  thui/tr_skdesc.py
+1980-01-02 00:00:00 .....        24041        24041  thui/tr_skill.py
+1980-01-02 00:00:00 .....         3770         3770  thui/tr_title.py
+1980-01-02 00:00:00 .....       105627       105627  uploads/FB_IMG_1797154030946.jpg
+1980-01-02 00:00:00 .....       476704       476704  uploads/Screenshot_20261210_042918.jpg
+1980-01-02 00:00:00 .....       668963       668963  uploads/Screenshot_20261211_004502.jpg
+1980-01-02 00:00:00 .....       479455       479455  uploads/Screenshot_20261211_004706.jpg

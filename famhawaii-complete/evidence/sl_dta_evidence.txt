@@ -1,0 +1,12 @@
+CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game
+BEFORE /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/sl.dta 50 b'\x00FamHawaii 127.0.0.1 4001 1000 0'
+BEFORE /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/sl.dta 50 b'\x00FamHawaii 127.0.0.1 4001 1000 0'
+wrote /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/sl.dta 50 bytes -> FamHawaii 127.0.0.1 4001 1000 0
+wrote /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/sl.dta 50 bytes -> FamHawaii 127.0.0.1 4001 1000 0
+-rw-r--r--+ 1 runner runner 50 Dec 15 21:46 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/sl.dta
+-rw-r--r--+ 1 runner runner 50 Dec 15 21:46 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/sl.dta
+AFTER  /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/sl.dta 50 b'\x00FamHawaii 127.0.0.1 4001 1000 0'
+AFTER  /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/sl.dta 50 b'\x00FamHawaii 127.0.0.1 4001 1000 0'
+== listening ports now
+LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9648,fd=5))     
+LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9663,fd=22))     

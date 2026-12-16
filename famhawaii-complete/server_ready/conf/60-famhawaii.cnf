@@ -1,0 +1,18 @@
+# Fam Hawaii - MariaDB settings required by the existing November-2018 Thai server.
+# Install as /etc/mysql/mariadb.conf.d/60-famhawaii.cnf (Debian/Ubuntu).
+[mysqld]
+# DB only reachable from this machine
+bind-address            = 127.0.0.1
+# Source uses mixed-case table names (t_cashItemdate, t_magicLevel...). Must be set BEFORE the
+# data directory is created (scripts/install_deps.sh handles a fresh install).
+lower_case_table_names  = 1
+# Thai names are stored as TIS-620; the servers do not choose a connection charset, so the game
+# DB user gets TIS-620 results like the original Thai deployment. (Not applied to admin users.)
+init_connect            = 'SET NAMES tis620'
+character-set-server    = utf8mb3
+collation-server        = utf8mb3_general_ci
+# Default (backslash-escaping) mode is required: parts of the source escape with
+# mysql_escape_string(). Backslashes in names are rejected by source patch 0011 instead.
+sql_mode                = NO_ENGINE_SUBSTITUTION
+max_connections         = 300
+skip-name-resolve
