@@ -1,5 +1,2 @@
---------------
-SELECT a_index,a_name,a_user_index,a_job,a_level,a_zone_num,a_x,a_y,a_z FROM t_characters
---------------
-
-ERROR 1054 (42S22) at line 1: Unknown column 'a_zone_num' in 'SELECT'
+a_index	a_name	a_user_index	a_job	a_level
+1	HeroTH01	1	0	1
