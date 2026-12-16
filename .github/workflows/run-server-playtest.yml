@@ -152,12 +152,18 @@ jobs:
               curl -fsSL --retry 2 -o /tmp/C.zip "https://drive.usercontent.google.com/download?id=1QmFzk8dtBb6XQX0BXO9qMlSWjOlboRQk&export=download&confirm=t" 2>/dev/null
             fi
             if [ "$(stat -c%s /tmp/C.zip 2>/dev/null)" = "1677723645" ] && [ "$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1)" = "1116a4e0b7889289034856e6b4a891a7" ]; then
-              CSRC=ggclient; echo "GG185 downloaded OK" | tee -a /tmp/step3.txt
+              echo "GG185 downloaded OK" | tee -a /tmp/step3.txt
               { unzip -l /tmp/C.zip 2>&1 | head -25; } >> /tmp/step3.txt 2>&1
               cp /tmp/C.zip /tmp/GG185.zip
               gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1 || gh release create drive-cache-v1 -R famoh01/LC2015 --title 'Drive cache mirror (playtest)' --notes 'Mirror of Drive client zips for CI, md5-verified. Delete anytime.' >> /tmp/step3.txt 2>&1
               gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/GG185.zip --clobber >> /tmp/step3.txt 2>&1 && echo "GG_MIRRORED_OK" | tee -a /tmp/step3.txt
               rm -f /tmp/GG185.zip
+              if unzip -l /tmp/C.zip 2>/dev/null | grep -qi 'Nksp\.exe'; then
+                CSRC=ggclient; echo "GG185 มี Nksp.exe ใน zip -> ใช้เป็น Data โดยตรง" | tee -a /tmp/step3.txt
+              else
+                echo "GG185 เป็น installer ล้วน (GoodGame.exe) -> ข้าม ใช้ C.zip ต่อ" | tee -a /tmp/step3.txt
+                mv /tmp/C.zip /tmp/GG185_keep.zip
+              fi
             else
               echo "GG185 download ไม่สมบูรณ์ size=$(stat -c%s /tmp/C.zip 2>/dev/null)" | tee -a /tmp/step3.txt; head -c 300 /tmp/C.zip >> /tmp/step3.txt 2>/dev/null; echo >> /tmp/step3.txt; rm -f /tmp/C.zip
             fi
