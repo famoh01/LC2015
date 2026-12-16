@@ -13,7 +13,7 @@ python3 tools/check_complete.py           # เทียบ MANIFEST + โคร
 python3 tools/check_complete.py --github  # เพิ่ม: เทียบ blob sha1 กับ tree จริงของ famoh01/LC-
 ```
 
-ผลล่าสุด (2026-12-16): **PASS 112 / FAIL 0** (รวมเทียบ GitHub 36 ไฟล์)
+ผลล่าสุด (2026-12-16): **PASS 114 / FAIL 0** (รวมเทียบ GitHub 36 ไฟล์)
 
 ## ในชุดนี้มีอะไร
 
