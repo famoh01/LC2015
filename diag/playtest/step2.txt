@@ -1,7 +1,5 @@
 gdown 6.5.2 at /home/runner/.local/lib/python3.12/site-packages
-no assets to download
-A.zip id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET try1 size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4
-A_MIRRORED_OK
+A.zip from release cache
 OVERLAY_ZIP_OK
 Archive:  /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip
   Length      Date    Time    Name

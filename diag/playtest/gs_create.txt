@@ -1,5 +1,12 @@
-2026-12-16 20:05:59,157 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > MISSIONCASE Loading...
-2026-12-16 20:05:59,230 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 7 : 
-2026-12-16 20:05:59,230 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 4 : 
-2026-12-16 20:05:59,541 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Loading Royal Rumble Setting...
-2026-12-16 20:05:59,544 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Entering game loop.
+2026-12-16 20:33:15,124 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > MISSIONCASE Loading...
+2026-12-16 20:33:15,249 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 7 : 
+2026-12-16 20:33:15,250 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 4 : 
+2026-12-16 20:33:15,704 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Loading Royal Rumble Setting...
+2026-12-16 20:33:15,711 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Entering game loop.
+2026-12-16 20:34:33,256 INFO  [/home/runner/work/LC-/LC-/src/GameServer/PCList.cpp :    27] - Player Add Data : userIndex[1], charIndex[1] charName[HeroTH01]
+2026-12-16 20:34:34,347 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - JOIN > HeroTH01 : a_name : test : 1 : 0 : 127.0.0.1
+2026-12-16 20:34:34,348 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CHAR_LOAD > test : NAME : HeroTH01 : NICK : a_name : JOB : 0 : LEVEL : 1 : EXP : 0 : MONEY : 0
+2026-12-16 20:34:34,348 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - ATTENDANCE EXP SYSTEM > HeroTH01 : a_name : test : 0 : 0
+2026-12-16 20:37:00,717 INFO  [/home/runner/work/LC-/LC-/src/GameServer/DBManager.cpp :   146] - save Character : id[test] / user_index[1] / char_index[1] / char_name[HeroTH01] / disconnect[0]
+2026-12-16 20:37:00,717 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CHAR_UPDATE > HeroTH01 : a_name : test : 0
+2026-12-16 20:37:00,750 INFO  [/home/runner/work/LC-/LC-/src/GameServer/DBProcess_SaveChar.cpp :   368] - save Character completed: id[test] / user_index[1] / char_index[1] / char_name[HeroTH01] / disconnect[0]
