@@ -72,3 +72,32 @@ Drive file id เดียวกันนี้ (การค้นชื่อ�
 2. นำเข้า workflow ฝั่ง build/boot จาก LC2015 Pro แล้วค่อย compile เซิร์ฟเวอร์ (`make -j usa`)
 3. แพตช์ที่อยู่เซิร์ฟเวอร์ใน client ตามผลรอบ locate-addr แล้วทดสอบ login ด้วย client จริง
    (`Nksp.exe +connect <IP เซิร์ฟเวอร์ของเรา>`)
+
+## 6. ผลรัน CI จริง 2026-12-16 — ติดโควต้า Google Drive (ไม่ใช่โค้ด)
+
+| Run | สิ่งที่เกิด | ผล |
+|---|---|---|
+| 49784122721 | ใช้ curl confirm-flow แบบเดิม | ได้ HTML กลับมา (`magic=3c21` = `<!`) |
+| 49784299393 | เปลี่ยนเป็น `gdown --id …` | ไฟล์ว่าง (สาเหตุจริงอยู่แถวถัดไป) |
+| 49784556110 | เพิ่มขั้นบันทึก diagnosis | ตัวขั้นบันทึกพังเอง (pipefail ตอนไฟล์ไม่มี) → แก้ให้ทนข้อผิดพลาด |
+| 49784717563 | diagnosis สำเร็จ (`reports/download-diagnosis-49784717563.md`) | `gdown: error: unrecognized arguments: --id` (gdown รุ่นใหม่ตัดแฟล็กนี้) |
+| 49784897247 | แก้เป็น `gdown "<drive file URL>"` | **Google Drive ตอบ: “Too many users have viewed or downloaded this file recently… may take up to 24 hours”** (`reports/download-diagnosis-49784897247.md`) |
+
+ข้อเท็จจริงประกอบ: ไฟล์เป็นของบัญชีอื่นและแชร์มาบัญชีที่เชื่อมอยู่กับระบบเมื่อ
+2026-12-16 (สถานะฝั่งผู้รับ: `can_download=true`, `can_copy=true`, `can_share=false`)
+โควต้าดาวน์โหลดแบบสาธารณะของ Drive จึงอยู่ในระดับไฟล์ต้นฉบับ ไม่ได้แก้ด้วยโค้ดฝั่งเรา
+
+ทางเลือกปลดล็อก (เลือกอย่างใดอย่างหนึ่ง):
+
+1. **รอโควต้ารีเซ็ต** (Google ระบุสูงสุด ~24 ชม.) แล้วรัน workflow ซ้ำ
+   (หลัง merge เข้า `main` ใช้ปุ่ม Run ของ `workflow_dispatch` ได้)
+2. **เจ้าของไฟล์ทำสำเนาใหม่** เป็น file id ใหม่ (โควต้านับใหม่) แล้วแชร์แบบ
+   anyone-with-the-link — จากนั้นแก้ file id ใน workflow จุดเดียว
+3. **ทำสำเนาเข้า Drive บัญชีเราเอง** (ต้องมีพื้นที่ว่าง ≥ 3.7 GB) แล้วตั้งแชร์
+   anyone-with-the-link บนไฟล์สำเนา (ต้องอนุมัติการแชร์สาธารณะก่อนทำให้)
+4. **หา direct download URL นอก Drive** จากเว็บ Reborn ถ้ามี แล้วให้ขั้น download
+   ใช้ URL นั้นแทน
+
+สถานะปัจจุบัน: pipeline เตรียม client + ซอร์สเซิร์ฟเวอร์อยู่บน GitHub branch นี้ครบ
+แต่ “ตรวจ client จริง” ยังไม่ผ่านเพราะโควต้า Drive — ยังถือว่า **client ยังไม่พร้อม**
+จนกว่า `reports/client-*.md` ชุดจริงจะออก
