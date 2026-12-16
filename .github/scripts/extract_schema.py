@@ -311,8 +311,6 @@ OVERRIDE = {
     "t_zonedata": {"a_zone_index", "a_canusemempos", "a_cansummonpet",
                    "a_canmountpet", "a_poscount", "a_posylayer", "a_posleft",
                    "a_postop", "a_posright", "a_posbottom", "a_continent_no"},
-    # title system: MoveFirst -> false; dynamic a_option_index0-4 / a_option_level0-4 (MAX_TITLE_OPTION=5)
-    "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
     # DratanCastle t_castle_tower GetRecs are non-a_ columns (rowid/status)
     "t_castle_tower": {"a_zone_num", "rowid", "status"},
     # CTitleProtoList::Load GetRecs (TitleSystem.cpp)
@@ -403,6 +401,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
+    "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
     # local zones4/7: CArea::LoadNPC reads m_infoList[nonpeaceful] -> needs >=1 real non-peaceful regen row
     "INSERT IGNORE INTO `t_npc_regen` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`, `a_pos_r`, `a_y_layer`, `a_regen_sec`, `a_total_num`) VALUES (4, 1, 0, 0, 0, 0, 300, 1);",
     "INSERT IGNORE INTO `t_npc_regen` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`, `a_pos_r`, `a_y_layer`, `a_regen_sec`, `a_total_num`) VALUES (7, 1, 0, 0, 0, 0, 300, 1);",
