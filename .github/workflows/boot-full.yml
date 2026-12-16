@@ -29,6 +29,7 @@ jobs:
           sudo service mariadb start
           for i in $(seq 1 60); do sudo mysql -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done
           sudo mysql -e "CREATE USER IF NOT EXISTS 'lc'@'%' IDENTIFIED BY 'lc'; CREATE USER IF NOT EXISTS 'lc'@'localhost' IDENTIFIED BY 'lc'; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'%' WITH GRANT OPTION; GRANT ALL PRIVILEGES ON *.* TO 'lc'@'localhost' WITH GRANT OPTION; FLUSH PRIVILEGES;"
+          sudo mysql -e "SET GLOBAL sql_mode = '';"
 
       - name: Create databases and import schema
         shell: bash
@@ -307,7 +308,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seq2 knight + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + sqlmode knight + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
