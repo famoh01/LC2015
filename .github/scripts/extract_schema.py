@@ -447,6 +447,7 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
     # zone4 local: attr/height file paths (created by gen_configs) + minimal dims
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
     "VALUES (4, 100, 100, 1, 'data/z4.attr', 'data/z4.height', 0, 999, 1);",
     # zone25 = ZONE_EXTREME_CUBE: CreateCubeSpace needs m_countArea >= MAX_CUBESPACE(30), local
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
@@ -458,6 +459,7 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (22);",
     # zone7 = ZONE_MERAC: a_poscount >= 17 + 17 parseable pos tokens; local map files
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`, `a_poscount`, `a_posylayer`, `a_posleft`, `a_postop`, `a_posright`, `a_posbottom`) VALUES (7, 100, 100, 1, 'data/z7.attr', 'data/z7.height', 0, 999, 1, 17, '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0');",
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`, `a_poscount`, `a_posylayer`, `a_posleft`, `a_postop`, `a_posright`, `a_posbottom`) VALUES (0, 100, 100, 1, 'data/z0.attr', 'data/z0.height', 0, 999, 1, 17, '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0', '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0');",
     # monster mercenary: MoveFirst -> false (both ifdef variants)
     "INSERT IGNORE INTO `t_monster_mercenary` (`a_class`) VALUES (1);",
     "INSERT IGNORE INTO `t_monster_mercenary_ex` (`a_class`) VALUES (1);",
