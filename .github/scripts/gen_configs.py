@@ -192,10 +192,10 @@ def main():
     # GameServer binary data stubs (all-zero counts = valid empty dataset)
     gs_data = os.path.join(root, "GameServer", "data")
     os.makedirs(gs_data, exist_ok=True)
-    # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=1)
+    # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=100 -> 20000)
     for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height"):
         with open(os.path.join(gs_data, zf), "wb") as fh:
-            fh.write(b"\x00\x00")
+            fh.write(b"\x00" * 20000)
     os.makedirs(gs_data, exist_ok=True)
     with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
         f.write(b"\x00" * 16)  # nOptionCount, nFrontCount, nBackCount, nEffectCount = 0
