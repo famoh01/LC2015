@@ -1,63 +1,83 @@
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Gameserver/LogFiles/GameServer.stdout.log <==
 
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Gameserver/LogFiles/Gameserver_1_1.log <==
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MessengerInGame.cpp :    72] - connected to Messenger server (127.0.0.1 : 4112)
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/SubHelperInGame.cpp :    72] - connected to SubHelper server (127.0.0.1 : 50401)
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/ConnectorInGame.cpp :    72] - connected to Connector server (127.0.0.1 : 4006)
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/HelperInGame.cpp :    77] - connected to Helper server (127.0.0.1 : 3000)
-2026-12-16 13:58:09,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - RECOMMEND SERVER > -1 : BY : 0
-2026-12-16 13:58:10,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 7
-2026-12-16 13:58:10,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 387
-2026-12-16 13:58:10,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 468
-2026-12-16 13:58:10,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE SHOP REGEN > ZONE : 4 : SHOP : นายทหารประจำปราส� : 369.0000 : 2667.5000
-2026-12-16 13:59:10,715 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:59:10,715 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:59:10,716 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 7 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
-2026-12-16 13:59:10,716 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 4 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
-2026-12-16 13:59:33,432 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000005
-2026-12-16 13:59:33,433 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOGIN REQ > test : VERSION : 20141219 : MODE : 0 : IP : 127.0.0.1 : NATION : 4 : PROSITE : 
-2026-12-16 13:59:33,435 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - HANARO_EVENT > test : PROSITE :  : HAHARO_CODE : 
-2026-12-16 13:59:33,435 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT UNIX_TIMESTAMP(a_end_datetime) - UNIX_TIMESTAMP(NOW()) as remainTime, UNIX_TIMESTAMP(a_end_datetime) as endTime FROM t_extendcharslot WHERE a_user_index = 1]
-2026-12-16 13:59:33,435 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT a_index FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 AND a_deletedelay!=0 AND a_deletedelay<=UNIX_TIMESTAMP(NOW())]
-2026-12-16 13:59:33,436 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT *, IF(a_deletedelay-UNIX_TIMESTAMP(NOW()) < 0, 0, a_deletedelay-UNIX_TIMESTAMP(NOW())) AS `a_delete_delay_reamin` FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 ORDER BY a_index]
-2026-12-16 13:59:33,436 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT * FROM t_nscard WHERE a_user_index = 1]
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/ServerTimer.cpp :   143] - 
-
-ServerTimerPerHour Start!!!!!
-
-
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5845] - DUNGEON TIME > RealSystemTime.Hour : 14 and TimeTable : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 1 and TimeTableRealDate : 1
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:00,710 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  5848] - DUNGEON TIME > TimeTableList : 0 and TimeTableRealDate : 0
-2026-12-16 14:00:11,729 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:00:11,729 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:01:12,744 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:01:12,745 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:02:13,754 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:02:13,756 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:03:00,711 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - STATISTICS > ITEM_BUY : 0 : ITEM_SELL : 0 : PRODUCE : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0
-2026-12-16 14:03:14,758 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 14:03:14,758 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:07:33,693 ERROR [/home/runner/work/LC-/LC-/src/GameServer/Server.cpp :  1031] - SYSTEM ERROR: OVERFLOW NOTICE. i = 6 MAX_NOTICE = 5
+2026-12-16 14:07:33,696 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Finding player limit.
+2026-12-16 14:07:33,696 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Opening mother connection.
+2026-12-16 14:07:33,696 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Loading Royal Rumble Setting...
+2026-12-16 14:07:33,696 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYS_WARN > Invalid Setting Value : min : 4 : max : 10 : startHour : 16
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Entering game loop.
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/GameServer/GameServer.cpp :    90] - SETTINGS
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/GameServer/GameServer.cpp :    95] - Force start zone 0
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/GameServer/GameServer.cpp :   104] - LastChaos Running...
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,701 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_db]
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_db]
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_data]
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_data]
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,702 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_data]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_data]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_db]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_db]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_data]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_data]
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    19] - ----- mysql connect start
+2026-12-16 14:07:33,703 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    21] - mysql connect info : host[127.0.0.1] / port[0] / user[lc] / pw[lc1234] / db[lc_data]
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    66] - ----- mysql connect ok / host[127.0.0.1] / database name[lc_data]
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :    69] - MYSQL Server Information : 10.11.14-MariaDB-0ubuntu0.24.04.1
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/GameServer/DBManager.cpp :   501] - DBProcess thread start .........................
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/GameServer/DBManager.cpp :   501] - DBProcess thread start .........................
+2026-12-16 14:07:33,704 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4112 : unique id : 0000000001
+2026-12-16 14:07:33,704 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4006 : unique id : 0000000002
+2026-12-16 14:07:33,704 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 3000 : unique id : 0000000003
+2026-12-16 14:07:33,704 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 50401 : unique id : 0000000004
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :    83] - bnf - open listen socket. ip: 127.0.0.1, port: 4101, fd: 22, handle: 4000000
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000000, start_msec: 1000, period_msec: 1000
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000001, start_msec: 100, period_msec: 100
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000002, start_sec: 27, period_sec: 60
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000003, start_sec: 3147, period_sec: 3600
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000004, start_sec: 35547, period_sec: 86400
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
+2026-12-16 14:07:33,704 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000004
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000002
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MessengerInGame.cpp :    72] - connected to Messenger server (127.0.0.1 : 4112)
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/HelperInGame.cpp :    77] - connected to Helper server (127.0.0.1 : 3000)
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/SubHelperInGame.cpp :    72] - connected to SubHelper server (127.0.0.1 : 50401)
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/ConnectorInGame.cpp :    72] - connected to Connector server (127.0.0.1 : 4006)
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
+2026-12-16 14:07:33,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - RECOMMEND SERVER > -1 : BY : 0
+2026-12-16 14:07:34,704 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 7
+2026-12-16 14:07:34,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 387
+2026-12-16 14:07:34,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 468
+2026-12-16 14:07:34,705 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE SHOP REGEN > ZONE : 4 : SHOP : นายทหารประจำปราส� : 369.0000 : 2667.5000
+2026-12-16 14:08:34,712 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:08:34,713 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:08:34,713 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 7 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
+2026-12-16 14:08:34,713 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 4 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
+2026-12-16 14:08:56,988 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000005
+2026-12-16 14:08:56,989 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOGIN REQ > test : VERSION : 20141219 : MODE : 0 : IP : 127.0.0.1 : NATION : 4 : PROSITE : 
+2026-12-16 14:08:56,991 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - HANARO_EVENT > test : PROSITE :  : HAHARO_CODE : 
+2026-12-16 14:08:56,992 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT UNIX_TIMESTAMP(a_end_datetime) - UNIX_TIMESTAMP(NOW()) as remainTime, UNIX_TIMESTAMP(a_end_datetime) as endTime FROM t_extendcharslot WHERE a_user_index = 1]
+2026-12-16 14:08:56,992 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT a_index FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 AND a_deletedelay!=0 AND a_deletedelay<=UNIX_TIMESTAMP(NOW())]
+2026-12-16 14:08:56,993 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT *, IF(a_deletedelay-UNIX_TIMESTAMP(NOW()) < 0, 0, a_deletedelay-UNIX_TIMESTAMP(NOW())) AS `a_delete_delay_reamin` FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 ORDER BY a_index]
+2026-12-16 14:08:56,993 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT * FROM t_nscard WHERE a_user_index = 1]
+2026-12-16 14:09:35,727 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:09:35,728 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:10:36,738 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:10:36,740 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:11:37,745 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 14:11:37,746 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0

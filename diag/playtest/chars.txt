@@ -1,0 +1,102 @@
+char DB: lc_db
+test user_code: 1
+== t_characters columns
+a_index	int(11) unsigned	NO	<none>	auto_increment
+a_user_index	int(11)	NO	0	
+a_server	smallint(6)	NO	0	
+a_name	varchar(20)	NO	''	
+a_nick	varchar(20)	NO	'a_name'	
+a_enable	tinyint(1)	NO	1	
+a_datestamp	datetime	YES	NULL	
+a_lcdatestamp	int(11)	NO	0	
+a_createdate	datetime	NO	<none>	
+a_deletedelay	int(11)	NO	0	
+a_admin	tinyint(4)	NO	10	
+a_flag	int(11)	NO	0	
+a_job	tinyint(4)	NO	0	
+a_hair_style	tinyint(4)	NO	1	
+a_face_style	tinyint(4)	NO	1	
+a_level	int(11)	NO	1	
+a_exp	bigint(20)	NO	0	
+a_str	int(11)	NO	0	
+a_dex	int(11)	NO	0	
+a_int	int(11)	NO	0	
+a_con	int(11)	NO	0	
+a_hp	int(11)	NO	0	
+a_max_hp	int(11)	NO	0	
+a_mp	int(11)	NO	0	
+a_max_mp	int(11)	NO	0	
+a_statpt_remain	int(11)	NO	0	
+a_statpt_str	int(11)	NO	0	
+a_statpt_dex	int(11)	NO	0	
+a_statpt_con	int(11)	NO	0	
+a_statpt_int	int(11)	NO	0	
+a_skill_point	bigint(20)	NO	0	
+a_blood_point	int(11)	NO	5000	
+a_ep	int(11)	YES	0	
+a_active_skill_index	varchar(255)	NO	''	
+a_active_skill_level	varchar(255)	NO	''	
+a_passive_skill_index	varchar(255)	NO	''	
+a_passive_skill_level	varchar(255)	NO	''	
+a_etc_skill_index	varchar(255)	NO	''	
+a_etc_skill_level	varchar(255)	NO	''	
+a_seal_skill_index	varchar(255)	NO	''	
+a_seal_skill_exp	varchar(255)	NO	''	
+a_quest_index	varchar(255)	NO	''	
+a_quest_value	varchar(255)	NO	''	
+a_quest_complete	varchar(255)	NO	''	
+a_quest_abandon	varchar(255)	NO	''	
+a_was_x	float	NO	0	
+a_was_z	float	NO	0	
+a_was_h	float	NO	0	
+a_was_r	float	NO	0	
+a_was_yLayer	int(11)	NO	-1	
+a_was_zone	int(11)	NO	-1	
+a_was_area	int(11)	NO	-1	
+a_wearing	varchar(255)	NO	''	
+a_silence_pulse	int(11)	NO	0	
+a_sskill	varchar(255)	NO	''	
+a_pkpenalty	int(11)	NO	0	
+a_pkcount	int(11)	NO	0	
+a_pkrecover	int(11)	NO	0	
+a_pkpenaltyhp	int(11)	NO	0	
+a_pkpenaltymp	int(11)	NO	0	
+a_guildindate	int(11)	NO	0	
+a_pluseffect_option	tinyint(4)	NO	0	
+a_teach_idx	varchar(255)	NO	' -1 -1 -1 -1 -1 -1 -1 -1'	
+a_teach_sec	varchar(255)	NO	' 0 0 0 0 0 0 0 0'	
+a_teach_type	tinyint(1)	NO	-1	
+a_fame	int(11)	NO	0	
+a_teach_list	tinyint(1)	NO	0	
+a_teach_complete	int(11)	NO	0	
+a_teach_fail	int(11)	NO	0	
+a_use_sp	int(11)	NO	0	
+a_total_sp	int(11)	NO	0	
+a_loseexp	bigint(20) unsigned	NO	0	
+a_losesp	bigint(20) unsigned	NO	0	
+a_job2	tinyint(4)	NO	0	
+a_subjob	int(10) unsigned	NO	0	
+a_pd3time	int(11)	NO	0	
+a_superstone	int(11)	NO	0	
+a_guardian	int(11)	NO	0	
+a_etc_event	bigint(10) unsigned	NO	0	
+a_nas	bigint(10) unsigned	NO	0	
+a_lastpktime	int(11)	NO	-1	
+a_phoenix	int(11)	NO	-1	
+a_title_index	smallint(6)	NO	0	
+a_newtuto_complete	int(4)	NO	1	
+a_exp_weekly	bigint(20) unsigned	NO	0	
+a_levelup_date	datetime	YES	NULL	
+a_cp	int(11) unsigned	YES	0	
+a_cp_lastupdate	date	YES	NULL	
+a_trans_time	int(11)	NO	0	
+a_index_old	int(10)	NO	0	
+a_server_old	int(10)	NO	0	
+a_syndicate_type	int(11)	YES	NULL	
+a_syndicate_point_k	bigint(20)	YES	NULL	
+a_syndicate_point_d	bigint(20)	YES	NULL	
+a_syndicate_join_bit	int(11)	YES	NULL	
+a_attendance_assure	tinyint(4)	YES	0
+INSERT: INSERT INTO t_characters (a_user_index,a_name,a_job,a_level,a_server,a_enable,a_deletedelay,a_createdate) VALUES (1,'HeroTH01',0,1,1,1,0,NOW())
+insert stderr: 
+chars now: 1	HeroTH01	1	0	1
