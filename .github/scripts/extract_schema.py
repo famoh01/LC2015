@@ -407,7 +407,10 @@ SEED_SQL = [
     # zone data: LoadZone requires >=1 row (remote path cols unconditional)
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (4);",
-    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (7);",
+    # zone7 = ZONE_MERAC: LoadZone requires a_poscount >= 17 + 17 parseable pos tokens
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_poscount`, `a_posylayer`, `a_posleft`, `a_postop`, `a_posright`, `a_posbottom`) "
+    "VALUES (7, 17, '" + " ".join(["0"] * 17) + "', '" + " ".join(["0"] * 17) + "', '" + " ".join(["0"] * 17) + "', '"
+    + " ".join(["0"] * 17) + "', '" + " ".join(["0"] * 17) + "');",",
     # monster mercenary: MoveFirst -> false (both ifdef variants)
     "INSERT IGNORE INTO `t_monster_mercenary` (`a_class`) VALUES (1);",
     "INSERT IGNORE INTO `t_monster_mercenary_ex` (`a_class`) VALUES (1);",
