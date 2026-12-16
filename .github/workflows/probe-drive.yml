@@ -1,0 +1,21 @@
+name: probe-drive
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: probe Drive downloads (range + A-copy full md5)
+        run: |
+          set +e
+          for ID in 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT 1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT 1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB; do
+            echo "=== $ID ==="
+            curl -sL --max-time 60 -r 0-8191 "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o p.bin
+            echo "size=$(stat -c%s p.bin 2>/dev/null)"; head -c 120 p.bin; echo; file p.bin
+          done
+          echo "=== A-copy full download md5 ==="
+          curl -fsSL --retry 2 -o /tmp/A.zip "https://drive.usercontent.google.com/download?id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__&export=download&confirm=t"
+          echo "A-copy size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+          head -c 120 /tmp/A.zip; echo
