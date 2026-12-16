@@ -151,6 +151,31 @@ jobs:
               proto_probe(port, b"\x00\x00\x00\x00", "zeros4")
               proto_probe(port, b"\x02\x00\x00\x00\x00\x00", "len2")
               proto_probe(port, b"GET / HTTP/1.0\r\n\r\n", "http")
+
+          # opcode handshake: MSG_LOGIN (type=3) full bnf frame [hdr12][login106][crc32be]
+          import struct as _st, zlib as _zl
+          def login_probe(port, nation):
+              payload = _st.pack('<BBBBi', 3, 0, 0, nation, 20141219) + b'testuser'.ljust(65, b'\0') + b'testpass'.ljust(33, b'\0')
+              frame = _st.pack('>HIHI', 0, 1, 0, len(payload)) + payload + _st.pack('>I', _zl.crc32(payload) & 0xffffffff)
+              s = socket.socket(); s.settimeout(5)
+              try:
+                  s.connect(('127.0.0.1', port))
+                  s.sendall(frame)
+                  resp = b''
+                  try:
+                      while len(resp) < 4096:
+                          chunk = s.recv(4096)
+                          if not chunk: break
+                          resp += chunk
+                  except socket.timeout:
+                      pass
+                  print("login %d: sent=%dB resp=%dB hex=%s" % (port, len(frame), len(resp), binascii.hexlify(resp[:128]).decode()))
+              except Exception as e:
+                  print("login %d: ERR %s" % (port, e))
+              finally:
+                  s.close()
+          login_probe(4001, 9)
+          login_probe(4101, 9)
           PYEOF
 
           echo "== query errors =="
@@ -160,7 +185,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + z25 ticks + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + opcode login handshake + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
