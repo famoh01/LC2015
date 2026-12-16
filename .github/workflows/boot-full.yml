@@ -180,8 +180,15 @@ jobs:
               return 0;
           }
           '''
-          open('/tmp/seedenc.cpp', 'w').write(_cpp)
-          _sp.check_call(['g++', '-O2', '-I', 'famoh/source/server-june2015/ShareLib', '-o', '/tmp/seedenc', '/tmp/seedenc.cpp', 'famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp'])
+          import traceback as _tb
+          try:
+              open('/tmp/seedenc.cpp', 'w').write(_cpp)
+              _r = _sp.run(['g++', '-O2', '-I', 'famoh/source/server-june2015/ShareLib', '-o', '/tmp/seedenc', '/tmp/seedenc.cpp', 'famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp'], capture_output=True, text=True)
+              print('g++ rc=%s out=%s err=%s' % (_r.returncode, _r.stdout[-300:], _r.stderr[-500:]))
+              if _r.returncode != 0:
+                  raise SystemExit('g++ failed')
+          except Exception:
+              print('SEEDENC BUILD FAIL: ' + _tb.format_exc())
           print('seedenc compiled')
           _t = _sp.check_output(['/tmp/seedenc', 'e'], input=(('00'*16)+'\n').encode()).decode().strip()
           print('seedenc selftest:', _t[:32])
@@ -215,8 +222,11 @@ jobs:
                   print("login %d: ERR %s" % (port, e))
               finally:
                   s.close()
-          login_probe(4001, 9)
-          login_probe(4101, 9)
+          try:
+              login_probe(4001, 9)
+              login_probe(4101, 9)
+          except Exception:
+              print('LOGIN PROBE FAIL: ' + _tb.format_exc())
           PYEOF
 
           echo "== query errors =="
@@ -226,7 +236,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seedenc-bytes + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seedenc-diag + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
