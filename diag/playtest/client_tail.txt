@@ -1,0 +1,1 @@
+wine: Read access denied for device L"\\??\\Z:\\", FS volume label and serial are not available.

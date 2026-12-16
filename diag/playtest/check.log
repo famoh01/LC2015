@@ -1,0 +1,40 @@
+== โปรเซส ==
+   9538 Messenger       ./Messenger
+   9550 Helper          ./Helper
+   9560 SubHelper       ./SubHelper
+   9640 Connector       ./Connector
+   9651 LoginServer     ./LoginServer
+   9681 GameServer      ./GameServer
+== พอร์ตที่ฟัง ==
+tcp   LISTEN 0      4096        127.0.0.1:3000       0.0.0.0:*    users:(("Helper",pid=9550,fd=8))          
+tcp   LISTEN 0      4096        127.0.0.1:4006       0.0.0.0:*    users:(("Connector",pid=9640,fd=9))       
+tcp   LISTEN 0      4096        127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9651,fd=5))     
+tcp   LISTEN 0      4096        127.0.0.1:50401      0.0.0.0:*    users:(("SubHelper",pid=9560,fd=9))       
+tcp   LISTEN 0      4096        127.0.0.1:4112       0.0.0.0:*    users:(("Messenger",pid=9538,fd=7))       
+== log ล่าสุด ==
+--- ./ServerRelease/Gameserver/LogFiles/Gameserver_1_1.log
+2026-12-16 13:39:08,138 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MapAttr.cpp :    39] - SYSTEM > Attribute File Reading 0
+2026-12-16 13:39:08,170 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MapAttr.cpp :    39] - SYSTEM > Attribute File Reading 1
+2026-12-16 13:39:08,202 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Shop Loading Zone 24
+2026-12-16 13:39:08,202 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Loading zone 25
+2026-12-16 13:39:08,203 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MapAttr.cpp :    39] - SYSTEM > Attribute File Reading 0
+--- ./ServerRelease/Connector/LogFiles/Connector_1.log
+2026-12-16 13:39:08,155 ERROR [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   448] - bnf connect failed - ip :  : unique id : 0000000006 : reason : Connection refused
+2026-12-16 13:39:08,155 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   681] - bnf closed - ip :  : unique id : 0000000006
+2026-12-16 13:39:08,155 INFO  [/home/runner/work/LC-/LC-/src/Connector/BillingClient_TLD.cpp :   366] - Can't connected to billing server : ip[127.0.0.1] port[8888]
+2026-12-16 13:39:08,155 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000005, start_msec: 2000, period_msec: 2000
+2026-12-16 13:39:08,155 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    44] - bnf - delete timer. handle: 2000004
+--- ./ServerRelease/Gameserver/LogFiles/GameServer.stdout.log
+--- ./ServerRelease/Messenger/LogFiles/Messenger.log
+2026-12-16 13:39:00,789 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000001
+2026-12-16 13:39:00,789 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000004
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Descriptor.cpp :   114] - CONNECTED 127.0.0.1 600 999 0 0
+--- ./ServerRelease/Login/LogFiles/Login.log
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/MessengerInLogin.cpp :    78] - connected to Messenger server (127.0.0.1 : 4112)
+2026-12-16 13:39:04,155 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1169] - connected to Connector server (127.0.0.1 : 4006)
+2026-12-16 13:39:04,155 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+2026-12-16 13:39:04,155 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+--- ./ServerRelease/Login/LogFiles/LoginServer.stdout.log
