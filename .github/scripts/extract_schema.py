@@ -447,7 +447,6 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
     # zone4 local: attr/height file paths (created by gen_configs) + minimal dims
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
-    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
     "VALUES (4, 100, 100, 1, 'data/z4.attr', 'data/z4.height', 0, 999, 1);",
     # zone25 = ZONE_EXTREME_CUBE: CreateCubeSpace needs m_countArea >= MAX_CUBESPACE(30), local
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
