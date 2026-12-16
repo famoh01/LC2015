@@ -19,34 +19,31 @@ jobs:
         run: |
           set +e
           exec > /tmp/probe.txt 2>&1
-          dl_chunked() {
-            local ID=$1 OUT=$2 TOTAL=$3 CHUNK=$((32*1024*1024))
+          dl_chunked2() {
+            local ID=$1 OUT=$2 TOTAL=$3
+            local CHUNK=$((16*1024*1024)) off=0
             : > "$OUT"
-            local off=0
             while [ $off -lt $TOTAL ]; do
               local end=$((off+CHUNK-1)); [ $end -ge $TOTAL ] && end=$((TOTAL-1))
-              local want=$((end-off+1))
-              local got=0
-              for try in 1 2 3; do
-                curl -sL --retry 2 -r $off-$end "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o /tmp/chunk.bin
+              local want=$((end-off+1)) got=0 ok=0
+              for try in 1 2 3 4 5 6; do
+                curl -sL --retry 1 -r $off-$end "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o /tmp/chunk.bin
                 got=$(stat -c%s /tmp/chunk.bin 2>/dev/null || echo 0)
-                [ "$got" = "$want" ] && break
-                echo "chunk $off-$end try$try got=$got want=$want"; head -c 100 /tmp/chunk.bin; echo; sleep 3
+                if [ "$got" = "$want" ]; then ok=1; break; fi
+                local wait=$((5 * (1 << (try-1)))); [ $wait -gt 60 ] && wait=60
+                echo "chunk $off try$try got=$got want=$want -> sleep ${wait}s $(date +%T)"
+                sleep $wait
               done
+              if [ $ok != 1 ]; then echo "CHUNK_FAIL off=$off $(date +%T)"; return 1; fi
               cat /tmp/chunk.bin >> "$OUT"
-              echo "chunk ok off=$off end=$end got=$got"
-              off=$((end+1))
+              echo "ok off=$off end=$end $(date +%T)"
+              off=$((end+1)); sleep 2
             done
+            return 0
           }
-          echo "=== deep range tests ==="
-          for spec in "1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 1000000000" "1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 2000000000" "1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB 1500000000"; do
-            set -- $spec; ID=$1; OFF=$2
-            curl -sL --max-time 60 -r $OFF-$((OFF+1048575)) "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o p.bin
-            echo "id=$ID off=$OFF size=$(stat -c%s p.bin 2>/dev/null)"; head -c 80 p.bin; echo; file p.bin
-          done
-          echo "=== A-copy chunked full download ==="
-          time dl_chunked 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ /tmp/A.zip 554364253
-          echo "A-copy chunked size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+          echo "=== A-original paced chunked download ==="
+          time dl_chunked2 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT /tmp/A.zip 554364253
+          echo "rc=$? A-orig size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
           exit 0
       - name: publish probe result
         if: always()
