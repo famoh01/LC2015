@@ -26,7 +26,7 @@ jobs:
           # HTML page (magic 3c21 "<!") on run 49784122721 - Google changed the large-file
           # confirm flow. Use gdown, which tracks the current Drive download-confirm flow.
           python3 -m pip install -q "gdown>=5.2.0"
-          gdown --id "1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y" -O /tmp/client.zip > /tmp/gdown.log 2>&1
+          gdown "https://drive.google.com/file/d/1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y/view?usp=sharing" -O /tmp/client.zip > /tmp/gdown.log 2>&1
           echo "gdown_exit=$?"
           cat /tmp/gdown.log
           ls -la /tmp/client.zip
