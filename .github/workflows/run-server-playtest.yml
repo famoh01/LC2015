@@ -101,7 +101,7 @@ jobs:
               return 0
             }
 
-            for ID in 1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__; do
+            for ID in 1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET; do
               dl_chunked2 $ID A.zip 554364253
               if [ "$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then echo "A.zip chunked OK id=$ID" | tee -a /tmp/step2.txt; break; fi
               echo "A chunked id=$ID ไม่สมบูรณ์" | tee -a /tmp/step2.txt; rm -f A.zip
@@ -138,6 +138,28 @@ jobs:
               CSRC=release; echo "C.zip from release cache parts" | tee -a /tmp/step3.txt
             else
               echo "release C parts ไม่สมบูรณ์ -> ใช้ Drive" | tee -a /tmp/step3.txt; rm -f /tmp/C.zip
+            fi
+          fi
+          if [ -z "$CSRC" ]; then
+            gh release download drive-cache-v1 -R famoh01/LC2015 --pattern 'GG185.zip' -D /tmp/relcache >> /tmp/step3.txt 2>&1 || true
+            if [ -f /tmp/relcache/GG185.zip ] && [ "$(md5sum /tmp/relcache/GG185.zip 2>/dev/null | cut -d' ' -f1)" = "1116a4e0b7889289034856e6b4a891a7" ]; then
+              cp /tmp/relcache/GG185.zip /tmp/C.zip; CSRC=ggrelease; echo "GG185 from release cache" | tee -a /tmp/step3.txt
+            fi
+          fi
+          if [ -z "$CSRC" ]; then
+            gdown --output /tmp/C.zip "https://drive.google.com/uc?id=1QmFzk8dtBb6XQX0BXO9qMlSWjOlboRQk" > /tmp/gd.log 2>&1
+            if [ "$(stat -c%s /tmp/C.zip 2>/dev/null)" != "1677723645" ]; then
+              curl -fsSL --retry 2 -o /tmp/C.zip "https://drive.usercontent.google.com/download?id=1QmFzk8dtBb6XQX0BXO9qMlSWjOlboRQk&export=download&confirm=t" 2>/dev/null
+            fi
+            if [ "$(stat -c%s /tmp/C.zip 2>/dev/null)" = "1677723645" ] && [ "$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1)" = "1116a4e0b7889289034856e6b4a891a7" ]; then
+              CSRC=ggclient; echo "GG185 downloaded OK" | tee -a /tmp/step3.txt
+              { unzip -l /tmp/C.zip 2>&1 | head -25; } >> /tmp/step3.txt 2>&1
+              cp /tmp/C.zip /tmp/GG185.zip
+              gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1 || gh release create drive-cache-v1 -R famoh01/LC2015 --title 'Drive cache mirror (playtest)' --notes 'Mirror of Drive client zips for CI, md5-verified. Delete anytime.' >> /tmp/step3.txt 2>&1
+              gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/GG185.zip --clobber >> /tmp/step3.txt 2>&1 && echo "GG_MIRRORED_OK" | tee -a /tmp/step3.txt
+              rm -f /tmp/GG185.zip
+            else
+              echo "GG185 download ไม่สมบูรณ์ size=$(stat -c%s /tmp/C.zip 2>/dev/null)" | tee -a /tmp/step3.txt; head -c 300 /tmp/C.zip >> /tmp/step3.txt 2>/dev/null; echo >> /tmp/step3.txt; rm -f /tmp/C.zip
             fi
           fi
           if [ -z "$CSRC" ]; then
@@ -187,7 +209,7 @@ jobs:
             done
           fi
           SRC_OK=0
-          if [ -f /tmp/C.zip ] && [ "$(stat -c%s /tmp/C.zip)" = "2185504177" ]; then
+          if [ -f /tmp/C.zip ] && { [ "$(stat -c%s /tmp/C.zip)" = "2185504177" ] || [ "$(stat -c%s /tmp/C.zip)" = "1677723645" ]; }; then
             cd /opt/lc/cl && unzip -q -o /tmp/C.zip && SRC_OK=1; echo "DATA_SRC=C.zip" | tee -a /tmp/step3.txt
           else
             echo "C.zip ไม่สมบูรณ์ -> ลอง Drive 4_ PLAYABLE" | tee -a /tmp/step3.txt
