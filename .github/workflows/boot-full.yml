@@ -264,6 +264,34 @@ jobs:
                       print('gs4101 f%d size=%d type=%d hex=%s' % (i, sz, pl[0] if pl else -1, binascii.hexlify(pl[:96]).decode()))
                   if not fs:
                       print('gs4101 no frame (auth pending?)')
+                  else:
+                      # stage3: create Knight character  mode=0 MSG_MENU_NEW, job=1 JOB_KNIGHT
+                      def send_pkt(sock, b):
+                          body = _seed(b, 'e')
+                          sock.sendall(_st.pack('>HIHI', 0, 1, 0, len(body)) + body + _st.pack('>I', _zl.crc32(body) & 0xffffffff))
+                      name = b'KnightOne'
+                      send_pkt(s2, _st.pack('<BB', 4, 0) + name + b'\0' + _st.pack('<BBB', 1, 1, 1))
+                      fs2 = frames_recv(s2, 8.0)
+                      print('after NEW frames=%d' % len(fs2))
+                      char_index = None
+                      for i, (sz, pl) in enumerate(fs2[:8]):
+                          print('new f%d type=%d sub=%d hex=%s' % (i, pl[0] if pl else -1, pl[1] if len(pl) > 1 else -1, binascii.hexlify(pl[:110]).decode()))
+                          if len(pl) > 5 and pl[0] == 2 and pl[1] == 3:
+                              char_index = _st.unpack('<i', pl[2:6])[0]
+                      print('char_index=%r' % char_index)
+                      if char_index is not None:
+                          # stage4: MSG_MENU{START} mode=2 index
+                          send_pkt(s2, _st.pack('<BBi', 4, 2, char_index))
+                          fs3 = frames_recv(s2, 8.0)
+                          print('after START frames=%d' % len(fs3))
+                          for i, (sz, pl) in enumerate(fs3[:8]):
+                              print('start f%d type=%d sub=%d len=%d hex=%s' % (i, pl[0] if pl else -1, pl[1] if len(pl) > 1 else -1, len(pl), binascii.hexlify(pl[:80]).decode()))
+                          # stage5: MSG_START_GAME (type=5)
+                          send_pkt(s2, bytes([5, 0]))
+                          fs4 = frames_recv(s2, 10.0)
+                          print('after START_GAME frames=%d' % len(fs4))
+                          for i, (sz, pl) in enumerate(fs4[:8]):
+                              print('game f%d type=%d sub=%d len=%d hex=%s' % (i, pl[0] if pl else -1, pl[1] if len(pl) > 1 else -1, len(pl), binascii.hexlify(pl[:80]).decode()))
               finally:
                   s2.close()
           except Exception:
@@ -277,7 +305,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + zone-1 auth + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + stage3 create knight + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
