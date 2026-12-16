@@ -26,8 +26,9 @@ jobs:
           # HTML page (magic 3c21 "<!") on run 49784122721 - Google changed the large-file
           # confirm flow. Use gdown, which tracks the current Drive download-confirm flow.
           python3 -m pip install -q "gdown>=5.2.0"
-          gdown --id "1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y" -O /tmp/client.zip
+          gdown --id "1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y" -O /tmp/client.zip > /tmp/gdown.log 2>&1
           echo "gdown_exit=$?"
+          cat /tmp/gdown.log
           ls -la /tmp/client.zip
           echo "size_download=$(stat -c%s /tmp/client.zip 2>/dev/null) expected=3698199335"
           MAGIC=$(head -c2 /tmp/client.zip | od -An -tx1 | tr -d ' \n')
@@ -127,5 +128,31 @@ jobs:
         if: env.MAGIC != '504b'
         shell: bash
         run: |
-          echo "::error::Drive download did not produce a zip (magic=${MAGIC}) - check confirm flow / quota"
-          head -c 400 /tmp/client.zip || true
+          echo "::error::Drive download did not produce a zip (magic=${MAGIC}) - see reports/download-diagnosis-${GITHUB_RUN_ID}.md"
+          mkdir -p reports
+          {
+            echo "# Drive download diagnosis - run ${GITHUB_RUN_ID}"
+            echo ""
+            echo "- date_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- magic: \`${MAGIC:-}\` (504b = zip PK)"
+            echo "- file_id: 1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y"
+            echo "- expected_size: 3698199335"
+            echo "- actual_size: $(stat -c%s /tmp/client.zip 2>/dev/null || echo none)"
+            echo ""
+            echo "## gdown output"
+            echo '```'
+            tail -n 60 /tmp/gdown.log 2>/dev/null || echo "(no gdown.log)"
+            echo '```'
+            echo ""
+            echo "## head of downloaded file (tags stripped)"
+            echo '```'
+            head -c 4000 /tmp/client.zip 2>/dev/null | sed 's/<[^>]*>/ /g' | tr -s ' \t\r\n' ' ' | cut -c1-2000
+            echo ''
+            echo '```'
+          } > "reports/download-diagnosis-${GITHUB_RUN_ID}.md"
+          cat "reports/download-diagnosis-${GITHUB_RUN_ID}.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "reports/download-diagnosis-${GITHUB_RUN_ID}.md"
+          git commit -m "CI diagnosis: Drive download failed run ${GITHUB_RUN_ID}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || true
