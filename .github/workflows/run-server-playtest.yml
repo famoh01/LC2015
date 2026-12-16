@@ -303,56 +303,67 @@ jobs:
           grep -avE 'ALSA|fixme:' /tmp/client.log | tail -n 25 | tee /tmp/client_tail.txt
           exit 0
 
-      - name: "9b) Create character (multi-method) + enter world"
+      - name: "9b) Create character in DB + enter world from char-select"
         run: |
           set +e
           export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
           shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
+          # สร้างตัวละคร HeroTH01 ลง DB โดยตรง (GUI ช่องชื่อไม่รับ input อัตโนมัติใน 3 รอบแรก)
+          cat > /tmp/makechar.py <<'EOP'
+          import subprocess
+          def q(db, sql):
+              r = subprocess.run(["sudo","mysql","-N","-e",sql,db], capture_output=True, text=True)
+              return r.stdout.strip(), r.stderr.strip()
+          db = None
+          for cand in ["lc_db","lc_data"]:
+              out,_ = q(cand, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='%s' AND table_name='t_characters'" % cand)
+              if out == "1": db = cand; break
+          print("char DB:", db)
+          if db:
+              uid,_ = q("lc_auth", "SELECT user_code FROM bg_user WHERE user_id='test'")
+              print("test user_code:", uid)
+              cols,_ = q(db, "SELECT COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COALESCE(COLUMN_DEFAULT,'<none>'),EXTRA FROM information_schema.columns WHERE table_schema='%s' AND table_name='t_characters' ORDER BY ORDINAL_POSITION" % db)
+              print("== t_characters columns"); print(cols)
+              vals = {"a_user_index": uid or "1", "a_name": "'HeroTH01'", "a_job": "0", "a_level": "1", "a_server": "1", "a_enable": "1", "a_deletedelay": "0"}
+              for line in cols.splitlines():
+                  parts = line.split("\t")
+                  if len(parts) < 5: continue
+                  name, typ, nullable, default, extra = parts[:5]
+                  if nullable == "NO" and default == "<none>" and "auto_increment" not in extra and name not in vals:
+                      t = typ.lower()
+                      vals[name] = "NOW()" if ("datetime" in t or "timestamp" in t) else ("0" if any(k in t for k in ["int","decimal","float","double","bit"]) else "''")
+              exists,_ = q(db, "SELECT COUNT(*) FROM t_characters WHERE a_name='HeroTH01'")
+              if exists == "0":
+                  sql = "INSERT INTO t_characters (%s) VALUES (%s)" % (",".join(vals.keys()), ",".join(str(v) for v in vals.values()))
+                  print("INSERT:", sql)
+                  _, e2 = q(db, sql)
+                  print("insert stderr:", e2)
+              out,_ = q(db, "SELECT a_index,a_name,a_user_index,a_job,a_level FROM t_characters")
+              print("chars now:", out)
+          EOP
+          python3 /tmp/makechar.py > /tmp/chars.txt 2>&1
+          cat /tmp/chars.txt
           WID=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
           xdotool windowactivate "$WID" 2>/dev/null; xdotool windowfocus "$WID" 2>/dev/null; sleep 1
-          slowclick() { xdotool mousemove "$1" "$2"; sleep 0.7; xdotool mousedown 1; sleep 0.35; xdotool mouseup 1; sleep 1.2; }
-          fieldclick() { slowclick 640 945; }
-          createclick() { slowclick 640 991; sleep 2; }
-          # A1: Enter ปิด dialog -> คลิกช่องชื่อ -> พิมพ์ -> สร้าง
-          xdotool key Return; sleep 2
-          fieldclick
-          xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
-          xdotool type --delay 180 'HeroTH01'; sleep 1
-          shot A1_typed
-          createclick
-          shot A1_after; sleep 4; shot A1_after2
-          # A2: คลิกช้าปุ่ม ยืนยัน dialog (640,390) -> พิมพ์ทีละปุ่ม
-          slowclick 640 390
-          fieldclick
-          xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
-          for ch in H e r o T H 0 1; do xdotool key "$ch"; sleep 0.3; done; sleep 1
-          shot A2_typed
-          createclick
-          shot A2_after; sleep 4; shot A2_after2
-          # A3: Escape + Enter -> พิมพ์ซ้ำ -> สร้าง
-          xdotool key Escape; sleep 1
-          xdotool key Return; sleep 2
-          fieldclick
-          xdotool type --delay 180 'HeroTH01'; sleep 1
-          shot A3_typed
-          createclick
-          shot A3_after; sleep 4; shot A3_after2
-          # B: ถ้าสร้างสำเร็จ อยู่หน้าเลือกตัวละคร -> ดับเบิลคลิกตัวละคร + ปุ่มเริ่มเกม
+          shot C0_char_select
+          # เข้าเกม: ดับเบิลคลิกตัวละครกลางจอ
           xdotool mousemove 640 500 click --repeat 2 1; sleep 3
-          shot B1_dblclick_model
+          shot C1_dblclick_model
           sleep 15
-          shot B2_wait
-          slowclick 640 991
+          shot C2_wait
+          # ปุ่มเริ่มเกมด้านล่างกลาง (ตำแหน่งเดียวกับปุ่มยืนยันในหน้าสร้าง)
+          xdotool mousemove 640 991; sleep 0.7; xdotool mousedown 1; sleep 0.35; xdotool mouseup 1; sleep 3
+          shot C3_bottom_button
           sleep 20
-          shot B3_try
+          shot C4_try_world
+          # ลองดับเบิลคลิกแถวล่าง (ช่องตัวละคร) อีกรอบ
+          xdotool mousemove 640 700 click --repeat 2 1; sleep 3
           sleep 25
-          shot B4_final
+          shot C5_final
           ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
-          { for db in lc_db lc_data lc_auth; do echo "== $db t_characters"; sudo mysql "$db" -e "SELECT a_index,a_name,a_user_index FROM t_characters LIMIT 5" 2>&1; done; } > /tmp/chars.txt 2>&1
-          cat /tmp/chars.txt
           P=$(sed 's/^P=//' /opt/lc/srv/p.txt)
-          sudo tail -n 300 "$P"/ServerRelease/Gameserver/LogFiles/*.log 2>/dev/null | grep -iE 'HeroTH01|create.*char|newchar|INSERT INTO t_characters' > /tmp/gs_create.txt 2>/dev/null
-          sudo tail -n 60 "$P"/ServerRelease/Gameserver/LogFiles/*.log > /tmp/server_gs.txt 2>&1
+          sudo tail -n 300 "$P"/ServerRelease/Gameserver/LogFiles/*.log 2>/dev/null | grep -iE 'HeroTH01' > /tmp/gs_create.txt 2>/dev/null
+          sudo tail -n 80 "$P"/ServerRelease/Gameserver/LogFiles/*.log > /tmp/server_gs.txt 2>&1
           sudo tail -n 60 "$P"/ServerRelease/Login/LogFiles/*.log 2>/dev/null | sed -E "s/a_passwd='[^']*'/a_passwd='***'/g" > /tmp/server_login.txt 2>/dev/null
           cat /tmp/gs_create.txt
           exit 0
@@ -365,7 +376,7 @@ jobs:
           for f in /opt/lc/shots/*.png; do if [ -f "$f" ]; then convert "$f" -resize 1100x -quality 85 "diag/playtest/$(basename "${f%.png}").jpg"; fi; done
           cp /tmp/client.log diag/playtest/client.log 2>/dev/null
           if [ -f diag/playtest/client.log ]; then sed -i -E '/ALSA lib/d;/fixme:/d' diag/playtest/client.log; fi
-          for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
+          for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt chars.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
           sudo ss -lntp 2>/dev/null | grep -E ':(4001|4101|4111|4121|4131)\b' > diag/playtest/ports.txt 2>/dev/null
           ls -la diag/playtest
           git config user.email 'ci@users.noreply.github.com'
