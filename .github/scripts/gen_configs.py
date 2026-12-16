@@ -143,7 +143,7 @@ CONFIGS = {
         "Number=0\n"
         "\n"
         "[Zones]\n"
-        "Count=4\n"
+        "Count=5\n"
         "\n"
         "[Zone_0]\n"
         "No=1\n"
@@ -164,6 +164,10 @@ CONFIGS = {
         "Remote=TRUE\n"
         "Remote_IP=127.0.0.1\n"
         f"Remote_Port={P_GAME_CH1}\n"
+        "\n"
+        "[Zone_4]\n"
+        "No=38\n"
+        "Remote=FALSE\n"
         "\n"
         "[GMTOOL]\n"
         "count=0\n"
@@ -199,7 +203,7 @@ def main():
     gs_data = os.path.join(root, "GameServer", "data")
     os.makedirs(gs_data, exist_ok=True)
     # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=100 -> 20000)
-    for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height"):
+    for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height", "z38.attr", "z38.height"):
         with open(os.path.join(gs_data, zf), "wb") as fh:
             fh.write(b"\x00" * 20000)
     os.makedirs(gs_data, exist_ok=True)
