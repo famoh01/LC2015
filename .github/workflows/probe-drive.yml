@@ -15,20 +15,38 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: probe Drive downloads (range + A-copy full md5)
+      - name: probe chunked Range download
         run: |
           set +e
           exec > /tmp/probe.txt 2>&1
-          for ID in 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT 1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT 1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB; do
-            echo "=== $ID ==="
-            curl -sL --max-time 60 -r 0-8191 "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o p.bin
-            echo "size=$(stat -c%s p.bin 2>/dev/null)"; head -c 120 p.bin; echo; file p.bin
+          dl_chunked() {
+            local ID=$1 OUT=$2 TOTAL=$3 CHUNK=$((32*1024*1024))
+            : > "$OUT"
+            local off=0
+            while [ $off -lt $TOTAL ]; do
+              local end=$((off+CHUNK-1)); [ $end -ge $TOTAL ] && end=$((TOTAL-1))
+              local want=$((end-off+1))
+              local got=0
+              for try in 1 2 3; do
+                curl -sL --retry 2 -r $off-$end "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o /tmp/chunk.bin
+                got=$(stat -c%s /tmp/chunk.bin 2>/dev/null || echo 0)
+                [ "$got" = "$want" ] && break
+                echo "chunk $off-$end try$try got=$got want=$want"; head -c 100 /tmp/chunk.bin; echo; sleep 3
+              done
+              cat /tmp/chunk.bin >> "$OUT"
+              echo "chunk ok off=$off end=$end got=$got"
+              off=$((end+1))
+            done
+          }
+          echo "=== deep range tests ==="
+          for spec in "1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 1000000000" "1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 2000000000" "1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB 1500000000"; do
+            set -- $spec; ID=$1; OFF=$2
+            curl -sL --max-time 60 -r $OFF-$((OFF+1048575)) "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" -o p.bin
+            echo "id=$ID off=$OFF size=$(stat -c%s p.bin 2>/dev/null)"; head -c 80 p.bin; echo; file p.bin
           done
-          echo "=== A-copy full download md5 ==="
-          curl -fsSL --retry 2 -o /tmp/A.zip "https://drive.usercontent.google.com/download?id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__&export=download&confirm=t"
-          echo "A-copy curl_rc=$?"
-          echo "A-copy size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
-          head -c 120 /tmp/A.zip; echo
+          echo "=== A-copy chunked full download ==="
+          time dl_chunked 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ /tmp/A.zip 554364253
+          echo "A-copy chunked size=$(stat -c%s /tmp/A.zip 2>/dev/null) md5=$(md5sum /tmp/A.zip 2>/dev/null | cut -d' ' -f1) (expected size=554364253 md5=f5e9fce8ad76fb99c6aa7a486ae3fed4)"
           exit 0
       - name: publish probe result
         if: always()
