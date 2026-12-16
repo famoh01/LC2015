@@ -475,6 +475,16 @@ SEED_SQL = [
 for stmt in SEED_SQL:
     lines.append(stmt)
 
+# t_characters: CreateChar INSERT omits a_enable -> default must be 1 (list queries filter a_enable=1)
+import re as _re
+_sql = "\n".join(lines)
+_m = _re.search(r"(CREATE TABLE IF NOT EXISTS `t_characters` \(.*?)`a_enable` INT NOT NULL DEFAULT 0", _sql, _re.S)
+if not _m:
+    raise SystemExit("t_characters a_enable fix FAILED")
+_sql = _sql[:_m.start(1)] + _m.group(1) + "`a_enable` INT NOT NULL DEFAULT 1" + _sql[_m.end(0):]
+lines = _sql.split("\n")
+print("t_characters a_enable default -> 1")
+
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
