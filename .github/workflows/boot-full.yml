@@ -94,7 +94,8 @@ jobs:
             ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
             echo "started $b from run/$d"
           }
-          start Helper Helper;            sleep 3
+          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot nohup strace -f -tt -o /tmp/helper_svc.txt /tmp/boot/Helper > out.log 2>&1 & echo $! > pid )
+          echo "started Helper (service strace on) from run/Helper"; sleep 3
           start Messenger Messenger;      sleep 3
           start SubHelper SubHelper;      sleep 3
           start Connector Connector;      sleep 3
@@ -135,7 +136,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + zone38 rumble + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + helper svc strace + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
@@ -204,6 +205,16 @@ jobs:
               tail -30 "$d/out.log" 2>/dev/null
               echo '```'
             done
+            echo
+            echo "## Helper out.log head"
+            echo '```'
+            head -40 Helper/out.log 2>/dev/null
+            echo '```'
+            echo
+            echo "## Helper service strace tail"
+            echo '```'
+            tail -50 /tmp/helper_svc.txt 2>/dev/null
+            echo '```'
           } > "$REPORT"
 
           mkdir -p "$GITHUB_WORKSPACE/reports"
