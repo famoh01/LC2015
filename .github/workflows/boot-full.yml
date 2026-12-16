@@ -160,7 +160,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + 3 channels ch1-3 + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + cube diag + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
@@ -215,6 +215,12 @@ jobs:
             echo "## Query errors (first30)"
             echo '```'
             cat /tmp/qerrors.txt
+            echo '```'
+            echo
+            echo "## cube data diag"
+            echo '```'
+            grep -ihE "error" /tmp/schema_out_*.txt 2>/dev/null | sort -u | head -15
+            sudo mysql newproject_data -e "SELECT COUNT(*) AS cube0 FROM t_npc_cube WHERE a_type=0; SELECT COUNT(*) AS cube1 FROM t_npc_cube WHERE a_type=1; SELECT COUNT(*) AS regen FROM t_npc_regen_cube; SELECT COUNT(*) AS regcnt FROM t_regdate; SELECT a_day, a_time FROM t_regdate;" 2>&1 | head -25
             echo '```'
             for d in Helper Messenger SubHelper Connector LoginServer GameServer GameServer2 GameServer3; do
               echo
