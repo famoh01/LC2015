@@ -4,9 +4,6 @@ on:
   push:
     paths:
       - '.github/workflows/boot-full.yml'
-      - '.github/scripts/gen_configs.py'
-      - '.github/scripts/extract_schema.py'
-      - '.github/scripts/schema_boot.sql.gz'
   workflow_dispatch:
 
 permissions:
@@ -138,7 +135,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + npc_regen47 + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + self-only trigger + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
