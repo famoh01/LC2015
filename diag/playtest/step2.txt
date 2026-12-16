@@ -1,3 +1,6 @@
+gdown 6.5.2 at /home/runner/.local/lib/python3.12/site-packages
+A.zip try1 size=2040 md5=ccad820581f419928f36880df1da0aa3
+A.zip try2 size=2040 md5=44a2a7c8f97e31aae198fe71d6ba26bf
+A.zip try3 size=2040 md5=c46fa79dd75409ba6f29ef58b721d8b7
+OVERLAY_ZIP_MISSING
 unzip:  cannot find or open /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip, /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.zip or /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.ZIP.
-unzip:  cannot find or open /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip, /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.zip or /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.ZIP.
-0
