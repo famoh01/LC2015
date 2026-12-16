@@ -321,6 +321,8 @@ OVERRIDE = {
                      "a_chaos_plus3_prob", "a_normal_minus1_prob", "a_normal_minus2_prob",
                      "a_normal_minus3_prob", "a_chaos_minus1_prob", "a_chaos_minus2_prob",
                      "a_chaos_minus3_prob"},
+    # t_npc_regen_cube: seed used a_index but CREATE lacked it (import error 1054) -> force full col set
+    "t_npc_regen_cube": {"a_index", "a_npcidx", "a_pos_x", "a_pos_z", "a_pos_h", "a_y_layer", "a_type"},
     # CTitleProtoList::Load GetRecs (TitleSystem.cpp)
     "t_title": {"a_index", "a_time", "a_item_index", "a_castle_num",
                 *[f"a_option_index{i}" for i in range(5)],
