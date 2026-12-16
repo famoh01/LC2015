@@ -421,9 +421,11 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9430, 2, 17, 1, 1);",
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9431, 2, 18, 1, 1);",
     # jewel data: SELECT * FROM t_jewel_data, no data -> false
-    # Auth DB: LoginServer GetLogin (BCRYPT_USA branch) SELECTs bg_user by user_id
-    "CREATE TABLE IF NOT EXISTS `bg_user` (`user_code` INT NOT NULL AUTO_INCREMENT, `user_id` VARCHAR(64) NOT NULL, `passwd` VARCHAR(100) NOT NULL, PRIMARY KEY (`user_code`));",
-    "INSERT IGNORE INTO `bg_user` (`user_code`, `user_id`, `passwd`) VALUES (1, 'testuser', 'testpass');",
+    # Auth DB: LoginServer/Connector SELECT bg_user (user_code,jumin,partner_id,create_date,passwd)
+    "CREATE TABLE IF NOT EXISTS `bg_user` (`user_code` INT NOT NULL AUTO_INCREMENT, `user_id` VARCHAR(64) NOT NULL, `passwd` VARCHAR(100) NOT NULL, `jumin` VARCHAR(32) NOT NULL DEFAULT '0', `partner_id` VARCHAR(16) NOT NULL DEFAULT 'A', `create_date` DATETIME NOT NULL DEFAULT '2020-01-01 00:00:00', `chk_tester` INT NOT NULL DEFAULT 0, `enc_jumin1` VARCHAR(64) NOT NULL DEFAULT '', `enc_jumin3` VARCHAR(64) NOT NULL DEFAULT '', PRIMARY KEY (`user_code`));",
+    "INSERT IGNORE INTO `bg_user` (`user_code`, `user_id`, `passwd`, `jumin`, `partner_id`, `create_date`) VALUES (1, 'testuser', 'testpass', '0000000000000000', 'A', '2020-01-01 00:00:00');",
+    # t_users row for testuser (Connector line186/190 + LoginServer portal check)
+    "INSERT IGNORE INTO `t_users` (`a_idname`, `a_portal_index`, `a_enable`, `a_server_num`, `a_subnum`, `a_zone_num`, `a_timestamp`, `a_regi_date`, `a_login_time`) VALUES ('testuser', 1, 1, 0, 0, 0, 0, '2020-01-01 00:00:00', '2026-01-01 00:00:00');",
     "INSERT IGNORE INTO `t_jewel_data` (`a_index`) VALUES (1);",
     # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
     "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
