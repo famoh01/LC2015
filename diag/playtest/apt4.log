@@ -32,6 +32,6 @@ Service restarts being deferred:
 No containers need to be restarted.
 
 User sessions running outdated binaries:
- runner @ user manager service: systemd[1036]
+ runner @ user manager service: systemd[1208]
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.

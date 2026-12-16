@@ -1,14 +1,45 @@
-C.zip try1 size=2040 (expected 2185504177)
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="pCXQLEYoMsgUhchWQvnhnw">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
-C.zip try2 size=2040 (expected 2185504177)
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="mDGQOKuxwwULyGNZG_QPrQ">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
-C.zip try3 size=2040 (expected 2185504177)
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="owWtRpZWcbJAxyhtYu15dw">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+release not found
+C.zip id=1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w try1 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="kB8zfoq-UtBYyIdZwNNfng">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip id=1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w try2 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="WApHxU8P0QUitNHtk2AyoA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS try1 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="Ye3SVKQCkZu3MJp0-D2aCA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS try2 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="5iymUVsOy4R-rTa5n6jaeg">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip id=1hRBRsm6h5zhqT0SmnEXRW3LKSGrwGVAM try1 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="-MjHhVwvIpeBaSAaQ5kjGw">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip id=1hRBRsm6h5zhqT0SmnEXRW3LKSGrwGVAM try2 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="7dJwEfTI1ma6xbiT-RQFZA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+CHUNK off=0 try1 got=2040 want=16777216 sleep 5s
+CHUNK off=0 try2 got=2040 want=16777216 sleep 10s
+CHUNK off=0 try3 got=2040 want=16777216 sleep 20s
+CHUNK off=0 try4 got=2040 want=16777216 sleep 40s
+CHUNK off=0 try5 got=2040 want=16777216 sleep 60s
+CHUNK off=0 try6 got=2040 want=16777216 sleep 60s
+CHUNK_FAIL off=0
+C chunked id=1QOJdSD9eTiXLbhGg9FaYa4_QfOKbWD8w ไม่สมบูรณ์
+CHUNK off=0 try1 got=2040 want=16777216 sleep 5s
+CHUNK off=0 try2 got=2040 want=16777216 sleep 10s
+CHUNK off=0 try3 got=2040 want=16777216 sleep 20s
+CHUNK off=0 try4 got=2040 want=16777216 sleep 40s
+CHUNK off=0 try5 got=2040 want=16777216 sleep 60s
+CHUNK off=0 try6 got=2040 want=16777216 sleep 60s
+CHUNK_FAIL off=0
+C chunked id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS ไม่สมบูรณ์
+CHUNK off=0 try1 got=2040 want=16777216 sleep 5s
+CHUNK off=0 try2 got=2040 want=16777216 sleep 10s
+CHUNK off=0 try3 got=2040 want=16777216 sleep 20s
+CHUNK off=0 try4 got=2040 want=16777216 sleep 40s
+CHUNK off=0 try5 got=2040 want=16777216 sleep 60s
+CHUNK off=0 try6 got=2040 want=16777216 sleep 60s
+CHUNK_FAIL off=0
+C chunked id=1hRBRsm6h5zhqT0SmnEXRW3LKSGrwGVAM ไม่สมบูรณ์
 C.zip ไม่สมบูรณ์ -> ลอง Drive 4_ PLAYABLE
 P.zip(4_PLAYABLE) id=18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT size=2040 (expected 2206435556)
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="Qs03kgDz81-iJK6A-VAISg">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
-P.zip(4_PLAYABLE) id=1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB size=2040 (expected 2206435556)
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="MHv_kNW-GD8uXlNR0O7ikg">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="9dPIAUAXS_4QBqkKld4bbQ">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+P.zip(4_PLAYABLE) id=1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB size=0 (expected 2206435556)
+
 Drive ไม่สมบูรณ์ทั้งคู่ -> ลอง GitHub th2018-full-client-server-v1
 Archive:  /tmp/fcs/LastChaos_TH2018_FULL_CLIENT_SERVER_Playable.zip
   Length      Date    Time    Name
@@ -57,19 +88,19 @@ CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game
 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe
 /opt/lc/cl/LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Nksp.exe
 total 424
-drwxr-xr-x+ 5 runner runner   4096 Dec 16 15:43 .
-drwxrwxrwx+ 3 runner runner   4096 Dec 16 15:45 ..
+drwxr-xr-x+ 5 runner runner   4096 Dec 16 17:06 .
+drwxrwxrwx+ 3 runner runner   4096 Dec 16 17:26 ..
 drwxr-xr-x+ 2 runner runner   4096 Dec 11 14:13 Bin
-drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:43 Data
--rw-r--r--+ 1 runner runner   7251 Dec 16 15:43 FamHawaii_SetIP.bat
-drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:43 Local
--rw-r--r--+ 1 runner runner  49152 Dec 16 15:43 lua5.1.dll
--rw-r--r--+ 1 runner runner 346624 Dec 16 15:43 lua51j.dll
--rw-r--r--+ 1 runner runner     50 Dec 16 15:43 sl.dta
--rw-r--r--+ 1 runner runner   3982 Dec 16 15:43 อ่านก่อน.txt
+drwxr-xr-x+ 3 runner runner   4096 Dec 16 17:06 Data
+-rw-r--r--+ 1 runner runner   7251 Dec 16 17:06 FamHawaii_SetIP.bat
+drwxr-xr-x+ 3 runner runner   4096 Dec 16 17:06 Local
+-rw-r--r--+ 1 runner runner  49152 Dec 16 17:06 lua5.1.dll
+-rw-r--r--+ 1 runner runner 346624 Dec 16 17:06 lua51j.dll
+-rw-r--r--+ 1 runner runner     50 Dec 16 17:06 sl.dta
+-rw-r--r--+ 1 runner runner   3982 Dec 16 17:06 อ่านก่อน.txt
 total 9908
 drwxr-xr-x+ 2 runner runner    4096 Dec 11 14:13 .
-drwxr-xr-x+ 5 runner runner    4096 Dec 16 15:43 ..
+drwxr-xr-x+ 5 runner runner    4096 Dec 16 17:06 ..
 -rw-r--r--+ 1 runner runner 5968856 Oct  8  2018 Engine.dll
 -rw-r--r--+ 1 runner runner 2615256 Oct  8  2018 EntitiesMP.dll
 -rw-r--r--+ 1 runner runner  175064 Oct  8  2018 GameMP.dll
@@ -79,7 +110,7 @@ drwxr-xr-x+ 5 runner runner    4096 Dec 16 15:43 ..
 -rw-r--r--+ 1 runner runner  277504 Aug 13  2018 XPva03.dll
 -rw-r--r--+ 1 runner runner   28672 Aug 13  2018 cwebpage.dll
 -rw-r--r--+ 1 runner runner   24576 Aug 13  2018 ogg.dll
--rw-r--r--+ 1 runner runner      50 Dec 16 15:43 sl.dta
+-rw-r--r--+ 1 runner runner      50 Dec 16 17:06 sl.dta
 -rw-r--r--+ 1 runner runner   94208 Aug 13  2018 vorbis.dll
 -rw-r--r--+ 1 runner runner   28672 Aug 13  2018 vorbisfile.dll
 NKSP_OK

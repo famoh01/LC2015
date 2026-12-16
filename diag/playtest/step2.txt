@@ -1,12 +1,29 @@
 gdown 6.5.2 at /home/runner/.local/lib/python3.12/site-packages
-A.zip id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ try1 size=918651 md5=42d1aa89c56f15da09040b41c977c596
-<!doctype html><html lang="en-US" dir="ltr"><head><base href="https://accounts.google.com/v3/signin/"><link rel="preconnect" href="//www.gstatic.com"><meta name="referrer" content="origin"><style data-href="https://www.gstatic.com/_/mss/boq-identity/_/ss/k=boq-identity.AccountsSignInUi.bfbkOK89nBM.L.W.O/am=DghQgkAAAABgOMITAjIAcQAc8BsAQEABEIgRgKAAAAUAAAAAAAAAABEFAEAZKIAY/d=1/ed=1/rs=AOaEmlF1hVWAZektPc9Yk4qWG3VCI1ZVjQ/m=identifierview,_b,_tp" nonce="IjwmN2bDpgr1dl7TDwAbDw">.VfPpkd-dgl2Hf-ppHlrf-sM5MNb{display:inline}.GY1Nfe{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-fl
-A.zip id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ try2 size=918137 md5=31da416b42d38158ca9bdadf3ee2a97c
-<!doctype html><html lang="en-US" dir="ltr"><head><base href="https://accounts.google.com/v3/signin/"><link rel="preconnect" href="//www.gstatic.com"><meta name="referrer" content="origin"><style data-href="https://www.gstatic.com/_/mss/boq-identity/_/ss/k=boq-identity.AccountsSignInUi.bfbkOK89nBM.L.W.O/am=DghQgkAAAABgOMITAjIAcQAc8BsAQEABEIgRgKAAAAUAAAAAAAAAABEFAEAZKIAY/d=1/ed=1/rs=AOaEmlF1hVWAZektPc9Yk4qWG3VCI1ZVjQ/m=identifierview,_b,_tp" nonce="jUawlJ-4WZsRZY2yeffejA">.VfPpkd-dgl2Hf-ppHlrf-sM5MNb{display:inline}.GY1Nfe{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-fl
-A.zip id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT try1 size=2040 md5=62cbce5a088d296e380f17ce137ceeb9
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="C2-Km3PnuUOVBhomsfR4ow">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
-A.zip id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT try2 size=2040 md5=8cf3dbf4de7b752775461ec7720e1457
-<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="7JuprGwbkJMwgTGeiIKMNQ">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+release not found
+A.zip id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET try1 size=2040 md5=4f553176b86d1680e366d6cc15d50b4f
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="b699QVCfyQVqNb6pDSMb6A">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+A.zip id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET try2 size=2040 md5=6fea36e40c2f7bdf1c6996b9d3605df7
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="QSp4Jbube50RFplqNQGf2A">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+A.zip id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ try1 size=2040 md5=69d9fe8b6e47e8ba022f2d518b02a140
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="SltsfS4rc3DSjwsqFkNTaA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+A.zip id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ try2 size=2040 md5=b2bad89caf52ea05be97941e74fa7105
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="juaHRqoKDYigT7epTP92Bw">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+CHUNK off=0 try1 got=2040 want=16777216 sleep 5s
+CHUNK off=0 try2 got=2040 want=16777216 sleep 10s
+CHUNK off=0 try3 got=2040 want=16777216 sleep 20s
+CHUNK off=0 try4 got=2040 want=16777216 sleep 40s
+CHUNK off=0 try5 got=2040 want=16777216 sleep 60s
+CHUNK off=0 try6 got=2040 want=16777216 sleep 60s
+CHUNK_FAIL off=0
+A chunked id=1nGZ7s-kpEQxAzD2AudH7a6W2m7XJHmET ไม่สมบูรณ์
+CHUNK off=0 try1 got=2040 want=16777216 sleep 5s
+CHUNK off=0 try2 got=2040 want=16777216 sleep 10s
+CHUNK off=0 try3 got=2040 want=16777216 sleep 20s
+CHUNK off=0 try4 got=2040 want=16777216 sleep 40s
+CHUNK off=0 try5 got=2040 want=16777216 sleep 60s
+CHUNK off=0 try6 got=2040 want=16777216 sleep 60s
+CHUNK_FAIL off=0
+A chunked id=1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ ไม่สมบูรณ์
 OVERLAY_ZIP_MISSING
 unzip:  cannot find or open /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip, /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.zip or /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.ZIP.
 Archive:  /tmp/oc/LastChaos_TH2018_Official_Client_v1.zip
