@@ -479,8 +479,10 @@ for stmt in SEED_SQL:
 _sql = "\n".join(lines)
 
 # Columns read via GetRec but absent from harvested DDL (SelectChar etc.) -> add to avoid GetRec crash
-ADD_COLS = {'t_characters': ['a_attendance_assure', 'a_blood_point', 'a_flag', 'a_lcdatestamp', 'a_loseexp', 'a_losesp', 'a_newtuto_complete', 'a_pkcount', 'a_pkpenalty', 'a_pkpenaltyhp', 'a_pkpenaltymp', 'a_pkrecover', 'a_pluseffect_option', 'a_silence_pulse', 'a_subjob', 'a_title_index', 'a_was_yLayer'], 't_characters_guildpoint': ['a_active_skill_index', 'a_active_skill_level', 'a_etc_skill_index', 'a_etc_skill_level', 'a_passive_skill_index', 'a_passive_skill_level', 'a_seal_skill_exp', 'a_seal_skill_index'], 't_characters_factory': ['a_etc_event', 'a_quest_abandon', 'a_quest_complete', 'a_quest_index', 'a_quest_value', 'a_sskill'], 't_apets': ['a_accExp', 'a_accFaith', 'a_accStm', 'a_ai_enable', 'a_ai_slot', 'a_cooltime'], 't_pddata': ['a_chat_color', 'a_group_index', 'a_group_name'], 't_friend': ['a_block_idx_list', 'a_block_name_list', 'a_group_index', 'a_index'], 't_timer_item': ['a_effect', 'a_flag', 'a_item_idx', 'a_max_dur', 'a_now_dur', 'a_plus', 'a_proxy', 'a_serial', 'a_skill_index', 'a_use_time', 'a_used', 'a_used2', 'a_wear_pos']}
+ADD_COLS = {'t_characters': ['a_attendance_assure', 'a_blood_point', 'a_flag', 'a_lcdatestamp', 'a_loseexp', 'a_losesp', 'a_newtuto_complete', 'a_pkcount', 'a_pkpenalty', 'a_pkpenaltyhp', 'a_pkpenaltymp', 'a_pkrecover', 'a_pluseffect_option', 'a_silence_pulse', 'a_subjob', 'a_title_index', 'a_was_yLayer', 'a_seal_skill_index', 'a_seal_skill_exp', 'a_quest_index', 'a_quest_value', 'a_quest_complete', 'a_quest_abandon'], 't_characters_guildpoint': ['a_active_skill_index', 'a_active_skill_level', 'a_etc_skill_index', 'a_etc_skill_level', 'a_passive_skill_index', 'a_passive_skill_level', 'a_seal_skill_exp', 'a_seal_skill_index'], 't_characters_factory': ['a_etc_event', 'a_quest_abandon', 'a_quest_complete', 'a_quest_index', 'a_quest_value', 'a_sskill'], 't_apets': ['a_accExp', 'a_accFaith', 'a_accStm', 'a_ai_enable', 'a_ai_slot', 'a_cooltime'], 't_pddata': ['a_chat_color', 'a_group_index', 'a_group_name'], 't_friend': ['a_block_idx_list', 'a_block_name_list', 'a_group_index', 'a_index'], 't_timer_item': ['a_effect', 'a_flag', 'a_item_idx', 'a_max_dur', 'a_now_dur', 'a_plus', 'a_proxy', 'a_serial', 'a_skill_index', 'a_use_time', 'a_used', 'a_used2', 'a_wear_pos']}
 STR_COLSET = ['a_block_name_list', 'a_friend_name', 'a_group_name', 'a_pet_name', 'a_serial']
+# extra t_characters list-columns read via dbChar (SelectChar lines377-449) -> VARCHAR
+STR_TYPES = {'a_seal_skill_index': 512, 'a_seal_skill_exp': 512, 'a_quest_index': 1024, 'a_quest_value': 1024, 'a_quest_complete': 1024, 'a_quest_abandon': 1024}
 import re as _re2
 for _t, _cols in ADD_COLS.items():
     _pat = _re2.compile(r"(CREATE TABLE IF NOT EXISTS `" + _t + r"` \(.*?\n\) ENGINE)", _re2.S)
@@ -489,7 +491,9 @@ for _t, _cols in ADD_COLS.items():
         raise SystemExit("ADD_COLS: table not found: " + _t)
     _defs = []
     for _c in _cols:
-        if _c in STR_COLSET:
+        if _c in STR_TYPES:
+            _defs.append("  `" + _c + "` VARCHAR(%d) NOT NULL DEFAULT ''" % STR_TYPES[_c])
+        elif _c in STR_COLSET:
             _defs.append("  `" + _c + "` VARCHAR(64) NOT NULL DEFAULT ''")
         else:
             _defs.append("  `" + _c + "` BIGINT NOT NULL DEFAULT 0")
