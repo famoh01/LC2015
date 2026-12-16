@@ -76,7 +76,7 @@ def gs_body(subno: int, port: int) -> str:
         "Number=0\n"
         "\n"
         "[Zones]\n"
-        "Count=6\n"
+        "Count=7\n"
         "\n"
         "[Zone_0]\n"
         "No=1\n"
@@ -104,6 +104,10 @@ def gs_body(subno: int, port: int) -> str:
         "\n"
         "[Zone_5]\n"
         "No=25\n"
+        "Remote=FALSE\n"
+        "\n"
+        "[Zone_6]\n"
+        "No=0\n"
         "Remote=FALSE\n"
         "\n"
         "[GMTOOL]\n"
@@ -216,7 +220,7 @@ def main():
         gs_data = os.path.join(root, gs_name, "data")
         os.makedirs(gs_data, exist_ok=True)
         # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=100 -> 20000)
-        for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height", "z38.attr", "z38.height", "z25.attr", "z25.height"):
+        for zf in ("z0.attr", "z0.height", "z4.attr", "z4.height", "z7.attr", "z7.height", "z38.attr", "z38.height", "z25.attr", "z25.height"):
             with open(os.path.join(gs_data, zf), "wb") as fh:
                 fh.write(b"\x00" * 20000)
         with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
