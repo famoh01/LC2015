@@ -13,16 +13,16 @@ overlay cp rc=0 -> /opt/lc/cl/FamHawaii_Complete_TH2018/client_game
 CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game
 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe
 total 504
-drwxr-xr-x+ 10 runner runner   4096 Dec 16 20:30 .
-drwxr-xr-x+  7 runner runner   4096 Dec 16 20:32 ..
+drwxr-xr-x+ 10 runner runner   4096 Dec 16 20:39 .
+drwxr-xr-x+  7 runner runner   4096 Dec 16 20:41 ..
 drwxr-xr-x+  2 runner runner   4096 Dec 10 19:29 AppHelp
-drwxr-xr-x+  2 runner runner   4096 Dec 16 20:30 Bin
+drwxr-xr-x+  2 runner runner   4096 Dec 16 20:39 Bin
 drwxr-xr-x+  2 runner runner  12288 Dec  9 19:50 Classes
-drwxr-xr-x+ 17 runner runner   4096 Dec 16 20:30 Data
--rw-r--r--+  1 runner runner   7251 Dec 16 20:30 FamHawaii_SetIP.bat
+drwxr-xr-x+ 17 runner runner   4096 Dec 16 20:39 Data
+-rw-r--r--+  1 runner runner   7251 Dec 16 20:39 FamHawaii_SetIP.bat
 drwxr-xr-x+  2 runner runner   4096 Dec  9 21:00 Fonts
 -rw-r--r--+  1 runner runner  17542 Aug 13  2018 LC.ico
-drwxr-xr-x+  5 runner runner   4096 Dec 16 20:30 Local
+drwxr-xr-x+  5 runner runner   4096 Dec 16 20:39 Local
 -rw-r--r--+  1 runner runner      2 Apr 18  2018 ModEXT.txt
 -rw-r--r--+  1 runner runner    940 Dec 10 23:13 README_แก้แครช.txt
 -rw-r--r--+  1 runner runner     98 Dec 10 19:29 Set-ServerIP.bat
@@ -31,15 +31,15 @@ drwxr-xr-x+  2 runner runner   4096 Dec  9 19:50 Shaders
 -rw-r--r--+  1 runner runner     63 Dec 10 19:29 Start-Game.bat
 drwxr-xr-x+  2 runner runner   4096 Dec  9 21:00 addons
 -rw-r--r--+  1 runner runner     59 Sep 26  2018 lccnct.dta
--rw-r--r--+  1 runner runner  49152 Dec 16 20:30 lua5.1.dll
--rw-r--r--+  1 runner runner 346624 Dec 16 20:30 lua51j.dll
--rw-r--r--+  1 runner runner     50 Dec 16 20:30 sl.dta
+-rw-r--r--+  1 runner runner  49152 Dec 16 20:39 lua5.1.dll
+-rw-r--r--+  1 runner runner 346624 Dec 16 20:39 lua51j.dll
+-rw-r--r--+  1 runner runner     50 Dec 16 20:39 sl.dta
 -rw-r--r--+  1 runner runner     49 Aug 31  2018 update.txt
 -rw-r--r--+  1 runner runner      4 Oct 10  2018 vtm.brn
--rw-r--r--+  1 runner runner   3982 Dec 16 20:30 อ่านก่อน.txt
+-rw-r--r--+  1 runner runner   3982 Dec 16 20:39 อ่านก่อน.txt
 total 18480
-drwxr-xr-x+  2 runner runner    4096 Dec 16 20:30 .
-drwxr-xr-x+ 10 runner runner    4096 Dec 16 20:30 ..
+drwxr-xr-x+  2 runner runner    4096 Dec 16 20:39 .
+drwxr-xr-x+ 10 runner runner    4096 Dec 16 20:39 ..
 -rw-r--r--+  1 runner runner 2109336 Dec 10 19:29 D3DCompiler_43.dll
 -rw-r--r--+  1 runner runner 2001304 Dec 10 19:29 D3DX9_43.dll
 -rw-r--r--+  1 runner runner 9534464 Dec 10 19:29 Engine.dll
@@ -53,7 +53,7 @@ drwxr-xr-x+ 10 runner runner    4096 Dec 16 20:30 ..
 -rw-r--r--+  1 runner runner  655360 Dec 10 19:29 libvorbis.dll
 -rw-r--r--+  1 runner runner   32768 Dec 10 19:29 libvorbisfile.dll
 -rw-r--r--+  1 runner runner   19968 Dec 10 19:29 ogg.dll
--rw-r--r--+  1 runner runner      50 Dec 16 20:30 sl.dta
+-rw-r--r--+  1 runner runner      50 Dec 16 20:39 sl.dta
 -rw-r--r--+  1 runner runner  661504 Dec 10 19:29 vorbis.dll
 -rw-r--r--+  1 runner runner   33280 Dec 10 19:29 vorbisfile.dll
 NKSP_OK

@@ -1,2 +1,2 @@
-LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9831,fd=5))     
-LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9849,fd=22))     
+LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9694,fd=22))     
+LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9680,fd=5))     

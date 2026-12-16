@@ -1,2 +1,2 @@
-runner     10081  334  5.1 3483792 835236 ?      Rsl  20:33  13:16 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe fkzktlfgod!
-runner     10086  0.9  0.0   8524  7112 ?        Ss   20:33   0:02 /usr/lib/wine/wineserver32 -p0
+runner      9924  339  5.0 3483548 833612 ?      Rsl  20:42  13:31 /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe fkzktlfgod!
+runner      9929  0.5  0.0   8524  7148 ?        Ss   20:42   0:01 /usr/lib/wine/wineserver32 -p0
