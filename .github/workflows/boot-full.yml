@@ -316,12 +316,17 @@ jobs:
           PYEOF
 
           echo "== gs backtrace resolve =="
+          echo "gslog_lines=$(wc -l < GameServer/out.log 2>/dev/null)"
           grep -h 'THROW backtrace' */out.log 2>/dev/null | head -3 | tee /tmp/gsbt_mark.txt
-          grep -oE 'GameServer_d\(\+0x[0-9a-f]+\)' GameServer/out.log 2>/dev/null | sort -u | sed -E 's/.*\+0x([0-9a-f]+)\).*/\1/' | while read off; do
-            echo -n "0x$off "
-            addr2line -f -C -e /tmp/boot/GameServer_d 0x$off 2>/dev/null | tr '\n' ' '
-            echo
-          done | tee /tmp/gsbt.txt
+          grep -o 'GameServer_d(+0x[0-9a-f]*' GameServer/out.log 2>/dev/null | sed 's/.*+0x//' | sort -u | tee /tmp/gsbt_offs.txt
+          : > /tmp/gsbt.txt
+          while read off; do
+            [ -z "$off" ] && continue
+            printf '0x%s ' "$off" >> /tmp/gsbt.txt
+            addr2line -f -C -e /tmp/boot/GameServer_d "0x$off" 2>/dev/null | tr '\n' ' ' >> /tmp/gsbt.txt
+            echo >> /tmp/gsbt.txt
+          done < /tmp/gsbt_offs.txt
+          cat /tmp/gsbt.txt
 
           echo "== query errors =="
           grep -h "query error" */out.log run/*/out.log 2>/dev/null | sort -u | head -30 | tee /tmp/qerrors.txt
@@ -343,7 +348,8 @@ jobs:
             echo '```'
             echo "## GS backtrace"
             echo '```'
-            cat /tmp/gsbt_mark.txt /tmp/gsbt.txt 2>/dev/null
+            echo "gslog_lines=$(wc -l < GameServer/out.log 2>/dev/null)"
+            cat /tmp/gsbt_mark.txt /tmp/gsbt_offs.txt /tmp/gsbt.txt 2>/dev/null
             echo '```'
             echo
             echo "## artifact listing"
