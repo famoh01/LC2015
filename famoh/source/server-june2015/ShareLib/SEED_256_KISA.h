@@ -19,7 +19,7 @@
 
 #ifndef TYPE_DEFINITION
 #define TYPE_DEFINITION
-#if defined(__alpha)
+#if defined(__alpha) || defined(__linux__) || defined(__x86_64__) || defined(__aarch64__)
 typedef unsigned int        DWORD;
 typedef unsigned short      WORD;
 #else
