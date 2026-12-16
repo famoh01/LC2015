@@ -297,13 +297,19 @@ jobs:
           cd "$CG/Bin"
           for attempt in 1 2 3; do
             setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
-            sleep 35
+            up=0
+            for i in $(seq 1 14); do
+              sleep 5
+              xdotool key Return 2>/dev/null
+              xdotool mousemove 640 550 click 1 2>/dev/null
+              if xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1; then up=1; break; fi
+              if ! pgrep -f Nksp.exe >/dev/null 2>&1; then echo "client process died (attempt $attempt)"; break; fi
+            done
             shot 01_launch_$attempt
-            if xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1; then echo "client window up (attempt $attempt)"; break; fi
+            if [ "$up" = "1" ]; then echo "client window up (attempt $attempt)"; break; fi
             echo "client window ไม่ขึ้น (attempt $attempt) -> ฆ่าแล้วเปิดใหม่"
             pkill -f Nksp.exe 2>/dev/null; wineserver -k 2>/dev/null; sleep 5
           done
-          for i in 1 2 3; do xdotool key Return; sleep 3; done
           sleep 3
           shot 02_after_dialog
           winlist | tee /tmp/windows.txt
@@ -358,9 +364,13 @@ jobs:
             echo "no client window at 9b -> relaunch + login again"
             cd "$CG/Bin"
             setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client2.log 2>&1 < /dev/null &
-            sleep 40
+            for i in $(seq 1 12); do
+              sleep 5
+              xdotool key Return 2>/dev/null
+              xdotool mousemove 640 550 click 1 2>/dev/null
+              xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1 && break
+            done
             shot D0_relaunch
-            for i in 1 2 3; do xdotool key Return; sleep 3; done
             sleep 5
             W2=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
             xdotool windowactivate "$W2" 2>/dev/null; xdotool windowfocus "$W2" 2>/dev/null; sleep 1
