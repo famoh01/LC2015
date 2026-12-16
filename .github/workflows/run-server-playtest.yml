@@ -54,15 +54,17 @@ jobs:
           cd /tmp
           { pip3 install --break-system-packages -q gdown 2>&1 | tail -2; gdown --version 2>&1; } > /tmp/step2.txt 2>&1
           cat /tmp/step2.txt
-          for i in 1 2 3; do
-            rm -f A.zip
-            gdown --output A.zip "https://drive.google.com/uc?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT" 2>&1 | tail -2
-            if [ ! -f A.zip ]; then curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT&export=download&confirm=t"; fi
-            MD5=$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)
-            echo "A.zip try$i size=$(stat -c%s A.zip 2>/dev/null) md5=$MD5" | tee -a /tmp/step2.txt
-            if [ "$MD5" != "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then head -c 600 A.zip >> /tmp/step2.txt 2>/dev/null; echo >> /tmp/step2.txt; fi
-            [ "$MD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ] && break
-            echo "A.zip md5 ไม่ตรง -> โหลดใหม่"; sleep 5
+          for ID in 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT; do
+            for i in 1 2; do
+              rm -f A.zip
+              gdown --output A.zip "https://drive.google.com/uc?id=$ID" 2>&1 | tail -2
+              if [ ! -f A.zip ]; then curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"; fi
+              MD5=$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)
+              echo "A.zip id=$ID try$i size=$(stat -c%s A.zip 2>/dev/null) md5=$MD5" | tee -a /tmp/step2.txt
+              if [ "$MD5" != "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then head -c 600 A.zip >> /tmp/step2.txt 2>/dev/null; echo >> /tmp/step2.txt; fi
+              [ "$MD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ] && break 2
+              sleep 5
+            done
           done
           unzip -q -o A.zip 'LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip' 'cl/FamHawaii_TH2018_ClientFix.zip' -d /opt/az
           { test -f /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip && echo OVERLAY_ZIP_OK || echo OVERLAY_ZIP_MISSING; unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip 2>&1 | head -30; } >> /tmp/step2.txt 2>&1
@@ -96,12 +98,12 @@ jobs:
             cd /opt/lc/cl && unzip -q -o /tmp/C.zip && SRC_OK=1; echo "DATA_SRC=C.zip" | tee -a /tmp/step3.txt
           else
             echo "C.zip ไม่สมบูรณ์ -> ลอง Drive 4_ PLAYABLE" | tee -a /tmp/step3.txt
-            for i in 1 2; do
+            for ID in 18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT 1O-8f9nxsFSYHYNf97Su6H9x0w5-c5zfB; do
               rm -f /tmp/P.zip
-              gdown --output /tmp/P.zip "https://drive.google.com/uc?id=18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT" 2>&1 | tail -2
-              if [ ! -f /tmp/P.zip ]; then curl -fsSL --retry 3 -o /tmp/P.zip "https://drive.usercontent.google.com/download?id=18wRzY4MEXnyFugkhGt7k5A2rWE4TTfZT&export=download&confirm=t"; fi
+              gdown --output /tmp/P.zip "https://drive.google.com/uc?id=$ID" 2>&1 | tail -2
+              if [ ! -f /tmp/P.zip ]; then curl -fsSL --retry 3 -o /tmp/P.zip "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"; fi
               SZP=$(stat -c%s /tmp/P.zip 2>/dev/null || echo 0)
-              echo "P.zip(4_PLAYABLE) try$i size=$SZP (expected 2206435556)" | tee -a /tmp/step3.txt
+              echo "P.zip(4_PLAYABLE) id=$ID size=$SZP (expected 2206435556)" | tee -a /tmp/step3.txt
               [ "$SZP" = "2206435556" ] && break
               head -c 600 /tmp/P.zip >> /tmp/step3.txt 2>/dev/null; echo >> /tmp/step3.txt; sleep 5
             done
