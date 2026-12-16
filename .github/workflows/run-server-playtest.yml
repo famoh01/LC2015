@@ -48,24 +48,40 @@ jobs:
           exit 0
 
       - name: "2) Arena snapshot zip: PLAYABLE overlay + ClientFix"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           mkdir -p /opt/az
           cd /tmp
           { pip3 install --break-system-packages -q gdown 2>&1 | tail -2; gdown --version 2>&1; } > /tmp/step2.txt 2>&1
           cat /tmp/step2.txt
+          ASRC=""
+          gh release download drive-cache-v1 -R famoh01/LC2015 --pattern 'A.zip' -D /tmp/relcache >> /tmp/step2.txt 2>&1 || true
+          if [ -f /tmp/relcache/A.zip ] && [ "$(md5sum /tmp/relcache/A.zip 2>/dev/null | cut -d' ' -f1)" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then
+            cp /tmp/relcache/A.zip A.zip; ASRC=release; echo "A.zip from release cache" | tee -a /tmp/step2.txt
+          fi
+          if [ -z "$ASRC" ]; then
           for ID in 1aEZQncRm5UIuJcBNYZtOzi6pkOOR9w__ 1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT; do
             for i in 1 2; do
               rm -f A.zip
-              gdown --output A.zip "https://drive.google.com/uc?id=$ID" 2>&1 | tail -2
-              if [ ! -f A.zip ]; then curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"; fi
+              gdown --output A.zip "https://drive.google.com/uc?id=$ID" > /tmp/gd.log 2>&1
               MD5=$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)
+              if [ "$MD5" != "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then
+                curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" 2>/dev/null
+                MD5=$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)
+              fi
               echo "A.zip id=$ID try$i size=$(stat -c%s A.zip 2>/dev/null) md5=$MD5" | tee -a /tmp/step2.txt
               if [ "$MD5" != "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then head -c 600 A.zip >> /tmp/step2.txt 2>/dev/null; echo >> /tmp/step2.txt; fi
               [ "$MD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ] && break 2
               sleep 5
             done
           done
+          fi
+          if [ -f A.zip ] && [ "$ASRC" != "release" ] && [ "$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ]; then
+            gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1 || gh release create drive-cache-v1 -R famoh01/LC2015 --title 'Drive cache mirror (playtest)' --notes 'Mirror of Drive client zips for CI, md5-verified. Delete anytime.' >> /tmp/step2.txt 2>&1
+            gh release upload drive-cache-v1 -R famoh01/LC2015 A.zip --clobber >> /tmp/step2.txt 2>&1 && echo "A_MIRRORED_OK" | tee -a /tmp/step2.txt
+          fi
           unzip -q -o A.zip 'LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip' 'cl/FamHawaii_TH2018_ClientFix.zip' -d /opt/az
           { test -f /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip && echo OVERLAY_ZIP_OK || echo OVERLAY_ZIP_MISSING; unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip 2>&1 | head -30; } >> /tmp/step2.txt 2>&1
           cat /tmp/step2.txt
@@ -79,20 +95,39 @@ jobs:
           exit 0
 
       - name: "3) Client: Drive #1 (client_game) + PLAYABLE overlay + ClientFix + famhawaii-complete overlay"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           mkdir -p /opt/lc/cl /opt/lc/shots
           cd /tmp
-          for i in 1 2 3; do
-            rm -f C.zip
-            gdown --output C.zip "https://drive.google.com/uc?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS" 2>&1 | tail -2
-            if [ ! -f C.zip ]; then curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS&export=download&confirm=t"; fi
-            SZ=$(stat -c%s C.zip 2>/dev/null || echo 0)
-            echo "C.zip try$i size=$SZ (expected 2185504177)" | tee -a /tmp/step3.txt
-            if [ "$SZ" != "2185504177" ]; then head -c 600 C.zip >> /tmp/step3.txt 2>/dev/null; echo >> /tmp/step3.txt; fi
-            [ "$SZ" = "2185504177" ] && break
-            echo "C.zip ขนาดไม่ตรง -> โหลดใหม่"; sleep 5
+          CSRC=""
+          gh release download drive-cache-v1 -R famoh01/LC2015 --pattern 'C.zip.part-*' -D /tmp/relcache >> /tmp/step3.txt 2>&1 || true
+          if ls /tmp/relcache/C.zip.part-* >/dev/null 2>&1; then
+            cat /tmp/relcache/C.zip.part-* > /tmp/C.zip
+            if [ "$(stat -c%s /tmp/C.zip 2>/dev/null)" = "2185504177" ] && [ "$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1)" = "9592ac5ad2a48effdf2cfd7d79c12671" ]; then
+              CSRC=release; echo "C.zip from release cache parts" | tee -a /tmp/step3.txt
+            else
+              echo "release C parts ไม่สมบูรณ์ -> ใช้ Drive" | tee -a /tmp/step3.txt; rm -f /tmp/C.zip
+            fi
+          fi
+          if [ -z "$CSRC" ]; then
+          for ID in 1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS 1hRBRsm6h5zhqT0SmnEXRW3LKSGrwGVAM; do
+            for i in 1 2; do
+              rm -f C.zip
+              gdown --output C.zip "https://drive.google.com/uc?id=$ID" > /tmp/gd.log 2>&1
+              SZ=$(stat -c%s C.zip 2>/dev/null || echo 0)
+              if [ "$SZ" != "2185504177" ]; then
+                curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" 2>/dev/null
+                SZ=$(stat -c%s C.zip 2>/dev/null || echo 0)
+              fi
+              echo "C.zip id=$ID try$i size=$SZ (expected 2185504177)" | tee -a /tmp/step3.txt
+              if [ "$SZ" != "2185504177" ]; then head -c 600 C.zip >> /tmp/step3.txt 2>/dev/null; echo >> /tmp/step3.txt; fi
+              [ "$SZ" = "2185504177" ] && break 2
+              sleep 5
+            done
           done
+          fi
           SRC_OK=0
           if [ -f /tmp/C.zip ] && [ "$(stat -c%s /tmp/C.zip)" = "2185504177" ]; then
             cd /opt/lc/cl && unzip -q -o /tmp/C.zip && SRC_OK=1; echo "DATA_SRC=C.zip" | tee -a /tmp/step3.txt
@@ -118,6 +153,12 @@ jobs:
             gh release download th2018-full-client-server-v1 -R famoh01/LC- --pattern '*.zip' -D /tmp/fcs >> /tmp/step3.txt 2>&1
             { unzip -l /tmp/fcs/*.zip 2>&1 | head -30; } >> /tmp/step3.txt 2>&1
             cd /opt/lc/cl && unzip -q -o /tmp/fcs/*.zip && echo "DATA_SRC=FCS_RELEASE" | tee -a /tmp/step3.txt
+          fi
+          if [ -f /tmp/C.zip ] && [ "$CSRC" != "release" ] && [ "$(md5sum /tmp/C.zip 2>/dev/null | cut -d' ' -f1)" = "9592ac5ad2a48effdf2cfd7d79c12671" ]; then
+            gh release view drive-cache-v1 -R famoh01/LC2015 >/dev/null 2>&1 || gh release create drive-cache-v1 -R famoh01/LC2015 --title 'Drive cache mirror (playtest)' --notes 'Mirror of Drive client zips for CI, md5-verified. Delete anytime.' >> /tmp/step3.txt 2>&1
+            split -b 1090m -d /tmp/C.zip /tmp/C.zip.part-
+            gh release upload drive-cache-v1 -R famoh01/LC2015 /tmp/C.zip.part-* --clobber >> /tmp/step3.txt 2>&1 && echo "C_MIRRORED_OK" | tee -a /tmp/step3.txt
+            rm -f /tmp/C.zip.part-*
           fi
           rm -f /tmp/C.zip
           ls /opt/lc/cl
