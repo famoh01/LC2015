@@ -223,9 +223,49 @@ jobs:
                   print("login %d: ERR %s" % (port, e))
               finally:
                   s.close()
+          def frames_recv(sock, wait=6.0):
+              sock.settimeout(wait)
+              buf = b''
+              out = []
+              try:
+                  while len(buf) < 8192:
+                      try:
+                          chunk = sock.recv(4096)
+                      except socket.timeout:
+                          break
+                      if not chunk:
+                          break
+                      buf += chunk
+                      while len(buf) >= 16:
+                          size = _st.unpack('>I', buf[8:12])[0]
+                          total = 12 + size + 4
+                          if len(buf) < total:
+                              break
+                          cipher = buf[12:12+size]
+                          plain = _seed(cipher, 'd') if len(cipher) >= 16 else cipher
+                          out.append((size, plain))
+                          buf = buf[total:]
+              except Exception as e:
+                  print('frames_recv err: %r' % e)
+              return out
           try:
               login_probe(4001, 9)
-              login_probe(4101, 9)
+              # stage2: GameServer login conversation
+              payload = _st.pack('<BBBBi', 3, 0, 0, 9, 20141219) + b'testuser'.ljust(65, b'\0') + b'testpass'.ljust(33, b'\0')
+              body = _seed(payload, 'e')
+              frame = _st.pack('>HIHI', 0, 1, 0, len(body)) + body + _st.pack('>I', _zl.crc32(body) & 0xffffffff)
+              s2 = socket.socket()
+              try:
+                  s2.connect(('127.0.0.1', 4101))
+                  s2.sendall(frame)
+                  fs = frames_recv(s2, 8.0)
+                  print('gs4101 frames=%d' % len(fs))
+                  for i, (sz, pl) in enumerate(fs[:6]):
+                      print('gs4101 f%d size=%d type=%d hex=%s' % (i, sz, pl[0] if pl else -1, binascii.hexlify(pl[:96]).decode()))
+                  if not fs:
+                      print('gs4101 no frame (auth pending?)')
+              finally:
+                  s2.close()
           except Exception:
               print('LOGIN PROBE FAIL: ' + _tb.format_exc())
           PYEOF
@@ -237,7 +277,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + bg_user login + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + stage2 gs-login + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
