@@ -183,10 +183,10 @@ jobs:
           open('/tmp/seedenc.cpp', 'w').write(_cpp)
           _sp.check_call(['g++', '-O2', '-I', 'famoh/source/server-june2015/ShareLib', '-o', '/tmp/seedenc', '/tmp/seedenc.cpp', 'famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp'])
           print('seedenc compiled')
-          _t = _sp.check_output(['/tmp/seedenc', 'e'], input=('00'*16)+'\n').decode().strip()
+          _t = _sp.check_output(['/tmp/seedenc', 'e'], input=(('00'*16)+'\n').encode()).decode().strip()
           print('seedenc selftest:', _t[:32])
           def _seed(data, mode):
-              return bytes.fromhex(_sp.check_output(['/tmp/seedenc', mode], input=data.hex()+'\n').decode().strip())
+              return bytes.fromhex(_sp.check_output(['/tmp/seedenc', mode], input=(data.hex()+'\n').encode()).decode().strip())
           def login_probe(port, nation):
               payload = _st.pack('<BBBBi', 3, 0, 0, nation, 20141219) + b'testuser'.ljust(65, b'\0') + b'testpass'.ljust(33, b'\0')
               body = _seed(payload, 'e')
@@ -226,7 +226,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seedenc-python + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seedenc-bytes + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
