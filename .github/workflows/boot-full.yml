@@ -266,7 +266,7 @@ jobs:
                       print('gs4101 no frame (auth pending?)')
                   else:
                       # stage3: create Knight character  mode=0 MSG_MENU_NEW, job=1 JOB_KNIGHT
-                      _seq = [0]
+                      _seq = [1]
                       def send_pkt(sock, b):
                           body = _seed(b, 'e')
                           _seq[0] += 1
@@ -307,7 +307,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seq-fix knight + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seq2 knight + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
