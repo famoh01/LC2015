@@ -315,6 +315,14 @@ jobs:
               print('LOGIN PROBE FAIL: ' + _tb.format_exc())
           PYEOF
 
+          echo "== gs backtrace resolve =="
+          grep -h 'THROW backtrace' */out.log 2>/dev/null | head -3 | tee /tmp/gsbt_mark.txt
+          grep -oE 'GameServer_d\(\+0x[0-9a-f]+\)' GameServer/out.log 2>/dev/null | sort -u | sed -E 's/.*\+0x([0-9a-f]+)\).*/\1/' | while read off; do
+            echo -n "0x$off "
+            addr2line -f -C -e /tmp/boot/GameServer_d 0x$off 2>/dev/null | tr '\n' ' '
+            echo
+          done | tee /tmp/gsbt.txt
+
           echo "== query errors =="
           grep -h "query error" */out.log run/*/out.log 2>/dev/null | sort -u | head -30 | tee /tmp/qerrors.txt
 
@@ -322,7 +330,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + throwhook bt + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + gsbt addr2line + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
@@ -332,6 +340,10 @@ jobs:
             echo "## Port probes"
             echo '```'
             cat /tmp/probe.txt
+            echo '```'
+            echo "## GS backtrace"
+            echo '```'
+            cat /tmp/gsbt_mark.txt /tmp/gsbt.txt 2>/dev/null
             echo '```'
             echo
             echo "## artifact listing"
