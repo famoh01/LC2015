@@ -1,7 +1,10 @@
-name: probe-drive
+name: probe-drive  # cheap Drive quota probe
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/probe-drive.yml" 
 
 jobs:
   probe:
