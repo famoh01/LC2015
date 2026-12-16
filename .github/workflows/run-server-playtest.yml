@@ -1,0 +1,369 @@
+name: run-server-playtest
+
+# รันเซิร์ฟเวอร์ TH2018 + ไคลเอนต์ (Wine) บน GitHub runner แล้วแคปหน้าจอเป็นหลักฐาน
+# พัฒนาจากสูตร restore-play ที่พิสูจน์แล้วใน famoh01/LC- (branch arena/1f7b8050-lc)
+# เพิ่มขั้นสร้างตัวละคร + เข้าเกมจริงหลังหน้าล็อกอิน
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/955c34ae-lc2015']
+    paths: ['.github/workflows/run-server-playtest.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/955c34ae-lc2015
+
+      - name: "0) disk and memory"
+        run: |
+          df -h / | cat
+          free -m
+          nproc
+          mkdir -p /opt/lc
+          exit 0
+
+      - name: "1) Install packages (MariaDB + Wine + Xvfb)"
+        run: |
+          set +e
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            mariadb-server xvfb xdotool imagemagick unzip zip xz-utils \
+            wine wine32:i386 libgl1-mesa-dri:i386 libgl1:i386 mesa-utils > /tmp/apt1.log 2>&1
+          echo "apt1 rc=$?"; tail -3 /tmp/apt1.log
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            libboost-system1.83.0 libboost-filesystem1.83.0 libboost-thread1.83.0 \
+            libboost-regex1.83.0 libboost-program-options1.83.0 libboost-date-time1.83.0 \
+            liblog4cxx15 libmariadb3 libjsoncpp25 libcurl4t64 libbotan-2-19 > /tmp/apt2.log 2>&1
+          echo "apt2 rc=$?"; tail -3 /tmp/apt2.log
+          wine --version || true
+          exit 0
+
+      - name: "2) Arena snapshot zip: PLAYABLE overlay + ClientFix"
+        run: |
+          set +e
+          mkdir -p /opt/az
+          cd /tmp
+          curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT&export=download&confirm=t"
+          echo "A.zip=$(stat -c%s A.zip) md5=$(md5sum A.zip | cut -d' ' -f1) (expected md5 f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+          unzip -q -o A.zip 'LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip' 'cl/FamHawaii_TH2018_ClientFix.zip' -d /opt/az
+          unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | head -25
+          rm -f A.zip
+          exit 0
+
+      - name: "3) Client: Drive #1 (client_game) + PLAYABLE overlay + ClientFix + famhawaii-complete overlay"
+        run: |
+          set +e
+          mkdir -p /opt/lc/cl /opt/lc/shots
+          cd /tmp
+          curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS&export=download&confirm=t"
+          echo "C.zip=$(stat -c%s C.zip)"
+          cd /opt/lc/cl && unzip -q -o /tmp/C.zip && rm -f /tmp/C.zip
+          ls /opt/lc/cl
+          cd /opt/lc/cl
+          unzip -q -o /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip
+          CG=$(dirname "$(find /opt/lc/cl -name Nksp.exe -printf '%h\n' 2>/dev/null | head -1)")
+          if [ -z "$CG" ] || [ "$CG" = "." ]; then CG=$(dirname "$(find /opt/lc/cl -type d -name Bin -printf '%h\n' 2>/dev/null | head -1)"); fi
+          if [ -z "$CG" ] || [ "$CG" = "." ]; then CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game; fi
+          echo "$CG" > /opt/lc/cg.txt; echo "CG=$CG"
+          for cand in /opt/lc/cl/client_game /opt/lc/cl; do
+            if [ -d "$cand/Bin" ]; then mkdir -p "$CG/Bin"; cp -a "$cand/Bin/." "$CG/Bin/"; fi
+            if [ -d "$cand/Data" ]; then mkdir -p "$CG/Data"; cp -a "$cand/Data/." "$CG/Data/"; fi
+            if [ -d "$cand/Local" ]; then mkdir -p "$CG/Local"; cp -a "$cand/Local/." "$CG/Local/"; fi
+            if [ -f "$cand/sl.dta" ]; then cp -a "$cand/sl.dta" "$CG/sl.dta"; fi
+          done
+          cd "$CG"
+          unzip -q -o /opt/az/cl/FamHawaii_TH2018_ClientFix.zip
+          if [ -d "$CG/Data/etc" ]; then mv -f "$CG/Data/etc/GfxAPI.txt" "$CG/Data/Etc/" 2>/dev/null; rmdir "$CG/Data/etc" 2>/dev/null; fi
+          rm -f "$CG/Data/option_th.lod" "$CG/Data/rareoption_th.lod"
+          # ทับด้วยชุดสมบูรณ์จาก repo นี้ (client_overlay_fixed) ยกเว้น ps.dat: คงตัว ClientFix (INDEX3) ตามสูตรที่พิสูจน์แล้ว
+          if [ -d "$GITHUB_WORKSPACE/famhawaii-complete/client_overlay_fixed" ]; then
+            cp -a "$GITHUB_WORKSPACE/famhawaii-complete/client_overlay_fixed/." "$CG/"
+            mkdir -p "$CG/Data/Etc"
+            unzip -p -o /opt/az/cl/FamHawaii_TH2018_ClientFix.zip 'Data/Etc/ps.dat' > "$CG/Data/Etc/ps.dat" 2>/dev/null || true
+            echo "applied famhawaii-complete/client_overlay_fixed (ps.dat kept from ClientFix)"
+          fi
+          ls -la "$CG/Bin" | head -25
+          ls -la "$CG/Data" | head -20
+          exit 0
+
+      - name: "4) Server: GitHub Release th2018-server-playable-v1 ของ famoh01/LC-"
+        run: |
+          set +e
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq unixodbc > /tmp/apt4.log 2>&1
+          echo "apt4 rc=$?"; tail -2 /tmp/apt4.log
+          mkdir -p /opt/lc/srv/release && cd /opt/lc/srv/release
+          GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh release download th2018-server-playable-v1 -R famoh01/LC- -p '*.zip' --clobber 2>/tmp/ghdl.log || true
+          echo "gh rc=$?"; tail -2 /tmp/ghdl.log
+          if [ ! -s LastChaos_TH2018_SERVER_Playable_Linux_x64.zip ]; then
+            echo "gh download ไม่สำเร็จ -> ใช้ GitHub API ตรง (public repo)"
+            ASSET_ID=$(curl -s "https://api.github.com/repos/famoh01/LC-/releases/tags/th2018-server-playable-v1" | python3 -c "import sys,json; d=json.load(sys.stdin); print([a['id'] for a in d['assets'] if a['name'].endswith('.zip')][0])")
+            echo "asset id=$ASSET_ID"
+            curl -fsSL --retry 3 -H "Accept: application/octet-stream" "https://api.github.com/repos/famoh01/LC-/releases/assets/$ASSET_ID" -o LastChaos_TH2018_SERVER_Playable_Linux_x64.zip
+          fi
+          ls -la
+          echo "size=$(stat -c%s LastChaos_TH2018_SERVER_Playable_Linux_x64.zip) (expected 104787499)"
+          unzip -q -o *.zip -d pkg && chmod -R +x pkg
+          P=$(dirname "$(find pkg -maxdepth 3 -name start_all.sh | head -1)")
+          P=$(cd "$P" && pwd -P)
+          echo "P=$P" | tee /opt/lc/srv/p.txt
+          find "$P" -maxdepth 2 | sort | head -40
+          for b in Login/LoginServer Gameserver/GameServer Connector/Connector Messenger/Messenger Helper/Helper SubHelper/SubHelper; do
+            echo "ldd $b missing: $(ldd "$P/ServerRelease/$b" 2>/dev/null | grep -c 'not found')"
+          done
+          exit 0
+
+      - name: "5) MariaDB init + import dumps + test account"
+        run: |
+          set +e
+          sudo systemctl stop mariadb 2>/dev/null
+          sudo service mariadb stop 2>/dev/null
+          sudo pkill -f mariadbd 2>/dev/null
+          sleep 3
+          sudo mkdir -p /etc/apparmor.d/disable
+          sudo ln -sf /etc/apparmor.d/usr.sbin.mariadbd /etc/apparmor.d/disable/ 2>/dev/null
+          sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.mariadbd 2>/dev/null
+          printf '[mysqld]\nlower_case_table_names=1\n' | sudo tee /etc/mysql/mariadb.conf.d/99-lc.cnf >/dev/null
+          sudo find /var/lib/mysql -mindepth 1 -delete 2>/dev/null
+          sudo mkdir -p /var/lib/mysql /run/mysqld
+          sudo chown -R mysql:mysql /var/lib/mysql /run/mysqld
+          sudo mariadb-install-db --user=mysql --datadir=/var/lib/mysql --auth-root-authentication-method=normal > /tmp/installdb.log 2>&1
+          echo "installdb rc=$?"
+          sudo service mariadb start 2>/dev/null
+          sudo systemctl start mariadb 2>/dev/null
+          for i in $(seq 1 45); do sudo mysqladmin ping >/dev/null 2>&1 && break; sleep 2; done
+          sudo mysqladmin ping
+          P=$(sed 's/^P=//' /opt/lc/srv/p.txt); echo "P=$P"
+          cd "$P/db" && ls -la
+          sudo mysql <<'SQL'
+          DROP DATABASE IF EXISTS lc_auth; CREATE DATABASE lc_auth DEFAULT CHARACTER SET utf8;
+          DROP DATABASE IF EXISTS lc_data; CREATE DATABASE lc_data DEFAULT CHARACTER SET utf8;
+          DROP DATABASE IF EXISTS lc_db;   CREATE DATABASE lc_db   DEFAULT CHARACTER SET utf8;
+          CREATE USER IF NOT EXISTS 'lc'@'localhost' IDENTIFIED BY 'lc1234';
+          CREATE USER IF NOT EXISTS 'lc'@'127.0.0.1' IDENTIFIED BY 'lc1234';
+          GRANT ALL PRIVILEGES ON lc_auth.* TO 'lc'@'localhost';
+          GRANT ALL PRIVILEGES ON lc_data.* TO 'lc'@'localhost';
+          GRANT ALL PRIVILEGES ON lc_db.*   TO 'lc'@'localhost';
+          GRANT ALL PRIVILEGES ON lc_auth.* TO 'lc'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON lc_data.* TO 'lc'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON lc_db.*   TO 'lc'@'127.0.0.1';
+          FLUSH PRIVILEGES;
+          SQL
+          sudo mysql --default-character-set=utf8mb4 lc_auth < newproject_db_auth.sql > /tmp/import.log 2>&1; echo "auth rc=$?"
+          sudo mysql --default-character-set=utf8mb4 lc_db < newproject_db.sql >> /tmp/import.log 2>&1; echo "db rc=$?"
+          sudo mysql --default-character-set=utf8mb4 lc_db < newproject_db-t_lcball.sql >> /tmp/import.log 2>&1; echo "lcball rc=$?"
+          [ -f 01_data.sql ] || xz -dk 01_data.sql.xz
+          sudo mysql --default-character-set=utf8mb4 lc_data < 01_data.sql >> /tmp/import.log 2>&1; echo "data rc=$?"
+          tail -6 /tmp/import.log
+          sudo mysql -e "INSERT INTO bg_user (user_id,passwd,active_time,create_date) VALUES ('test','1234',NOW(),NOW()) ON DUPLICATE KEY UPDATE passwd='1234';" lc_auth
+          for db in lc_auth lc_data lc_db; do echo "$db tables: $(sudo mysql -N -e 'show tables' $db | wc -l)"; done
+          exit 0
+
+      - name: "6) bg_user columns (a_*) + case views + start_all"
+        run: |
+          set +e
+          P=$(sed 's/^P=//' /opt/lc/srv/p.txt); echo "P=$P"
+          sudo mysql lc_auth -e "ALTER TABLE bg_user ADD COLUMN a_index INT NULL, ADD COLUMN a_idname VARCHAR(64) NULL, ADD COLUMN a_passwd VARCHAR(64) NULL, ADD COLUMN a_gametype VARCHAR(8) NULL, ADD COLUMN a_specialsw INT DEFAULT 0, ADD COLUMN a_special INT DEFAULT 0, ADD COLUMN a_stash_password VARCHAR(64) NULL, ADD COLUMN a_cid VARCHAR(13) NULL;"
+          sudo mysql lc_auth -e "UPDATE bg_user SET a_idname=user_id, a_passwd=passwd, a_gametype='LC', a_index=user_code, a_specialsw=0, a_special=0, a_stash_password='0000000', a_cid='0000000' WHERE a_idname IS NULL OR a_idname='';"
+          sudo mysql lc_auth -e "UPDATE bg_user SET a_gametype='LC', a_stash_password='0000000', a_cid='0000000' WHERE a_idname='test';"
+          sudo mysql -N -e "select a_index,a_idname,a_passwd,a_gametype from bg_user where a_idname='test'" lc_auth
+          strings -n 3 "$P/ServerRelease/Gameserver/GameServer" | grep -E '^t_[A-Za-z0-9_]+$' | sort -u > /tmp/want.txt
+          sudo mysql -N -e "select table_schema, table_name from information_schema.tables where table_schema in ('lc_db','lc_data','lc_auth')" > /tmp/have.txt
+          : > /tmp/alias.sql
+          while read -r w; do
+            lw=$(echo "$w" | tr 'A-Z' 'a-z')
+            [ "$w" = "$lw" ] && continue
+            db=$(awk -v t="$lw" -F'\t' '$2==t{print $1; exit}' /tmp/have.txt)
+            [ -z "$db" ] && continue
+            awk -v t="$w" -F'\t' '$2==t{f=1} END{exit !f}' /tmp/have.txt && continue
+            echo "CREATE OR REPLACE VIEW \`$w\` AS SELECT * FROM \`$lw\`;" >> /tmp/alias.sql
+          done < /tmp/want.txt
+          echo "alias views: $(wc -l < /tmp/alias.sql)"
+          for db in lc_db lc_data lc_auth; do sudo mysql "$db" < /tmp/alias.sql 2>> /tmp/alias.err; done
+          cd "$P/ServerRelease"
+          for d in */; do if [ -f "$d/log.xml" ]; then sudo sed -i 's/DailyRollingFileAppender/FileAppender/g' "$d/log.xml"; fi; done
+          if [ -f Gameserver/log.xml ]; then sudo cp -f Gameserver/log.xml ./log.xml; fi
+          cd "$P"
+          timeout 200 sudo -E bash start_all.sh > /tmp/start.log 2>&1 < /dev/null
+          echo "start_all rc=$?"
+          timeout 60 sudo -E bash check.sh > /tmp/check.log 2>&1 < /dev/null
+          cat /tmp/check.log
+          for i in $(seq 1 30); do
+            if sudo ss -lntn 2>/dev/null | grep -q ':4101'; then echo "4101 up after $((i*10))s"; break; fi
+            sleep 10
+          done | tee -a /tmp/start.log
+          sudo ss -lntp 2>/dev/null | grep -E ':(4001|4101)\b' | tee -a /tmp/start.log
+          tail -25 /tmp/start.log
+          exit 0
+
+      - name: "7) sl.dta -> 127.0.0.1:4001"
+        run: |
+          set +e
+          CG=$(cat /opt/lc/cg.txt); echo "CG=$CG"
+          cat > /opt/lc/make_sl.py <<'EOP'
+          import struct, sys
+          ip, port, out = sys.argv[1], sys.argv[2], sys.argv[3]
+          line = ("FamHawaii " + ip + " " + port + " 1000 0").encode("ascii")
+          o = bytearray()
+          o += b"\x00" * 6
+          o += struct.pack("<i", 0)
+          o += b"\x00"
+          o += struct.pack("<i", 1)
+          o += struct.pack("<i", len(line) + 1)
+          k = 0
+          for ch in line:
+              d = (ch + k) & 0xFF
+              o.append(d)
+              k = d
+          open(out, "wb").write(o)
+          print("wrote", out, len(o), "bytes ->", line.decode())
+          EOP
+          mkdir -p "$CG/Bin"
+          for dst in "$CG/sl.dta" "$CG/Bin/sl.dta"; do
+            python3 /opt/lc/make_sl.py 127.0.0.1 4001 "$dst" | tee -a /tmp/sl.txt
+          done
+          sudo ss -lntp 2>/dev/null | grep -E ':(4001|4101)\b' | tee -a /tmp/sl.txt
+          exit 0
+
+      - name: "8) Wine prefix + VC redist + Xvfb"
+        run: |
+          set +e
+          export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
+          Xvfb :99 -screen 0 1280x1024x24 > /tmp/xvfb.log 2>&1 &
+          sleep 3
+          timeout 180 wineboot -i > /tmp/wineboot.log 2>&1; echo "wineboot rc=$?"
+          curl -fsSL --retry 3 -o /tmp/vc_redist.x86.exe https://aka.ms/vs/17/release/vc_redist.x86.exe
+          timeout 300 wine /tmp/vc_redist.x86.exe /install /quiet /norestart > /tmp/vcredist.log 2>&1; echo "vcredist rc=$?"
+          wineserver -k; sleep 2
+          echo READY
+          exit 0
+
+      - name: "9) Launch client, login test/1234, pick channel, connect"
+        run: |
+          set +e
+          export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
+          CG=$(cat /opt/lc/cg.txt)
+          P=$(sed 's/^P=//' /opt/lc/srv/p.txt)
+          mkdir -p /opt/lc/shots
+          shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
+          winlist() { xdotool search --onlyvisible --name '.*' 2>/dev/null | while read w; do echo "$w | $(xdotool getwindowname "$w" 2>/dev/null)"; done; }
+          cd "$CG/Bin"
+          setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
+          sleep 30
+          shot 01_launch
+          for i in 1 2 3; do xdotool key Return; sleep 3; done
+          sleep 3
+          shot 02_after_dialog
+          winlist | tee /tmp/windows.txt
+          WID=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
+          [ -z "$WID" ] && WID=$(xdotool search --onlyvisible --class Nksp 2>/dev/null | head -1)
+          echo "WID=$WID" | tee -a /tmp/windows.txt
+          sleep 5
+          xdotool windowactivate "$WID" 2>/dev/null; xdotool windowfocus "$WID" 2>/dev/null; sleep 1
+          shot 03_login_screen
+          xdotool mousemove 680 607 click 1; sleep 1
+          xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
+          xdotool type --delay 130 'test'; sleep 1
+          xdotool mousemove 680 654 click 1; sleep 1
+          xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
+          xdotool type --delay 130 '1234'; sleep 1
+          shot 04_typed
+          xdotool mousemove 587 786 click 1; sleep 1
+          xdotool key Return
+          sleep 14
+          shot 05_server_select
+          ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee /tmp/net.txt
+          xdotool mousemove 648 334 click 1; sleep 2
+          xdotool key Return; sleep 2
+          shot 06_server_select_clean
+          xdotool mousemove 640 535 click 1; sleep 1
+          xdotool mousemove 589 745 click 1; sleep 2
+          shot 07_after_connect_click
+          sleep 12
+          shot 08_after_connect_12s
+          ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
+          sleep 15
+          shot 09_after_connect_30s
+          xdotool key Return; sleep 2
+          xdotool mousemove 589 745 click 1; sleep 2
+          sleep 15
+          shot 10_after_connect_retry
+          ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
+          sleep 20
+          shot 11_charcreate_or_select
+          winlist | tee -a /tmp/windows.txt
+          grep -avE 'ALSA|fixme:' /tmp/client.log | tail -n 25 | tee /tmp/client_tail.txt
+          exit 0
+
+      - name: "9b) Create character + enter world"
+        run: |
+          set +e
+          export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
+          shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
+          # ปิด Error dialog (ชื่อสั้นเกินไป) ถ้ามี: ปุ่ม ยืนยัน กลางจอ
+          xdotool mousemove 565 390 click 1; sleep 2
+          xdotool key Return; sleep 2
+          shot 12_before_create
+          # พิมพ์ชื่อตัวละคร HeroTH01 (4-16 ตัว) ในช่องชื่อ (ประมาณกลางล่างของจอ 1280x1024)
+          xdotool mousemove 640 920 click 1; sleep 1
+          xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
+          xdotool type --delay 160 'HeroTH01'; sleep 1
+          shot 13_name_typed
+          # ปุ่ม ยืนยัน สร้างตัวละคร แถวล่างสุด
+          xdotool mousemove 640 975 click 1; sleep 2
+          xdotool key Return; sleep 3
+          shot 14_after_create_click
+          sleep 6
+          shot 15_char_list
+          # เลือกตัวละคร: ดับเบิลคลิกช่องตัวละครกลางจอ แล้วรอกำลังโหลดเข้าเมือง
+          xdotool mousemove 640 620 click --repeat 2 1; sleep 3
+          shot 16_after_char_click
+          sleep 15
+          shot 17_loading_or_world
+          xdotool key Return; sleep 5
+          sleep 20
+          shot 18_world_try1
+          sleep 25
+          shot 19_world_final
+          ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
+          P=$(sed 's/^P=//' /opt/lc/srv/p.txt)
+          sudo tail -n 120 "$P"/ServerRelease/Gameserver/LogFiles/*.log 2>/dev/null | grep -iE 'login|create|char|zone|enter|HeroTH01' | tail -40 > /tmp/gs_create.txt 2>/dev/null
+          sudo tail -n 40 "$P"/ServerRelease/Gameserver/LogFiles/*.log > /tmp/server_gs.txt 2>&1
+          sudo tail -n 60 "$P"/ServerRelease/Login/LogFiles/*.log 2>/dev/null | sed -E "s/a_passwd='[^']*'/a_passwd='***'/g" > /tmp/server_login.txt 2>/dev/null
+          cat /tmp/gs_create.txt
+          exit 0
+
+      - name: "10) Publish evidence (diag/playtest) + artifact"
+        if: always()
+        run: |
+          set +e
+          mkdir -p diag/playtest
+          for f in /opt/lc/shots/*.png; do if [ -f "$f" ]; then convert "$f" -resize 1100x -quality 85 "diag/playtest/$(basename "${f%.png}").jpg"; fi; done
+          cp /tmp/client.log diag/playtest/client.log 2>/dev/null
+          if [ -f diag/playtest/client.log ]; then sed -i -E '/ALSA lib/d;/fixme:/d' diag/playtest/client.log; fi
+          for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
+          sudo ss -lntp 2>/dev/null | grep -E ':(4001|4101|4111|4121|4131)\b' > diag/playtest/ports.txt 2>/dev/null
+          ls -la diag/playtest
+          git config user.email 'ci@users.noreply.github.com'
+          git config user.name 'ci-observer'
+          git add -f diag/playtest
+          git commit -m 'chore(diag): run-server-playtest evidence [skip ci]' || true
+          for i in 1 2 3; do git pull --rebase origin arena/955c34ae-lc2015 >/dev/null 2>&1; git push origin HEAD:arena/955c34ae-lc2015 && break || sleep 5; done
+          exit 0
+
+      - name: "11) Upload screenshots artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playtest-shots
+          path: diag/playtest/
+          if-no-files-found: warn
+          retention-days: 30
