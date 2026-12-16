@@ -76,11 +76,11 @@ jobs:
           echo "== artifact listing =="
           ls -la /tmp/boot | head -40 | tee /tmp/artlist.txt
           echo "== diagnostic: foreground strace Helper (config present) =="
-          ( cd Helper && timeout 8 strace -f -tt -o /tmp/st_diag.txt /tmp/boot/Helper > diag_out.log 2>&1; echo "diag rc=$?" > diag_rc.txt )
+          ( cd Helper && timeout --kill-after=5 8 strace -f -tt -o /tmp/st_diag.txt /tmp/boot/Helper > diag_out.log 2>&1; echo "diag rc=$?" > diag_rc.txt )
           echo "== diagnostic2: strace with LD_LIBRARY_PATH=/tmp/boot =="
-          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot timeout 8 strace -f -tt -o /tmp/st_diag2.txt /tmp/boot/Helper > diag2_out.log 2>&1; echo "diag2 rc=$?" > diag2_rc.txt )
-          ( cd SubHelper && timeout 10 strace -f -tt -o /tmp/st_sub.txt /tmp/boot/SubHelper > diag_out.log 2>&1; echo "sub rc=$?" > diag_rc.txt )
-          ( cd GameServer && timeout 25 gdb -batch -ex "set pagination off" -ex run -ex bt --args /tmp/boot/GameServer_d > diag_out.log 2>&1; echo "gs rc=$?" > diag_rc.txt )
+          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot timeout --kill-after=5 8 strace -f -tt -o /tmp/st_diag2.txt /tmp/boot/Helper > diag2_out.log 2>&1; echo "diag2 rc=$?" > diag2_rc.txt )
+          ( cd SubHelper && timeout --kill-after=5 10 strace -f -tt -o /tmp/st_sub.txt /tmp/boot/SubHelper > diag_out.log 2>&1; echo "sub rc=$?" > diag_rc.txt )
+          ( cd GameServer && timeout --kill-after=5 25 gdb -batch -ex "set pagination off" -ex run -ex bt --args /tmp/boot/GameServer_d > diag_out.log 2>&1; echo "gs rc=$?" > diag_rc.txt )
           cat Helper/diag_rc.txt Helper/diag2_rc.txt SubHelper/diag_rc.txt GameServer/diag_rc.txt
           echo "-- diag_out --"; cat Helper/diag_out.log
           echo "-- diag2_out --"; cat Helper/diag2_out.log
@@ -138,7 +138,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + clean split v2 + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + kill-after + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
