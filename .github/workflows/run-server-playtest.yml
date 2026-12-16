@@ -52,18 +52,19 @@ jobs:
           set +e
           mkdir -p /opt/az
           cd /tmp
-          pip install -q gdown 2>/dev/null || pip3 install -q gdown 2>/dev/null || true
+          { pip3 install --break-system-packages -q gdown 2>&1 | tail -2; gdown --version 2>&1; } > /tmp/step2.txt 2>&1
+          cat /tmp/step2.txt
           for i in 1 2 3; do
             rm -f A.zip
             gdown --output A.zip "https://drive.google.com/uc?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT" 2>&1 | tail -2
             if [ ! -f A.zip ]; then curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT&export=download&confirm=t"; fi
             MD5=$(md5sum A.zip 2>/dev/null | cut -d' ' -f1)
-            echo "A.zip try$i size=$(stat -c%s A.zip 2>/dev/null) md5=$MD5"
+            echo "A.zip try$i size=$(stat -c%s A.zip 2>/dev/null) md5=$MD5" | tee -a /tmp/step2.txt
             [ "$MD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ] && break
             echo "A.zip md5 ไม่ตรง -> โหลดใหม่"; sleep 5
           done
           unzip -q -o A.zip 'LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip' 'cl/FamHawaii_TH2018_ClientFix.zip' -d /opt/az
-          { unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | head -30; unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | grep -c 'Nksp.exe'; } > /tmp/step2.txt 2>&1
+          { test -f /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip && echo OVERLAY_ZIP_OK || echo OVERLAY_ZIP_MISSING; unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip 2>&1 | head -30; } >> /tmp/step2.txt 2>&1
           cat /tmp/step2.txt
           rm -f A.zip
           exit 0
@@ -78,7 +79,7 @@ jobs:
             gdown --output C.zip "https://drive.google.com/uc?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS" 2>&1 | tail -2
             if [ ! -f C.zip ]; then curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS&export=download&confirm=t"; fi
             SZ=$(stat -c%s C.zip 2>/dev/null || echo 0)
-            echo "C.zip try$i size=$SZ (expected 2185504177)"
+            echo "C.zip try$i size=$SZ (expected 2185504177)" | tee -a /tmp/step3.txt
             [ "$SZ" = "2185504177" ] && break
             echo "C.zip ขนาดไม่ตรง -> โหลดใหม่"; sleep 5
           done
@@ -104,6 +105,7 @@ jobs:
           if [ -d "$CG/Data/etc" ]; then mv -f "$CG/Data/etc/GfxAPI.txt" "$CG/Data/Etc/" 2>/dev/null; rmdir "$CG/Data/etc" 2>/dev/null; fi
           rm -f "$CG/Data/option_th.lod" "$CG/Data/rareoption_th.lod"
           # ทับด้วยชุดสมบูรณ์จาก repo นี้ (client_overlay_fixed) ยกเว้น ps.dat: คงตัว ClientFix (INDEX3) ตามสูตรที่พิสูจน์แล้ว
+          mkdir -p "$CG"
           { ls "$GITHUB_WORKSPACE/famhawaii-complete/client_overlay_fixed" 2>&1; cp -a "$GITHUB_WORKSPACE/famhawaii-complete/client_overlay_fixed/." "$CG/" 2>&1; echo "overlay cp rc=$? -> $CG"; } >> /tmp/step3.txt 2>&1
           if [ -d "$GITHUB_WORKSPACE/famhawaii-complete/client_overlay_fixed" ]; then
             mkdir -p "$CG/Data/Etc"
