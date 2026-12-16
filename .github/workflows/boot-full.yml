@@ -117,6 +117,34 @@ jobs:
 
           python3 - <<'PYEOF' | tee /tmp/probe.txt
           import socket, binascii
+          # SEED-256 helper compiled from the server's own source (session crypt key = 00..1f)
+          cat > /tmp/seedenc.cpp <<'SEEDEOF'
+          #include <cstdio>
+          #include <cstring>
+          #include "SEED_256_KISA.h"
+          int main(int argc, char** argv){
+              static DWORD rk[48];
+              BYTE key[32];
+              for (int i = 0; i < 32; ++i) key[i] = (BYTE)i;
+              SeedRoundKey(rk, key);
+              char line[65536];
+              if (!fgets(line, sizeof(line), stdin)) return 1;
+              int len = (int)strlen(line);
+              while (len && (line[len-1]=='\n' || line[len-1]=='\r')) line[--len] = 0;
+              static BYTE buf[65536];
+              int n = len / 2;
+              for (int i = 0; i < n; ++i){ unsigned int v; sscanf(line + i*2, "%2x", &v); buf[i] = (BYTE)v; }
+              int blocks = n / 16;
+              for (int i = 0; i < blocks; ++i){
+                  if (argv[1][0] == 'e') SeedEncrypt(buf + i*16, rk);
+                  else SeedDecrypt(buf + i*16, rk);
+              }
+              for (int i = 0; i < n; ++i) printf("%02x", buf[i]);
+              printf("\n");
+              return 0;
+          }
+          SEEDEOF
+          g++ -O2 -I famoh/source/server-june2015/ShareLib -o /tmp/seedenc /tmp/seedenc.cpp famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp && echo "seedenc compiled"
           ports = [3000, 4001, 4006, 4101, 4113, 4114, 4112, 50401]
           for p in ports:
               s = socket.socket(); s.settimeout(2)
@@ -152,11 +180,14 @@ jobs:
               proto_probe(port, b"\x02\x00\x00\x00\x00\x00", "len2")
               proto_probe(port, b"GET / HTTP/1.0\r\n\r\n", "http")
 
-          # opcode handshake: MSG_LOGIN (type=3) full bnf frame [hdr12][login106][crc32be]
-          import struct as _st, zlib as _zl
+          # opcode handshake: MSG_LOGIN (type=3), session crypt = SEED-256 blocks, crc over ciphertext
+          import struct as _st, zlib as _zl, subprocess as _sp
+          def _seed(data, mode):
+              return bytes.fromhex(_sp.check_output(['/tmp/seedenc', mode], input=data.hex()+'\n').decode().strip())
           def login_probe(port, nation):
               payload = _st.pack('<BBBBi', 3, 0, 0, nation, 20141219) + b'testuser'.ljust(65, b'\0') + b'testpass'.ljust(33, b'\0')
-              frame = _st.pack('>HIHI', 0, 1, 0, len(payload)) + payload + _st.pack('>I', _zl.crc32(payload) & 0xffffffff)
+              body = _seed(payload, 'e')
+              frame = _st.pack('>HIHI', 0, 1, 0, len(body)) + body + _st.pack('>I', _zl.crc32(body) & 0xffffffff)
               s = socket.socket(); s.settimeout(5)
               try:
                   s.connect(('127.0.0.1', port))
@@ -169,7 +200,14 @@ jobs:
                           resp += chunk
                   except socket.timeout:
                       pass
-                  print("login %d: sent=%dB resp=%dB hex=%s" % (port, len(frame), len(resp), binascii.hexlify(resp[:128]).decode()))
+                  if len(resp) >= 16:
+                      size = _st.unpack('>I', resp[8:12])[0]
+                      cipher = resp[12:12+size]
+                      crc_ok = (len(resp) >= 16+size) and (_st.unpack('>I', resp[12+size:16+size])[0] == (_zl.crc32(cipher) & 0xffffffff))
+                      plain = _seed(cipher, 'd') if len(cipher) >= 16 else cipher
+                      print("login %d: size=%d crc_ok=%s body=%s" % (port, size, crc_ok, binascii.hexlify(plain).decode()))
+                  else:
+                      print("login %d: resp=%dB hex=%s" % (port, len(resp), binascii.hexlify(resp).decode()))
               except Exception as e:
                   print("login %d: ERR %s" % (port, e))
               finally:
@@ -185,7 +223,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + opcode login handshake + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seed-crypt login + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
