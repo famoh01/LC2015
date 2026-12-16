@@ -52,10 +52,16 @@ jobs:
           set +e
           mkdir -p /opt/az
           cd /tmp
-          curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT&export=download&confirm=t"
-          echo "A.zip=$(stat -c%s A.zip) md5=$(md5sum A.zip | cut -d' ' -f1) (expected md5 f5e9fce8ad76fb99c6aa7a486ae3fed4)"
+          for i in 1 2 3; do
+            curl -fsSL --retry 3 -o A.zip "https://drive.usercontent.google.com/download?id=1MzQ6wC9UT44T4BcNpTEII7g2cC_ibIiT&export=download&confirm=t"
+            MD5=$(md5sum A.zip | cut -d' ' -f1)
+            echo "A.zip try$i size=$(stat -c%s A.zip) md5=$MD5"
+            [ "$MD5" = "f5e9fce8ad76fb99c6aa7a486ae3fed4" ] && break
+            echo "A.zip md5 ไม่ตรง -> โหลดใหม่"; sleep 5; rm -f A.zip
+          done
           unzip -q -o A.zip 'LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip' 'cl/FamHawaii_TH2018_ClientFix.zip' -d /opt/az
-          unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | head -25
+          { unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | head -30; unzip -l /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip | grep -c 'Nksp.exe'; } > /tmp/step2.txt 2>&1
+          cat /tmp/step2.txt
           rm -f A.zip
           exit 0
 
@@ -64,15 +70,23 @@ jobs:
           set +e
           mkdir -p /opt/lc/cl /opt/lc/shots
           cd /tmp
-          curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS&export=download&confirm=t"
-          echo "C.zip=$(stat -c%s C.zip)"
+          for i in 1 2 3; do
+            curl -fsSL --retry 3 -o C.zip "https://drive.usercontent.google.com/download?id=1LBeuq8ZDy_rZ8ciVnHapAao6gvS_ClNS&export=download&confirm=t"
+            SZ=$(stat -c%s C.zip 2>/dev/null || echo 0)
+            echo "C.zip try$i size=$SZ (expected 2185504177)"
+            [ "$SZ" = "2185504177" ] && break
+            echo "C.zip ขนาดไม่ตรง -> โหลดใหม่"; sleep 5; rm -f C.zip
+          done
           cd /opt/lc/cl && unzip -q -o /tmp/C.zip && rm -f /tmp/C.zip
           ls /opt/lc/cl
           cd /opt/lc/cl
           unzip -q -o /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip
-          CG=$(dirname "$(find /opt/lc/cl -name Nksp.exe -printf '%h\n' 2>/dev/null | head -1)")
-          if [ -z "$CG" ] || [ "$CG" = "." ]; then CG=$(dirname "$(find /opt/lc/cl -type d -name Bin -printf '%h\n' 2>/dev/null | head -1)"); fi
-          if [ -z "$CG" ] || [ "$CG" = "." ]; then CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game; fi
+          CG=""
+          for cand in /opt/lc/cl/FamHawaii_Complete_TH2018/client_game /opt/lc/cl/client_game; do
+            if [ -f "$cand/Bin/Nksp.exe" ]; then CG="$cand"; break; fi
+          done
+          if [ -z "$CG" ]; then CG=$(dirname "$(dirname "$(find /opt/lc/cl -name Nksp.exe -path '*/Bin/*' 2>/dev/null | head -1)")"); fi
+          if [ -z "$CG" ] || [ "$CG" = "." ] || [ "$CG" = "/" ]; then CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game; fi
           echo "$CG" > /opt/lc/cg.txt; echo "CG=$CG"
           for cand in /opt/lc/cl/client_game /opt/lc/cl; do
             if [ -d "$cand/Bin" ]; then mkdir -p "$CG/Bin"; cp -a "$cand/Bin/." "$CG/Bin/"; fi
@@ -91,6 +105,8 @@ jobs:
             unzip -p -o /opt/az/cl/FamHawaii_TH2018_ClientFix.zip 'Data/Etc/ps.dat' > "$CG/Data/Etc/ps.dat" 2>/dev/null || true
             echo "applied famhawaii-complete/client_overlay_fixed (ps.dat kept from ClientFix)"
           fi
+          { echo "CG=$CG"; find /opt/lc/cl -name Nksp.exe 2>/dev/null; ls -la "$CG" 2>&1; ls -la "$CG/Bin" 2>&1 | head -30; if [ -f "$CG/Bin/Nksp.exe" ]; then echo NKSP_OK; else echo NKSP_MISSING; fi; df -h / | cat; } > /tmp/step3.txt 2>&1
+          cat /tmp/step3.txt
           ls -la "$CG/Bin" | head -25
           ls -la "$CG/Data" | head -20
           exit 0
@@ -296,7 +312,7 @@ jobs:
           winlist() { xdotool search --onlyvisible --name '.*' 2>/dev/null | while read w; do echo "$w | $(xdotool getwindowname "$w" 2>/dev/null)"; done; }
           cd "$CG/Bin"
           for attempt in 1 2 3; do
-            setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
+            setsid nohup wine "$(pwd)/Nksp.exe" 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
             up=0
             for i in $(seq 1 14); do
               sleep 5
@@ -363,7 +379,7 @@ jobs:
           if ! xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1; then
             echo "no client window at 9b -> relaunch + login again"
             cd "$CG/Bin"
-            setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client2.log 2>&1 < /dev/null &
+            setsid nohup wine "$(pwd)/Nksp.exe" 'fkzktlfgod!' > /tmp/client2.log 2>&1 < /dev/null &
             for i in $(seq 1 12); do
               sleep 5
               xdotool key Return 2>/dev/null
@@ -428,6 +444,7 @@ jobs:
           set +e
           mkdir -p diag/playtest
           for f in /opt/lc/shots/*.png; do if [ -f "$f" ]; then convert "$f" -resize 1100x -quality 85 "diag/playtest/$(basename "${f%.png}").jpg"; fi; done
+          cp /tmp/step2.txt /tmp/step3.txt diag/playtest/ 2>/dev/null
           cp /tmp/client.log diag/playtest/client.log 2>/dev/null
           if [ -f diag/playtest/client.log ]; then sed -i -E '/ALSA lib/d;/fixme:/d' diag/playtest/client.log; fi
           for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt chars.txt ps.txt errlog.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
