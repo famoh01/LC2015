@@ -68,12 +68,9 @@ jobs:
           echo "gen rc=$?" >> /tmp/gen.log
           cat /tmp/gen.log
 
-      - name: Diagnostics (strace/gdb)
+      - name: Start services and probe
         shell: bash
         run: |
-          set +e
-          export GIT_TERMINAL_PROMPT=0
-          timeout --signal=KILL 120 bash -c '
           set +e
           cd /tmp/boot/run
           echo "== artifact listing =="
@@ -89,15 +86,11 @@ jobs:
           echo "-- diag2_out --"; cat Helper/diag2_out.log
           echo "-- st_diag tail --"; tail -15 /tmp/st_diag.txt
           echo "-- st_diag2 tail --"; tail -15 /tmp/st_diag2.txt
-          '
-          echo "== artifact listing (post-diag) =="
-      - name: Start services and probe
+      - name: Start services
         shell: bash
         run: |
           set +e
           export GIT_TERMINAL_PROMPT=0
-          timeout --signal=KILL 300 bash -c '
-          set +e
           cd /tmp/boot/run
           start() {
             d="$1"; b="$2"
@@ -113,15 +106,11 @@ jobs:
 
           echo "== listening =="
           ss -tlnp | tee /tmp/listen.txt
-          '
-          echo "== probe section done =="
       - name: Probe ports and write report
         shell: bash
         run: |
           set +e
           export GIT_TERMINAL_PROMPT=0
-          timeout --signal=KILL 180 bash -c '
-          set +e
           cd /tmp/boot/run
 
           python3 - <<'PYEOF' | tee /tmp/probe.txt
@@ -149,7 +138,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + split-steps + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + clean split v2 + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
@@ -229,5 +218,3 @@ jobs:
           git commit -m "CI report: full boot run ${GITHUB_RUN_ID}" || true
           git pull --rebase origin "${GITHUB_REF_NAME}" || true
           git push origin "HEAD:${GITHUB_REF_NAME}" || true
-          '
-          echo "== report pushed =="
