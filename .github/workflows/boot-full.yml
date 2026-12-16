@@ -127,6 +127,26 @@ jobs:
                   print(f"port {p}: FAIL {e}")
               finally:
                   s.close()
+
+          def proto_probe(port, payload, label):
+              s = socket.socket(); s.settimeout(3)
+              try:
+                  s.connect(('127.0.0.1', port))
+                  s.sendall(payload)
+                  try:
+                      resp = s.recv(512)
+                  except socket.timeout:
+                      resp = b''
+                  print("proto %d %s: sent=%dB resp=%dB hex=%s" % (port, label, len(payload), len(resp), binascii.hexlify(resp[:128]).decode()))
+              except Exception as e:
+                  print("proto %d %s: ERR %s" % (port, label, e))
+              finally:
+                  s.close()
+
+          for port in (4001, 4101):
+              proto_probe(port, b"\x00\x00\x00\x00", "zeros4")
+              proto_probe(port, b"\x02\x00\x00\x00\x00\x00", "len2")
+              proto_probe(port, b"GET / HTTP/1.0\r\n\r\n", "http")
           PYEOF
 
           echo "== query errors =="
@@ -136,7 +156,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + helper initTime fix + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + protocol probe + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
