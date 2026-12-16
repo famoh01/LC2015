@@ -279,7 +279,7 @@ jobs:
                       char_index = None
                       for i, (sz, pl) in enumerate(fs2[:8]):
                           print('new f%d type=%d sub=%d hex=%s' % (i, pl[0] if pl else -1, pl[1] if len(pl) > 1 else -1, binascii.hexlify(pl[:110]).decode()))
-                          if len(pl) > 5 and pl[0] == 2 and pl[1] == 3:
+                          if len(pl) > 5 and pl[0] == 2 and pl[1] == 2:
                               char_index = _st.unpack('<i', pl[2:6])[0]
                       print('char_index=%r' % char_index)
                       if char_index is not None:
@@ -308,7 +308,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + enable1v2 knight + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + charidx knight + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
