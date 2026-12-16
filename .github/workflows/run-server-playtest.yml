@@ -295,9 +295,14 @@ jobs:
           shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
           winlist() { xdotool search --onlyvisible --name '.*' 2>/dev/null | while read w; do echo "$w | $(xdotool getwindowname "$w" 2>/dev/null)"; done; }
           cd "$CG/Bin"
-          setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
-          sleep 30
-          shot 01_launch
+          for attempt in 1 2 3; do
+            setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client.log 2>&1 < /dev/null &
+            sleep 35
+            shot 01_launch_$attempt
+            if xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1; then echo "client window up (attempt $attempt)"; break; fi
+            echo "client window ไม่ขึ้น (attempt $attempt) -> ฆ่าแล้วเปิดใหม่"
+            pkill -f Nksp.exe 2>/dev/null; wineserver -k 2>/dev/null; sleep 5
+          done
           for i in 1 2 3; do xdotool key Return; sleep 3; done
           sleep 3
           shot 02_after_dialog
@@ -348,6 +353,32 @@ jobs:
           export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
           shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
           slowclick() { xdotool mousemove "$1" "$2"; sleep 0.7; xdotool mousedown 1; sleep 0.35; xdotool mouseup 1; sleep 1.2; }
+          CG=$(cat /opt/lc/cg.txt)
+          if ! xdotool search --onlyvisible --name 'Fam Hawaii' >/dev/null 2>&1; then
+            echo "no client window at 9b -> relaunch + login again"
+            cd "$CG/Bin"
+            setsid nohup wine Nksp.exe 'fkzktlfgod!' > /tmp/client2.log 2>&1 < /dev/null &
+            sleep 40
+            shot D0_relaunch
+            for i in 1 2 3; do xdotool key Return; sleep 3; done
+            sleep 5
+            W2=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
+            xdotool windowactivate "$W2" 2>/dev/null; xdotool windowfocus "$W2" 2>/dev/null; sleep 1
+            xdotool mousemove 680 607 click 1; sleep 1
+            xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
+            xdotool type --delay 130 'test'; sleep 1
+            xdotool mousemove 680 654 click 1; sleep 1
+            xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
+            xdotool type --delay 130 '1234'; sleep 1
+            xdotool mousemove 587 786 click 1; sleep 1
+            xdotool key Return; sleep 14
+            shot D0_relogin_select
+            xdotool mousemove 648 334 click 1; sleep 2
+            xdotool key Return; sleep 2
+            xdotool mousemove 640 535 click 1; sleep 1
+            xdotool mousemove 589 745 click 1; sleep 2
+            sleep 20
+          fi
           WID=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
           xdotool windowactivate "$WID" 2>/dev/null; xdotool windowfocus "$WID" 2>/dev/null; sleep 1
           shot D0_char_select
@@ -369,7 +400,10 @@ jobs:
           sleep 20
           shot D6_final2
           ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
-          sudo mysql lc_db -e "SELECT a_index,a_name,a_user_index,a_job,a_level,a_zone_num,a_x,a_y,a_z FROM t_characters" > /tmp/chars.txt 2>&1 || true
+          ps aux | grep -iE 'Nksp|wineserver' | grep -v grep > /tmp/ps.txt 2>&1 || true
+          tail -30 "$CG/Bin/ErrorLog.txt" > /tmp/errlog.txt 2>/dev/null || true
+          cat /tmp/ps.txt /tmp/errlog.txt
+          sudo mysql lc_db -e "SELECT a_index,a_name,a_user_index,a_job,a_level FROM t_characters" > /tmp/chars.txt 2>&1 || true
           cat /tmp/chars.txt
           P=$(sed 's/^P=//' /opt/lc/srv/p.txt)
           sudo tail -n 400 "$P"/ServerRelease/Gameserver/LogFiles/*.log 2>/dev/null | grep -iE 'HeroTH01|ENTER|ZONE.*MOVE|LOADING' > /tmp/gs_create.txt 2>/dev/null
@@ -386,7 +420,7 @@ jobs:
           for f in /opt/lc/shots/*.png; do if [ -f "$f" ]; then convert "$f" -resize 1100x -quality 85 "diag/playtest/$(basename "${f%.png}").jpg"; fi; done
           cp /tmp/client.log diag/playtest/client.log 2>/dev/null
           if [ -f diag/playtest/client.log ]; then sed -i -E '/ALSA lib/d;/fixme:/d' diag/playtest/client.log; fi
-          for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt chars.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
+          for n in windows.txt net.txt start.log check.log import.log installdb.log wineboot.log vcredist.log xvfb.log sl.txt client_tail.txt server_login.txt server_gs.txt gs_create.txt chars.txt ps.txt errlog.txt alias.err apt1.log apt2.log apt4.log ghdl.log; do if [ -f "/tmp/$n" ]; then cp "/tmp/$n" "diag/playtest/$n"; fi; done
           sudo ss -lntp 2>/dev/null | grep -E ':(4001|4101|4111|4121|4131)\b' > diag/playtest/ports.txt 2>/dev/null
           ls -la diag/playtest
           git config user.email 'ci@users.noreply.github.com'
