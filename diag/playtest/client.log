@@ -1,1 +1,1 @@
-wine: failed to open "/opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe": c0000135
+wine: Read access denied for device L"\\??\\Z:\\", FS volume label and serial are not available.

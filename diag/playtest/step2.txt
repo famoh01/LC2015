@@ -1,6 +1,33 @@
 gdown 6.5.2 at /home/runner/.local/lib/python3.12/site-packages
-A.zip try1 size=2040 md5=ccad820581f419928f36880df1da0aa3
-A.zip try2 size=2040 md5=44a2a7c8f97e31aae198fe71d6ba26bf
-A.zip try3 size=2040 md5=c46fa79dd75409ba6f29ef58b721d8b7
+A.zip try1 size=2040 md5=cddd4075163b4c8ddcac2bcce27927d9
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="WHxCumtt15gMFAjrdv-Mqw">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+A.zip try2 size=2040 md5=c0a80c347717d6f69afb066d4ac0c8c8
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="9KmoPm10n6CZhayO7N32PA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+A.zip try3 size=2040 md5=1f6dd8e0c4813483fd8e026c337b9d07
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="0FOpaAnlnCu9_hqtEd0Ocg">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
 OVERLAY_ZIP_MISSING
 unzip:  cannot find or open /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip, /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.zip or /opt/az/LastChaos_EP4_Workspace/Export/FamHawaii_PLAYABLE_overlay_BinData.zip.ZIP.
+Archive:  /tmp/oc/LastChaos_TH2018_Official_Client_v1.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-11 14:14   LastChaos_TH2018_Official_Client/
+     9501  2026-12-11 14:14   LastChaos_TH2018_Official_Client/install_official_client.ps1
+     1350  2026-12-11 14:14   LastChaos_TH2018_Official_Client/README_อ่านก่อน_TH.md
+        0  2026-12-11 14:14   LastChaos_TH2018_Official_Client/payload/
+       59  2018-09-26 14:40   LastChaos_TH2018_Official_Client/payload/lccnct.dta
+        0  2026-12-11 14:13   LastChaos_TH2018_Official_Client/payload/Bin/
+    91297  2018-06-11 20:53   LastChaos_TH2018_Official_Client/payload/Bin/XMiniDump.dmp
+   277504  2018-08-13 13:32   LastChaos_TH2018_Official_Client/payload/Bin/XPva03.dll
+    28672  2018-08-13 13:31   LastChaos_TH2018_Official_Client/payload/Bin/cwebpage.dll
+    28672  2018-08-13 13:31   LastChaos_TH2018_Official_Client/payload/Bin/vorbisfile.dll
+  2615256  2018-10-08 19:43   LastChaos_TH2018_Official_Client/payload/Bin/EntitiesMP.dll
+    83968  2018-09-13 22:00   LastChaos_TH2018_Official_Client/payload/Bin/Shaders.dll
+    24576  2018-08-13 13:31   LastChaos_TH2018_Official_Client/payload/Bin/ogg.dll
+   730072  2018-09-27 21:11   LastChaos_TH2018_Official_Client/payload/Bin/Nksp.exe
+    94208  2018-08-13 13:31   LastChaos_TH2018_Official_Client/payload/Bin/vorbis.dll
+  5968856  2018-10-08 19:42   LastChaos_TH2018_Official_Client/payload/Bin/Engine.dll
+   175064  2018-10-08 19:43   LastChaos_TH2018_Official_Client/payload/Bin/GameMP.dll
+      333  2026-12-11 14:14   LastChaos_TH2018_Official_Client/ติดตั้งไคลเอนต์.bat
+---------                     -------
+ 10129388                     18 files
+BIN_FALLBACK_OK /opt/az/oc/LastChaos_TH2018_Official_Client/payload/Bin

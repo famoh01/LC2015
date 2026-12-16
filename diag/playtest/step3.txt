@@ -1,6 +1,47 @@
 C.zip try1 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="knHcgTSHq1SRwWqYXi661g">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
 C.zip try2 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="6npqNYQl3xBNw22OYmnGJA">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
 C.zip try3 size=2040 (expected 2185504177)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="dAyatBN3jRSiWAkZm0dM0w">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+C.zip ไม่สมบูรณ์ -> ลอง Drive 4_ PLAYABLE
+P.zip(4_PLAYABLE) try1 size=2040 (expected 2206435556)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="13hPzkUOiqaeQ_9PckrO5Q">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+P.zip(4_PLAYABLE) try2 size=2040 (expected 2206435556)
+<!DOCTYPE html><html><head><title>Google Drive - Quota exceeded</title><meta http-equiv="content-type" content="text/html; charset=utf-8"/><style nonce="hTEWB-LM8EvFhPWYcByC0g">.goog-link-button{position:relative;color:#15c;text-decoration:underline;cursor:pointer}.goog-link-button-disabled{color:#ccc;text-decoration:none;cursor:default}body{color:#222;font:normal 13px/1.4 arial,sans-serif;margin:0}.grecaptcha-badge{visibility:hidden}.uc-main{padding-top:50px;text-align:center}#uc-dl-icon{display:inline-block;margin-top:16px;padding-right:1em;vertical-align:top}#uc-text{display:inline-block;ma
+Drive ไม่สมบูรณ์ทั้งคู่ -> ลอง GitHub th2018-full-client-server-v1
+Archive:  /tmp/fcs/LastChaos_TH2018_FULL_CLIENT_SERVER_Playable.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-10 16:15   LastChaos_TH2018_FULL/
+        0  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/
+     4272  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/start_all.log
+     1707  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/login_probe.json
+    11356  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/server_logs_tail.txt
+     2776  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/headless_client_test.log
+     4742  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/check.log
+     4201  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/COMPATIBILITY_TEST_TH.md
+     2396  2026-12-10 16:15   LastChaos_TH2018_FULL/03_ผลทดสอบ/compatibility_result.json
+     1633  2026-12-10 16:14   LastChaos_TH2018_FULL/client_origin.txt
+     4201  2026-12-10 16:15   LastChaos_TH2018_FULL/0_อ่านก่อน_ผลทดสอบ_TH.md
+     1905  2026-12-10 16:14   LastChaos_TH2018_FULL/install_over_client.ps1
+        0  2026-12-10 16:14   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/
+  2563584  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/EntitiesMP.dll
+  9534464  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Engine.dll
+    19968  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/ogg.dll
+  5024314  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/ItemAll_th.lod
+   251800  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/d3dx11_43.dll
+        0  2026-12-10 16:14   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/
+  2563584  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/EntitiesMP.dll
+  9534464  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/Engine.dll
+    19968  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/ogg.dll
+   251800  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/d3dx11_43.dll
+   474008  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/d3dx10_43.dll
+   661504  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/vorbis.dll
+  2109336  2026-12-10 16:13   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/D3DCompiler_43.dll
+       50  2026-12-10 16:14   LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Bin/sl.dta
+DATA_SRC=FCS_RELEASE
+ClientFix zip ไม่มี -> ใช้ ps.dat จาก overlay/package
 Bin
 Data
 FamHawaii_SetIP.bat
@@ -10,23 +51,37 @@ lua51j.dll
 sl.dta
 อ่านก่อน.txt
 overlay cp rc=0 -> /opt/lc/cl/FamHawaii_Complete_TH2018/client_game
+copied official Bin into CG
 == diag after overlay ==
 CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game
+/opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe
+/opt/lc/cl/LastChaos_TH2018_FULL/01_CLIENT__วางทับบนเกมเดิม_FamHawaii_Complete_TH2018/Nksp.exe
 total 424
-drwxr-xr-x+ 5 runner runner   4096 Dec 16 15:19 .
-drwxrwxrwx+ 3 runner runner   4096 Dec 16 15:21 ..
-drwxr-xr-x+ 2 runner runner   4096 Dec 16 15:19 Bin
-drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:19 Data
--rw-r--r--+ 1 runner runner   7251 Dec 16 15:19 FamHawaii_SetIP.bat
-drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:19 Local
--rw-r--r--+ 1 runner runner  49152 Dec 16 15:19 lua5.1.dll
--rw-r--r--+ 1 runner runner 346624 Dec 16 15:19 lua51j.dll
--rw-r--r--+ 1 runner runner     50 Dec 16 15:19 sl.dta
--rw-r--r--+ 1 runner runner   3982 Dec 16 15:19 อ่านก่อน.txt
-total 12
-drwxr-xr-x+ 2 runner runner 4096 Dec 16 15:19 .
-drwxr-xr-x+ 5 runner runner 4096 Dec 16 15:19 ..
--rw-r--r--+ 1 runner runner   50 Dec 16 15:19 sl.dta
-NKSP_MISSING
+drwxr-xr-x+ 5 runner runner   4096 Dec 16 15:31 .
+drwxrwxrwx+ 3 runner runner   4096 Dec 16 15:33 ..
+drwxr-xr-x+ 2 runner runner   4096 Dec 11 14:13 Bin
+drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:31 Data
+-rw-r--r--+ 1 runner runner   7251 Dec 16 15:31 FamHawaii_SetIP.bat
+drwxr-xr-x+ 3 runner runner   4096 Dec 16 15:31 Local
+-rw-r--r--+ 1 runner runner  49152 Dec 16 15:31 lua5.1.dll
+-rw-r--r--+ 1 runner runner 346624 Dec 16 15:31 lua51j.dll
+-rw-r--r--+ 1 runner runner     50 Dec 16 15:31 sl.dta
+-rw-r--r--+ 1 runner runner   3982 Dec 16 15:31 อ่านก่อน.txt
+total 9908
+drwxr-xr-x+ 2 runner runner    4096 Dec 11 14:13 .
+drwxr-xr-x+ 5 runner runner    4096 Dec 16 15:31 ..
+-rw-r--r--+ 1 runner runner 5968856 Oct  8  2018 Engine.dll
+-rw-r--r--+ 1 runner runner 2615256 Oct  8  2018 EntitiesMP.dll
+-rw-r--r--+ 1 runner runner  175064 Oct  8  2018 GameMP.dll
+-rw-r--r--+ 1 runner runner  730072 Sep 27  2018 Nksp.exe
+-rw-r--r--+ 1 runner runner   83968 Sep 13  2018 Shaders.dll
+-rw-r--r--+ 1 runner runner   91297 Jun 11  2018 XMiniDump.dmp
+-rw-r--r--+ 1 runner runner  277504 Aug 13  2018 XPva03.dll
+-rw-r--r--+ 1 runner runner   28672 Aug 13  2018 cwebpage.dll
+-rw-r--r--+ 1 runner runner   24576 Aug 13  2018 ogg.dll
+-rw-r--r--+ 1 runner runner      50 Dec 16 15:31 sl.dta
+-rw-r--r--+ 1 runner runner   94208 Aug 13  2018 vorbis.dll
+-rw-r--r--+ 1 runner runner   28672 Aug 13  2018 vorbisfile.dll
+NKSP_OK
 Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/cow-root  145G   58G   87G  41% /
+/dev/mapper/cow-root  145G   59G   86G  41% /
