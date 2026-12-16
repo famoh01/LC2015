@@ -409,6 +409,10 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_luckydrawbox` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawNeed` (`a_luckydraw_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_luckydrawResult` (`a_luckydraw_idx`) VALUES (1);",
+    # jewel data t_item subqueries (JewelData.cpp:113/126): need matching type4 rows + OR a_index=5259
+    "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (5259, 4, 16, 1, 0, 1);",
+    "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (9391, 4, 22, 1, 0, 1);",
+    "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (9392, 4, 16, 1, 0, 1);",
     # jewel data: SELECT * FROM t_jewel_data, no data -> false
     "INSERT IGNORE INTO `t_jewel_data` (`a_index`) VALUES (1);",
     # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
