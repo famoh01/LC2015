@@ -24,6 +24,8 @@ P_HELPER = 3000
 P_LOGIN = 4001
 P_CONNECTOR = 4006
 P_GAME_CH1 = 4101
+P_GAME_CH2 = 4113
+P_GAME_CH3 = 4114
 P_MESSENGER = 4112
 P_SUBHELPER = 50401
 P_MESSENGER_GM = 4115
@@ -38,83 +40,14 @@ def db_section(name, dbname):
         f"Password={DB_PASS}\n"
     )
 
-CONFIGS = {
-    "Helper/newStobm.bin": (
+def gs_body(subno: int, port: int) -> str:
+    return (
+
         "[Server]\n"
         "Number=1\n"
+        f"SubNumber={subno}\n"
         f"IP={DB_IP}\n"
-        f"Port={P_HELPER}\n"
-        "\n" + db_section("Char DB", DB_CHAR)
-    ),
-    "Messenger/newStobm.bin": (
-        "[Server]\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_MESSENGER}\n"
-        f"GMPort={P_MESSENGER_GM}\n"
-        f"SubHelperPort={P_MESSENGER_SUB}\n"
-    ),
-    "SubHelper/newStobm.bin": (
-        "[Server]\n"
-        "Number=1\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_SUBHELPER}\n"
-        "\n"
-        "[Messenger Server]\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_MESSENGER_SUB}\n"
-        "\n" + db_section("Char DB", DB_CHAR) + "\n"
-        + db_section("Data DB", DB_DATA)
-    ),
-    "Connector/newStobm.bin": (
-        "[Server]\n"
-        "Number=1\n"
-        "MaxSubServer=1\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_CONNECTOR}\n"
-        "\n" + db_section("User DB", DB_AUTH) + "\n"
-        + db_section("Auth DB", DB_AUTH) + "\n"
-        + db_section("Event DB", DB_AUTH) + "\n"
-        "[Billing Server]\n"
-        f"IP={DB_IP}\n"
-        "Port=1\n"
-    ),
-    "LoginServer/newStobm.bin": (
-        "[Server]\n"
-        "No=1\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_LOGIN}\n"
-        "AllowExternalIP=TRUE\n"
-        "\n"
-        "[GM ID]\n"
-        "egbs=1\n"
-        "\n" + db_section("User DB", DB_CHAR) + "\n"
-        + db_section("Data DB", DB_DATA) + "\n"
-        + db_section("Auth DB", DB_AUTH) + "\n"
-        "[Messenger Server]\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_MESSENGER}\n"
-        "\n"
-        "[Connector Server]\n"
-        "Count=1\n"
-        "\n"
-        "[Connector_0]\n"
-        "Number=1\n"
-        "MaxSubNumber=1\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_CONNECTOR}\n"
-        "\n"
-        "[Block IP]\n"
-        "Number=0\n"
-        "\n"
-        "[Block Band]\n"
-        "Number=0\n"
-    ),
-    "GameServer/data/newStobm.bin": (
-        "[Server]\n"
-        "Number=1\n"
-        "SubNumber=1\n"
-        f"IP={DB_IP}\n"
-        f"Port={P_GAME_CH1}\n"
+        f"Port={port}\n"
         "AllowExternalIP=TRUE\n"
         "\n" + db_section("Char DB", DB_CHAR) + "\n"
         + db_section("Data DB", DB_DATA) + "\n"
@@ -149,7 +82,7 @@ CONFIGS = {
         "No=1\n"
         "Remote=TRUE\n"
         "Remote_IP=127.0.0.1\n"
-        f"Remote_Port={P_GAME_CH1}\n"
+        f"Remote_Port={port}\n"
         "\n"
         "[Zone_1]\n"
         "No=4\n"
@@ -163,7 +96,7 @@ CONFIGS = {
         "No=22\n"
         "Remote=TRUE\n"
         "Remote_IP=127.0.0.1\n"
-        f"Remote_Port={P_GAME_CH1}\n"
+        f"Remote_Port={port}\n"
         "\n"
         "[Zone_4]\n"
         "No=38\n"
@@ -171,7 +104,82 @@ CONFIGS = {
         "\n"
         "[GMTOOL]\n"
         "count=0\n"
+    )
+
+CONFIGS = {
+    "Helper/newStobm.bin": (
+        "[Server]\n"
+        "Number=1\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_HELPER}\n"
+        "\n" + db_section("Char DB", DB_CHAR)
     ),
+    "Messenger/newStobm.bin": (
+        "[Server]\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_MESSENGER}\n"
+        f"GMPort={P_MESSENGER_GM}\n"
+        f"SubHelperPort={P_MESSENGER_SUB}\n"
+    ),
+    "SubHelper/newStobm.bin": (
+        "[Server]\n"
+        "Number=1\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_SUBHELPER}\n"
+        "\n"
+        "[Messenger Server]\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_MESSENGER_SUB}\n"
+        "\n" + db_section("Char DB", DB_CHAR) + "\n"
+        + db_section("Data DB", DB_DATA)
+    ),
+    "Connector/newStobm.bin": (
+        "[Server]\n"
+        "Number=1\n"
+        "MaxSubServer=3\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_CONNECTOR}\n"
+        "\n" + db_section("User DB", DB_AUTH) + "\n"
+        + db_section("Auth DB", DB_AUTH) + "\n"
+        + db_section("Event DB", DB_AUTH) + "\n"
+        "[Billing Server]\n"
+        f"IP={DB_IP}\n"
+        "Port=1\n"
+    ),
+    "LoginServer/newStobm.bin": (
+        "[Server]\n"
+        "No=1\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_LOGIN}\n"
+        "AllowExternalIP=TRUE\n"
+        "\n"
+        "[GM ID]\n"
+        "egbs=1\n"
+        "\n" + db_section("User DB", DB_CHAR) + "\n"
+        + db_section("Data DB", DB_DATA) + "\n"
+        + db_section("Auth DB", DB_AUTH) + "\n"
+        "[Messenger Server]\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_MESSENGER}\n"
+        "\n"
+        "[Connector Server]\n"
+        "Count=1\n"
+        "\n"
+        "[Connector_0]\n"
+        "Number=1\n"
+        "MaxSubNumber=3\n"
+        f"IP={DB_IP}\n"
+        f"Port={P_CONNECTOR}\n"
+        "\n"
+        "[Block IP]\n"
+        "Number=0\n"
+        "\n"
+        "[Block Band]\n"
+        "Number=0\n"
+    ),
+    "GameServer/data/newStobm.bin": gs_body(1, P_GAME_CH1),
+    "GameServer2/data/newStobm.bin": gs_body(2, P_GAME_CH2),
+    "GameServer3/data/newStobm.bin": gs_body(3, P_GAME_CH3),
 }
 
 LOG4CXX = """<?xml version="1.0"?>
@@ -199,17 +207,17 @@ def main():
         with open(path, "w", encoding="utf-8", errors="replace") as f:
             f.write(body)
         print("wrote", path)
-    # GameServer binary data stubs (all-zero counts = valid empty dataset)
-    gs_data = os.path.join(root, "GameServer", "data")
-    os.makedirs(gs_data, exist_ok=True)
-    # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=100 -> 20000)
-    for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height", "z38.attr", "z38.height"):
-        with open(os.path.join(gs_data, zf), "wb") as fh:
-            fh.write(b"\x00" * 20000)
-    os.makedirs(gs_data, exist_ok=True)
-    with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
-        f.write(b"\x00" * 16)  # nOptionCount, nFrontCount, nBackCount, nEffectCount = 0
-    print("wrote", os.path.join(gs_data, "customtitle.bin"))
+    # GameServer binary data stubs for ch1/ch2/ch3 (all-zero counts = valid empty dataset)
+    for gs_name in ("GameServer", "GameServer2", "GameServer3"):
+        gs_data = os.path.join(root, gs_name, "data")
+        os.makedirs(gs_data, exist_ok=True)
+        # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=100 -> 20000)
+        for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height", "z38.attr", "z38.height"):
+            with open(os.path.join(gs_data, zf), "wb") as fh:
+                fh.write(b"\x00" * 20000)
+        with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
+            f.write(b"\x00" * 16)  # nOptionCount, nFrontCount, nBackCount, nEffectCount = 0
+        print("wrote", os.path.join(gs_data, "customtitle.bin"))
 
     # log configs: root + each service dir (LoginServer wants ../log.xml)
     log_targets = [root] + [os.path.dirname(os.path.join(root, k)) for k in CONFIGS]
