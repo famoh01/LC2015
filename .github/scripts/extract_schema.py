@@ -425,6 +425,7 @@ SEED_SQL = [
     # local zones4/7: CArea::LoadNPC reads m_infoList[nonpeaceful] -> needs >=1 real non-peaceful regen row
     "INSERT IGNORE INTO `t_npc_regen` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`, `a_pos_r`, `a_y_layer`, `a_regen_sec`, `a_total_num`) VALUES (4, 1, 0, 0, 0, 0, 300, 1);",
     "INSERT IGNORE INTO `t_npc_regen` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`, `a_pos_r`, `a_y_layer`, `a_regen_sec`, `a_total_num`) VALUES (7, 1, 0, 0, 0, 0, 300, 1);",
+    "INSERT IGNORE INTO `t_npc_regen` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`, `a_pos_r`, `a_y_layer`, `a_regen_sec`, `a_total_num`) VALUES (38, 1, 0, 0, 0, 0, 300, 1);",
     # missioncase: per-case t_npc_regen_combo nrecords==0 -> false; cube nrecords==0 x3; affinity enable; dratan guard
     "INSERT IGNORE INTO `t_missioncase` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_npc_regen_combo` (`a_enable`, `a_missioncase_idx`, `a_step`) VALUES (1, 1, 1);",
@@ -440,6 +441,9 @@ SEED_SQL = [
     # zone4 local: attr/height file paths (created by gen_configs) + minimal dims
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
     "VALUES (4, 100, 100, 1, 'data/z4.attr', 'data/z4.height', 0, 999, 1);",
+    # zone38 = ZONE_ROYAL_RUMBLE: Init() does m_area + LEVEL_TYPE_MASTER(2) -> local, areacount>=3
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
+    "VALUES (38, 100, 100, 1, 'data/z38.attr', 'data/z38.height', 0, 999, 3);",
     # zone22 = ZONE_COMBO_DUNGEON (FindZone required by LoadSettings), remote
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (22);",
     # zone7 = ZONE_MERAC: a_poscount >= 17 + 17 parseable pos tokens; local map files
