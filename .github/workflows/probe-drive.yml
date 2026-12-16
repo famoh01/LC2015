@@ -30,11 +30,19 @@ jobs:
         if: always()
         run: |
           set +e
-          mkdir -p diag/playtest
-          cp /tmp/probe.txt diag/playtest/probe.txt 2>/dev/null
-          git config user.email 'ci@users.noreply.github.com'
-          git config user.name 'ci-observer'
-          git add -f diag/playtest/probe.txt
-          git commit -m 'chore(diag): probe-drive result [skip ci]' || true
-          for i in 1 2 3; do git pull --rebase origin arena/955c34ae-lc2015 >/dev/null 2>&1; git push origin HEAD:arena/955c34ae-lc2015 && break || sleep 5; done
+          pub() {
+            echo "--- publish pass $1 ---" >> /tmp/probe.txt
+            ls -la /tmp/probe.txt >> /tmp/probe.txt 2>&1
+            mkdir -p diag/playtest
+            cp /tmp/probe.txt diag/playtest/probe.txt >> /tmp/probe.txt 2>&1
+            git config user.email 'ci@users.noreply.github.com'
+            git config user.name 'ci-observer'
+            git checkout -B arena/955c34ae-lc2015 >> /tmp/probe.txt 2>&1
+            git add -f diag/playtest/probe.txt >> /tmp/probe.txt 2>&1
+            git commit -m "chore(diag): probe-drive result pass$1 [skip ci]" >> /tmp/probe.txt 2>&1
+            git pull --rebase origin arena/955c34ae-lc2015 >> /tmp/probe.txt 2>&1
+            git push origin HEAD:arena/955c34ae-lc2015 >> /tmp/probe.txt 2>&1
+            echo "push_rc=$?" >> /tmp/probe.txt
+          }
+          pub 1; pub 2; pub 3
           exit 0
