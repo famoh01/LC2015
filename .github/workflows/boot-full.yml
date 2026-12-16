@@ -135,7 +135,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + zone22 combo + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + gs bt visibility + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
@@ -170,7 +170,7 @@ jobs:
             echo "## diagnostic GameServer"
             echo '```'
             cat GameServer/diag_rc.txt 2>/dev/null
-            grep -E "ERROR|Setting|Cannot|Load|rc=" GameServer/diag_out.log 2>/dev/null | tail -25
+            grep -E "ERROR|Setting|Cannot|Load|rc=|#[0-9]+ |SIGSEGV|signal|Entering game" GameServer/diag_out.log 2>/dev/null | tail -50
             tail -8 /tmp/st_gs.txt 2>/dev/null
             echo '```'
             echo
