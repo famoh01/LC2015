@@ -1,0 +1,81 @@
+; �ּ����� ó�� ���ڰ� �ݵ�� �����ݷ�(;) �̾�� �ϰ� �ζ��� �ּ��� �Ұ���
+; [�׷�]
+; �ʵ�=��
+; '=' �յڿ��� ���� ���� ����
+; ������ ���� ����
+; �ּ�����
+
+[Server]
+No=1
+IP=61.104.44.146
+Port=4001
+;AllowExternalIP=61.104.44.146/255.255.255.0
+AllowExternalIP=TRUE
+
+[GM ID]
+egbs=1
+
+
+[User DB]
+IP=61.104.44.152
+DBName=newproject_db
+User=laka
+Password=lakabsdh
+
+
+[Data DB]
+IP=61.104.44.152
+DBName=newproject_data
+User=laka
+Password=lakabsdh
+
+
+[Auth DB]
+IP=61.104.44.152
+DBName=newproject_db_auth
+User=laka
+Password=lakabsdh
+
+
+[Messenger Server]
+IP=61.104.44.146
+Port=4000
+
+
+[Connector Server]
+Count=1
+
+
+[Connector_0]
+Number=1
+MaxSubNumber=1
+IP=61.104.44.146
+Port=4006
+
+
+[Connector_1]
+Number=2
+MaxSubNumber=6
+IP=61.104.44.146
+Port=4016
+
+[Block IP]
+Number=0
+
+[Block Band]
+Number=0
+Band0=A-211.094.000.000-211.103.255.255
+
+[Auto Block]
+; Refresh : Ư�� �ð��� �ѹ��� �ڵ� ������ IP�� ������, �ð�����
+; MaxTry : Refresh ���� �� IP���� ������ �� �ִ� ���� ��
+; ExIPxxx.xxx.xxx.xxx : Ư�� �����Ǵ� �˻� ����, ���� ������ 1�� �����ϸ�, Key�� IP�� ����
+; ��) 111.222.123.1�� �����ϰ��� �Ҷ�,
+;     ExIP111.222.123.1=1
+Refresh=2
+MaxTry=5
+ExIP61.104.44.146=1
+
+
+[Block ExID]
+ExIDckh386=1

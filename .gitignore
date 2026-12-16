@@ -24,6 +24,11 @@
 /audit/*.mht
 /audit/*.pdf
 /audit/*.url
+# Reborn client binary stays in Google Drive (3.7 GB exceeds GitHub 100 MB/file limit);
+# CI (inspect-reborn-client) downloads it from Drive by file id — never commit it here.
+/client_reborn/
+Lastchaos-Reborn-Client-*.zip
+/reports/client_extract/
 __pycache__/
 *.pyc
 *.o

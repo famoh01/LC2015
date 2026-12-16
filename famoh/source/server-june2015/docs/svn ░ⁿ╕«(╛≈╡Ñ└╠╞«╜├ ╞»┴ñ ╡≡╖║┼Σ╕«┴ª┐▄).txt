@@ -1,0 +1,16 @@
+1.
+Ư�� ���� �����ϰ� ������Ʈ �ϱ� ���� ��
+$ svn update --set-depth exclude bigFolder  #Removes "bigFolder" from workdir
+D bigFolder
+
+�Ŀ� ������Ʈ�� �� �ÿ��� �ش� bigFolder�� ������Ʈ ��󿡼� ���ܵ� ���̴�.
+
+svn:ignore is only for files that are not already in the Subversion repository. This folder already is.
+*svn:ignore �� Ư�� �������� ���丮�� �ƴϴ�.
+
+
+
+1���� �۾��� �ٽ� �����·� ������ ������
+
+$ svn update --set-depth infinity
+���ɾ �̿��Ѵ�.
