@@ -475,9 +475,30 @@ SEED_SQL = [
 for stmt in SEED_SQL:
     lines.append(stmt)
 
+_sql = "\n".join(lines)
+
+# Columns read via GetRec but absent from harvested DDL (SelectChar etc.) -> add to avoid GetRec crash
+ADD_COLS = {'t_characters': ['a_attendance_assure', 'a_blood_point', 'a_flag', 'a_lcdatestamp', 'a_loseexp', 'a_losesp', 'a_newtuto_complete', 'a_pkcount', 'a_pkpenalty', 'a_pkpenaltyhp', 'a_pkpenaltymp', 'a_pkrecover', 'a_pluseffect_option', 'a_silence_pulse', 'a_subjob', 'a_title_index', 'a_was_yLayer'], 't_characters_guildpoint': ['a_active_skill_index', 'a_active_skill_level', 'a_etc_skill_index', 'a_etc_skill_level', 'a_passive_skill_index', 'a_passive_skill_level', 'a_seal_skill_exp', 'a_seal_skill_index'], 't_characters_factory': ['a_etc_event', 'a_quest_abandon', 'a_quest_complete', 'a_quest_index', 'a_quest_value', 'a_sskill'], 't_apets': ['a_accExp', 'a_accFaith', 'a_accStm', 'a_ai_enable', 'a_ai_slot', 'a_cooltime'], 't_pddata': ['a_chat_color', 'a_group_index', 'a_group_name'], 't_friend': ['a_block_idx_list', 'a_block_name_list', 'a_group_index', 'a_index'], 't_timer_item': ['a_effect', 'a_flag', 'a_item_idx', 'a_max_dur', 'a_now_dur', 'a_plus', 'a_proxy', 'a_serial', 'a_skill_index', 'a_use_time', 'a_used', 'a_used2', 'a_wear_pos']}
+STR_COLSET = ['a_block_name_list', 'a_friend_name', 'a_group_name', 'a_pet_name', 'a_serial']
+import re as _re2
+for _t, _cols in ADD_COLS.items():
+    _pat = _re2.compile(r"(CREATE TABLE IF NOT EXISTS `" + _t + r"` \(.*?\n\) ENGINE)", _re2.S)
+    _m = _pat.search(_sql)
+    if not _m:
+        raise SystemExit("ADD_COLS: table not found: " + _t)
+    _defs = []
+    for _c in _cols:
+        if _c in STR_COLSET:
+            _defs.append("  `" + _c + "` VARCHAR(64) NOT NULL DEFAULT ''")
+        else:
+            _defs.append("  `" + _c + "` BIGINT NOT NULL DEFAULT 0")
+    _block = _m.group(1)
+    _newblock = _block.replace("\n) ENGINE", ",\n" + ",\n".join(_defs) + "\n) ENGINE", 1)
+    _sql = _sql[:_m.start(1)] + _newblock + _sql[_m.end(1):]
+print("ADD_COLS applied:", {k: len(v) for k, v in ADD_COLS.items()})
+
 # t_characters: CreateChar INSERT omits a_enable -> default must be 1 (list queries filter a_enable=1)
 import re as _re
-_sql = "\n".join(lines)
 _m = _re.search(r"(CREATE TABLE IF NOT EXISTS `t_characters` \(.*?)`a_enable` INT NOT NULL DEFAULT 0", _sql, _re.S)
 if not _m:
     raise SystemExit("t_characters a_enable fix FAILED")
