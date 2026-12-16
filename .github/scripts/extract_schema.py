@@ -404,16 +404,6 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_rareoption` (`a_grade`) VALUES (0);",
     # NPC (a_enable=1) + per-npc children (a_npc_idx = a_index = 1)
     "INSERT IGNORE INTO `t_npc` (`a_enable`) VALUES (1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (521, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (522, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (523, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (524, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (525, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (526, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (527, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (528, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (529, 1);",
-    "INSERT IGNORE INTO `t_npc` (`a_index`, `a_enable`) VALUES (530, 1);",
     "INSERT IGNORE INTO `t_npc_dropjob` (`a_npc_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_npc_drop_all` (`a_npc_idx`) VALUES (1);",
     "INSERT IGNORE INTO `t_npc_dropraid` (`a_npc_index`) VALUES (1);",
@@ -431,6 +421,9 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9430, 2, 17, 1, 1);",
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9431, 2, 18, 1, 1);",
     # jewel data: SELECT * FROM t_jewel_data, no data -> false
+    # Auth DB: LoginServer GetLogin (BCRYPT_USA branch) SELECTs bg_user by user_id
+    "CREATE TABLE IF NOT EXISTS `bg_user` (`user_code` INT NOT NULL AUTO_INCREMENT, `user_id` VARCHAR(64) NOT NULL, `passwd` VARCHAR(100) NOT NULL, PRIMARY KEY (`user_code`));",
+    "INSERT IGNORE INTO `bg_user` (`user_code`, `user_id`, `passwd`) VALUES (1, 'testuser', 'testpass');",
     "INSERT IGNORE INTO `t_jewel_data` (`a_index`) VALUES (1);",
     # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
     "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
@@ -441,8 +434,8 @@ SEED_SQL = [
     # missioncase: per-case t_npc_regen_combo nrecords==0 -> false; cube nrecords==0 x3; affinity enable; dratan guard
     "INSERT IGNORE INTO `t_missioncase` (`a_enable`) VALUES (1);",
     "INSERT IGNORE INTO `t_npc_regen_combo` (`a_enable`, `a_missioncase_idx`, `a_step`) VALUES (1, 1, 1);",
-    "INSERT IGNORE INTO `t_npc_cube` (`a_npcidx`, `a_type`) VALUES (1, 0);",
-    "INSERT IGNORE INTO `t_npc_cube` (`a_npcidx`, `a_type`) VALUES (1, 1);",
+    "INSERT IGNORE INTO `t_npc_cube` (`a_type`) VALUES (0);",
+    "INSERT IGNORE INTO `t_npc_cube` (`a_type`) VALUES (1);",
     "INSERT IGNORE INTO `t_npc_regen_cube` (`a_index`) VALUES (DEFAULT);",
     "INSERT IGNORE INTO `t_regdate` (`a_day`, `a_time`) VALUES (1, 0);",
     "INSERT IGNORE INTO `t_affinity` (`a_enable`) VALUES (1);",
@@ -454,7 +447,8 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
     "VALUES (4, 100, 100, 1, 'data/z4.attr', 'data/z4.height', 0, 999, 1);",
     # zone25 = ZONE_EXTREME_CUBE: CreateCubeSpace needs m_countArea >= MAX_CUBESPACE(30), local
-    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`, `a_poscount`, `a_posylayer`, `a_posleft`, `a_postop`, `a_posright`, `a_posbottom`, `a_canusemempos`, `a_cansummonpet`, `a_canmountpet`) VALUES (25, 100, 100, 1, 'data/z25.attr', 'data/z25.height', 0, 999, 30, 3, '0 0 0', '0 0 0', '0 0 0', '100 100 100', '100 100 100', 0, 0, 0);",
+    "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
+    "VALUES (25, 100, 100, 1, 'data/z25.attr', 'data/z25.height', 0, 999, 30);",
     # zone38 = ZONE_ROYAL_RUMBLE: Init() does m_area + LEVEL_TYPE_MASTER(2) -> local, areacount>=3
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`, `a_width`, `a_height`, `a_ylayer`, `a_attrmap`, `a_heightmap`, `a_minlevel`, `a_maxlevel`, `a_areacount`) "
     "VALUES (38, 100, 100, 1, 'data/z38.attr', 'data/z38.height', 0, 999, 3);",
