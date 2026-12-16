@@ -1,43 +1,43 @@
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Gameserver/LogFiles/GameServer.stdout.log <==
 
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Gameserver/LogFiles/Gameserver_1_1.log <==
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000000, start_msec: 1000, period_msec: 1000
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000001, start_msec: 100, period_msec: 100
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000002, start_sec: 51, period_sec: 60
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000003, start_sec: 1251, period_sec: 3600
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000004, start_sec: 37251, period_sec: 86400
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000004
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000002
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MessengerInGame.cpp :    72] - connected to Messenger server (127.0.0.1 : 4112)
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/HelperInGame.cpp :    77] - connected to Helper server (127.0.0.1 : 3000)
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/SubHelperInGame.cpp :    72] - connected to SubHelper server (127.0.0.1 : 50401)
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/ConnectorInGame.cpp :    72] - connected to Connector server (127.0.0.1 : 4006)
-2026-12-16 13:39:09,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - RECOMMEND SERVER > -1 : BY : 0
-2026-12-16 13:39:10,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 7
-2026-12-16 13:39:10,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 387
-2026-12-16 13:39:10,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 468
-2026-12-16 13:39:10,385 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE SHOP REGEN > ZONE : 4 : SHOP : นายทหารประจำปราส� : 369.0000 : 2667.5000
-2026-12-16 13:40:10,391 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:40:10,391 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:40:10,392 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 7 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
-2026-12-16 13:40:10,392 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 4 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
-2026-12-16 13:40:32,063 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000005
-2026-12-16 13:40:32,063 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOGIN REQ > test : VERSION : 20141219 : MODE : 0 : IP : 127.0.0.1 : NATION : 4 : PROSITE : 
-2026-12-16 13:40:32,064 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - HANARO_EVENT > test : PROSITE :  : HAHARO_CODE : 
-2026-12-16 13:40:32,066 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT UNIX_TIMESTAMP(a_end_datetime) - UNIX_TIMESTAMP(NOW()) as remainTime, UNIX_TIMESTAMP(a_end_datetime) as endTime FROM t_extendcharslot WHERE a_user_index = 1]
-2026-12-16 13:40:32,068 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT a_index FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 AND a_deletedelay!=0 AND a_deletedelay<=UNIX_TIMESTAMP(NOW())]
-2026-12-16 13:40:32,072 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT *, IF(a_deletedelay-UNIX_TIMESTAMP(NOW()) < 0, 0, a_deletedelay-UNIX_TIMESTAMP(NOW())) AS `a_delete_delay_reamin` FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 ORDER BY a_index]
-2026-12-16 13:40:32,074 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT * FROM t_nscard WHERE a_user_index = 1]
-2026-12-16 13:41:11,406 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:41:11,408 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:42:12,405 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:42:12,405 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:43:13,414 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
-2026-12-16 13:43:13,414 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000001, start_msec: 100, period_msec: 100
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000002, start_sec: 28, period_sec: 60
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000003, start_sec: 688, period_sec: 3600
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000004, start_sec: 36688, period_sec: 86400
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000002
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000004
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/MessengerInGame.cpp :    72] - connected to Messenger server (127.0.0.1 : 4112)
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/ConnectorInGame.cpp :    72] - connected to Connector server (127.0.0.1 : 4006)
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/SubHelperInGame.cpp :    72] - connected to SubHelper server (127.0.0.1 : 50401)
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/HelperInGame.cpp :    77] - connected to Helper server (127.0.0.1 : 3000)
+2026-12-16 13:48:32,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - RECOMMEND SERVER > -1 : BY : 0
+2026-12-16 13:48:33,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 7
+2026-12-16 13:48:33,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 387
+2026-12-16 13:48:33,682 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE NPC REGEN > ZONE : 4 : 468
+2026-12-16 13:48:33,683 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - CASTLE SHOP REGEN > ZONE : 4 : SHOP : นายทหารประจำปราส� : 369.0000 : 2667.5000
+2026-12-16 13:49:33,686 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:49:33,686 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:49:33,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 7 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
+2026-12-16 13:49:33,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - TAX RESET SUCCESS > ZONE : 4 : GUILD : 0 : TAX ITEM : 0 : TAX PRODUCT : 0
+2026-12-16 13:49:57,002 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000005
+2026-12-16 13:49:57,008 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOGIN REQ > test : VERSION : 20141219 : MODE : 0 : IP : 127.0.0.1 : NATION : 4 : PROSITE : 
+2026-12-16 13:49:57,011 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - HANARO_EVENT > test : PROSITE :  : HAHARO_CODE : 
+2026-12-16 13:49:57,013 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT UNIX_TIMESTAMP(a_end_datetime) - UNIX_TIMESTAMP(NOW()) as remainTime, UNIX_TIMESTAMP(a_end_datetime) as endTime FROM t_extendcharslot WHERE a_user_index = 1]
+2026-12-16 13:49:57,015 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT a_index FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 AND a_deletedelay!=0 AND a_deletedelay<=UNIX_TIMESTAMP(NOW())]
+2026-12-16 13:49:57,016 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT *, IF(a_deletedelay-UNIX_TIMESTAMP(NOW()) < 0, 0, a_deletedelay-UNIX_TIMESTAMP(NOW())) AS `a_delete_delay_reamin` FROM t_characters WHERE a_user_index=1 AND a_server=1 AND a_enable=1 ORDER BY a_index]
+2026-12-16 13:49:57,017 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/mysqldb.cpp :   101] - no row : query[SELECT * FROM t_nscard WHERE a_user_index = 1]
+2026-12-16 13:50:34,698 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:50:34,698 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:51:35,707 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:51:35,707 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:52:36,719 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - MERAC TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:52:36,721 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - DRATAN TAX SAVE SUCCESS > ITEM : 0 : PRODUCE : 0
+2026-12-16 13:53:00,686 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - STATISTICS > ITEM_BUY : 0 : ITEM_SELL : 0 : PRODUCE : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0
