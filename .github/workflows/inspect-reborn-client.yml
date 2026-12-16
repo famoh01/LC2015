@@ -22,25 +22,20 @@ jobs:
         shell: bash
         run: |
           set +e
-          URL1="https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download&confirm=t"
-          curl -L --retry 3 --retry-delay 5 -c /tmp/gcookie -b /tmp/gcookie \
-            -A "Mozilla/5.0" -o /tmp/client.zip "$URL1" -w "HTTP %{http_code} size %{size_download}\n"
+          # NOTE (2026-12-16): the legacy hand-rolled curl confirm-token flow returned an
+          # HTML page (magic 3c21 "<!") on run 49784122721 - Google changed the large-file
+          # confirm flow. Use gdown, which tracks the current Drive download-confirm flow.
+          python3 -m pip install -q "gdown>=5.2.0"
+          gdown --id "1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y" -O /tmp/client.zip
+          echo "gdown_exit=$?"
+          ls -la /tmp/client.zip
+          echo "size_download=$(stat -c%s /tmp/client.zip 2>/dev/null) expected=3698199335"
           MAGIC=$(head -c2 /tmp/client.zip | od -An -tx1 | tr -d ' \n')
           echo "magic=$MAGIC"
           if [ "$MAGIC" != "504b" ]; then
-            echo "not a zip yet, trying confirm-token parse"
-            HTML=$(curl -sL -c /tmp/gcookie -b /tmp/gcookie -A "Mozilla/5.0" \
-              "https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download")
-            CONFIRM=$(printf '%s' "$HTML" | grep -o 'name="confirm" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
-            UUID=$(printf '%s' "$HTML" | grep -o 'name="uuid" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
-            echo "confirm=$CONFIRM uuid=$UUID"
-            curl -L --retry 3 -c /tmp/gcookie -b /tmp/gcookie -A "Mozilla/5.0" -o /tmp/client.zip \
-              "https://drive.usercontent.google.com/download?id=1bMrJc6m4GwZs4pzea-6PtU86SmVtxM5Y&export=download&confirm=${CONFIRM}&uuid=${UUID}" \
-              -w "HTTP %{http_code} size %{size_download}\n"
-            MAGIC=$(head -c2 /tmp/client.zip | od -An -tx1 | tr -d ' \n')
-            echo "magic2=$MAGIC"
+            echo "--- head of downloaded file (diagnosis: permission/quota/confirm page) ---"
+            head -c 600 /tmp/client.zip; echo
           fi
-          ls -la /tmp/client.zip
           echo "MAGIC=$MAGIC" >> "$GITHUB_ENV"
 
       - name: Inspect zip (structure / IP / version / strClient compat)
