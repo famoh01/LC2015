@@ -153,15 +153,11 @@ CONFIGS = {
         "\n"
         "[Zone_1]\n"
         "No=4\n"
-        "Remote=TRUE\n"
-        "Remote_IP=127.0.0.1\n"
-        f"Remote_Port={P_GAME_CH1}\n"
+        "Remote=FALSE\n"
         "\n"
         "[Zone_2]\n"
         "No=7\n"
-        "Remote=TRUE\n"
-        "Remote_IP=127.0.0.1\n"
-        f"Remote_Port={P_GAME_CH1}\n"
+        "Remote=FALSE\n"
         "\n"
         "[GMTOOL]\n"
         "count=0\n"
@@ -195,6 +191,11 @@ def main():
         print("wrote", path)
     # GameServer binary data stubs (all-zero counts = valid empty dataset)
     gs_data = os.path.join(root, "GameServer", "data")
+    os.makedirs(gs_data, exist_ok=True)
+    # local zone attr/height maps: CMapAttr::Load requires files of exactly 2*w*h bytes (w=h=1)
+    for zf in ("z4.attr", "z4.height", "z7.attr", "z7.height"):
+        with open(os.path.join(gs_data, zf), "wb") as fh:
+            fh.write(b"\x00\x00")
     os.makedirs(gs_data, exist_ok=True)
     with open(os.path.join(gs_data, "customtitle.bin"), "wb") as f:
         f.write(b"\x00" * 16)  # nOptionCount, nFrontCount, nBackCount, nEffectCount = 0
