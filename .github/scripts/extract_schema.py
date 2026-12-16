@@ -413,6 +413,11 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (5259, 4, 16, 1, 0, 1);",
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (9391, 4, 22, 1, 0, 1);",
     "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES (9392, 4, 16, 1, 0, 1);",
+    # jewel graded items: JEWEL_MAX_LEVEL=15 x {subtype16 normal, subtype22 chaos} + jewel pouches 17/18
+    *[f"INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES ({9400 + i}, 4, 16, {i + 1}, 0, 1);" for i in range(15)],
+    *[f"INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_3`, `a_rare_index_0`, `a_enable`) VALUES ({9415 + i}, 4, 22, {i + 1}, 0, 1);" for i in range(15)],
+    "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9430, 2, 17, 1, 1);",
+    "INSERT IGNORE INTO `t_item` (`a_index`, `a_type_idx`, `a_subtype_idx`, `a_num_0`, `a_enable`) VALUES (9431, 2, 18, 1, 1);",
     # jewel data: SELECT * FROM t_jewel_data, no data -> false
     "INSERT IGNORE INTO `t_jewel_data` (`a_index`) VALUES (1);",
     # title system: SELECT t_title WHERE a_enable=1, MoveFirst -> false
