@@ -1,4 +1,4 @@
 wrote /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/sl.dta 50 bytes -> FamHawaii 127.0.0.1 4001 1000 0
 wrote /opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/sl.dta 50 bytes -> FamHawaii 127.0.0.1 4001 1000 0
-LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9628,fd=5))     
-LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9643,fd=22))     
+LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9624,fd=5))     
+LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9639,fd=22))     
