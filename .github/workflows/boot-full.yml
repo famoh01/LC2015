@@ -117,34 +117,6 @@ jobs:
 
           python3 - <<'PYEOF' | tee /tmp/probe.txt
           import socket, binascii
-          # SEED-256 helper compiled from the server's own source (session crypt key = 00..1f)
-          cat > /tmp/seedenc.cpp <<'SEEDEOF'
-          #include <cstdio>
-          #include <cstring>
-          #include "SEED_256_KISA.h"
-          int main(int argc, char** argv){
-              static DWORD rk[48];
-              BYTE key[32];
-              for (int i = 0; i < 32; ++i) key[i] = (BYTE)i;
-              SeedRoundKey(rk, key);
-              char line[65536];
-              if (!fgets(line, sizeof(line), stdin)) return 1;
-              int len = (int)strlen(line);
-              while (len && (line[len-1]=='\n' || line[len-1]=='\r')) line[--len] = 0;
-              static BYTE buf[65536];
-              int n = len / 2;
-              for (int i = 0; i < n; ++i){ unsigned int v; sscanf(line + i*2, "%2x", &v); buf[i] = (BYTE)v; }
-              int blocks = n / 16;
-              for (int i = 0; i < blocks; ++i){
-                  if (argv[1][0] == 'e') SeedEncrypt(buf + i*16, rk);
-                  else SeedDecrypt(buf + i*16, rk);
-              }
-              for (int i = 0; i < n; ++i) printf("%02x", buf[i]);
-              printf("\n");
-              return 0;
-          }
-          SEEDEOF
-          g++ -O2 -I famoh/source/server-june2015/ShareLib -o /tmp/seedenc /tmp/seedenc.cpp famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp && echo "seedenc compiled"
           ports = [3000, 4001, 4006, 4101, 4113, 4114, 4112, 50401]
           for p in ports:
               s = socket.socket(); s.settimeout(2)
@@ -182,6 +154,37 @@ jobs:
 
           # opcode handshake: MSG_LOGIN (type=3), session crypt = SEED-256 blocks, crc over ciphertext
           import struct as _st, zlib as _zl, subprocess as _sp
+          _cpp = r'''
+          #include <cstdio>
+          #include <cstring>
+          #include "SEED_256_KISA.h"
+          int main(int argc, char** argv){
+              static DWORD rk[48];
+              BYTE key[32];
+              for (int i = 0; i < 32; ++i) key[i] = (BYTE)i;
+              SeedRoundKey(rk, key);
+              char line[65536];
+              if (!fgets(line, sizeof(line), stdin)) return 1;
+              int len = (int)strlen(line);
+              while (len && (line[len-1]==10 || line[len-1]==13)) line[--len] = 0;
+              static BYTE buf[65536];
+              int n = len / 2;
+              for (int i = 0; i < n; ++i){ unsigned int v; sscanf(line + i*2, "%2x", &v); buf[i] = (BYTE)v; }
+              int blocks = n / 16;
+              for (int i = 0; i < blocks; ++i){
+                  if (argv[1][0] == 'e') SeedEncrypt(buf + i*16, rk);
+                  else SeedDecrypt(buf + i*16, rk);
+              }
+              for (int i = 0; i < n; ++i) printf("%02x", buf[i]);
+              printf("%c", 10);
+              return 0;
+          }
+          '''
+          open('/tmp/seedenc.cpp', 'w').write(_cpp)
+          _sp.check_call(['g++', '-O2', '-I', 'famoh/source/server-june2015/ShareLib', '-o', '/tmp/seedenc', '/tmp/seedenc.cpp', 'famoh/source/server-june2015/ShareLib/SEED_256_KISA.cpp'])
+          print('seedenc compiled')
+          _t = _sp.check_output(['/tmp/seedenc', 'e'], input=('00'*16)+'\n').decode().strip()
+          print('seedenc selftest:', _t[:32])
           def _seed(data, mode):
               return bytes.fromhex(_sp.check_output(['/tmp/seedenc', mode], input=data.hex()+'\n').decode().strip())
           def login_probe(port, nation):
@@ -223,7 +226,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seed-crypt login + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + seedenc-python + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
