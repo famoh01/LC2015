@@ -92,12 +92,26 @@ jobs:
           set +e
           export GIT_TERMINAL_PROMPT=0
           cd /tmp/boot/run
+          cat > /tmp/throwhook.cpp <<'HBEOF'
+#include <execinfo.h>
+#include <stdio.h>
+#include <dlfcn.h>
+extern "C" void __cxa_throw(void* ex, void* tinfo, void(*dest)(void*)) {
+  static void(*real)(void*,void*,void(*)(void*)) = 0;
+  if (!real) real = (void(*)(void*,void*,void(*)(void*)))dlsym(RTLD_NEXT, "__cxa_throw");
+  void* bt[40]; int n = backtrace(bt, 40);
+  fprintf(stderr, "=== THROW backtrace ===\n");
+  backtrace_symbols_fd(bt, n, 2);
+  real(ex, tinfo, dest);
+}
+HBEOF
+          g++ -shared -fPIC -O2 -o /tmp/boot/throwhook.so /tmp/throwhook.cpp -ldl && echo "throwhook built"
           start() {
             d="$1"; b="$2"
-            ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
+            ( cd "$d" && LD_LIBRARY_PATH=/tmp/boot LD_PRELOAD=/tmp/boot/throwhook.so nohup "/tmp/boot/$b" > out.log 2>&1 & echo $! > pid )
             echo "started $b from run/$d"
           }
-          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot nohup strace -f -tt -o /tmp/helper_svc.txt /tmp/boot/Helper > out.log 2>&1 & echo $! > pid )
+          ( cd Helper && LD_LIBRARY_PATH=/tmp/boot LD_PRELOAD=/tmp/boot/throwhook.so nohup strace -f -tt -o /tmp/helper_svc.txt /tmp/boot/Helper > out.log 2>&1 & echo $! > pid )
           echo "started Helper (service strace on) from run/Helper"; sleep 3
           start Messenger Messenger;      sleep 3
           start SubHelper SubHelper;      sleep 3
@@ -308,7 +322,7 @@ jobs:
           {
             echo "# Server full boot (CI runner)"
             echo "- run: ${GITHUB_RUN_ID}"
-            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + beint knight + gs gdb)"
+            echo "- probe: MariaDB + auto-schema + per-service configs + listen/port-probe (xtrap-off + customtitle stub + throwhook bt + gs gdb)"
             echo
             echo "## Listening"
             echo '```'
