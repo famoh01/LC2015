@@ -128,6 +128,7 @@ jobs:
         if: env.MAGIC != '504b'
         shell: bash
         run: |
+          set +e
           echo "::error::Drive download did not produce a zip (magic=${MAGIC}) - see reports/download-diagnosis-${GITHUB_RUN_ID}.md"
           mkdir -p reports
           {
