@@ -308,31 +308,37 @@ jobs:
           set +e
           export DISPLAY=:99 WINEARCH=win32 WINEPREFIX=$HOME/.wine32 WINEDEBUG=-all
           shot() { import -window root "/opt/lc/shots/$1.png" >/dev/null 2>&1; }
-          # ปิด Error dialog (ชื่อสั้นเกินไป) ถ้ามี: ปุ่ม ยืนยัน กลางจอ
-          xdotool mousemove 565 390 click 1; sleep 2
-          xdotool key Return; sleep 2
+          WID=$(xdotool search --onlyvisible --name 'Fam Hawaii' 2>/dev/null | head -1)
+          [ -z "$WID" ] && WID=$(xdotool search --onlyvisible --class Nksp 2>/dev/null | head -1)
+          xdotool windowactivate "$WID" 2>/dev/null; xdotool windowfocus "$WID" 2>/dev/null; sleep 1
+          # ปิด Error dialog (ชื่อสั้นเกินไป): ปุ่ม ยืนยัน กลางจอที่ (640,390) — ห้ามกด Return ตาม (จะสั่งสร้างตัวละครซ้ำด้วยชื่อว่าง)
+          xdotool key Escape; sleep 1
+          xdotool mousemove 640 390 click 1; sleep 2
+          xdotool mousemove 640 390 click 1; sleep 2
           shot 12_before_create
-          # พิมพ์ชื่อตัวละคร HeroTH01 (4-16 ตัว) ในช่องชื่อ (ประมาณกลางล่างของจอ 1280x1024)
-          xdotool mousemove 640 920 click 1; sleep 1
+          # พิมพ์ชื่อตัวละคร HeroTH01 (4-16 ตัว) ในช่องชื่อตัวละคร (640,945)
+          xdotool mousemove 640 945 click 1; sleep 1
+          xdotool mousemove 640 945 click 1; sleep 1
           xdotool key ctrl+a; xdotool key BackSpace; sleep 0.3
           xdotool type --delay 160 'HeroTH01'; sleep 1
           shot 13_name_typed
-          # ปุ่ม ยืนยัน สร้างตัวละคร แถวล่างสุด
-          xdotool mousemove 640 975 click 1; sleep 2
-          xdotool key Return; sleep 3
+          # ปุ่ม ยืนยัน สร้างตัวละคร แถวล่างสุด (640,991)
+          xdotool mousemove 640 991 click 1; sleep 3
           shot 14_after_create_click
           sleep 6
           shot 15_char_list
-          # เลือกตัวละคร: ดับเบิลคลิกช่องตัวละครกลางจอ แล้วรอกำลังโหลดเข้าเมือง
-          xdotool mousemove 640 620 click --repeat 2 1; sleep 3
+          # เลือกตัวละคร: ดับเบิลคลิกที่ตัวโมเดลกลางจอ (640,500) แล้วรอกำลังโหลดเข้าเมือง
+          xdotool mousemove 640 500 click --repeat 2 1; sleep 3
           shot 16_after_char_click
           sleep 15
           shot 17_loading_or_world
-          xdotool key Return; sleep 5
-          sleep 20
+          # ถ้ายังอยู่หน้าเลือกตัวละคร: คลิกปุ่มเริ่มเกมด้านล่างกลาง (640,950)
+          xdotool mousemove 640 950 click 1; sleep 3
           shot 18_world_try1
           sleep 25
           shot 19_world_final
+          sleep 20
+          shot 20_world_final2
           ss -tnp 2>/dev/null | grep -E ':4001|:4101|:4006' | tee -a /tmp/net.txt
           P=$(sed 's/^P=//' /opt/lc/srv/p.txt)
           sudo tail -n 120 "$P"/ServerRelease/Gameserver/LogFiles/*.log 2>/dev/null | grep -iE 'login|create|char|zone|enter|HeroTH01' | tail -40 > /tmp/gs_create.txt 2>/dev/null
