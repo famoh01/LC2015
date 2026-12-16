@@ -310,6 +310,8 @@ OVERRIDE = {
     "t_zonedata": {"a_zone_index", "a_canusemempos", "a_cansummonpet",
                    "a_canmountpet", "a_poscount", "a_posylayer", "a_posleft",
                    "a_postop", "a_posright", "a_posbottom", "a_continent_no"},
+    # DratanCastle t_castle_tower GetRecs are non-a_ columns (rowid/status)
+    "t_castle_tower": {"a_zone_num", "rowid", "status"},
     # CMoonStoneRewardData::Load GetRecs (Server.cpp)
     "t_moonstone_reward": {"a_type", "a_giftindex", "a_giftcount", "a_giftflag", "a_giftprob"},
 }
@@ -405,7 +407,7 @@ SEED_SQL = [
     "INSERT IGNORE INTO `t_npc_regen_cube` (`a_index`) VALUES (DEFAULT);",
     "INSERT IGNORE INTO `t_regdate` (`a_day`, `a_time`) VALUES (1, 0);",
     "INSERT IGNORE INTO `t_affinity` (`a_enable`) VALUES (1);",
-    "INSERT IGNORE INTO `t_castle_guard` (`a_zone_num`) VALUES (4);",
+    "INSERT IGNORE INTO `t_castle_guard` (`a_zone_num`, `a_npc_idx`, `a_pos_x`, `a_pos_z`) VALUES (4, 1, 0, 0);",
     "INSERT IGNORE INTO `t_castle_tower` (`a_zone_num`) VALUES (4);",
     # zone data: LoadZone requires >=1 row (remote path cols unconditional)
     "INSERT IGNORE INTO `t_zonedata` (`a_zone_index`) VALUES (1);",
