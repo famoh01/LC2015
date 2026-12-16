@@ -1,0 +1,9 @@
+CG=/opt/lc/cl/FamHawaii_Complete_TH2018/client_game
+total 12
+drwxrwxrwx+ 3 runner runner 4096 Dec 16 15:01 .
+drwxrwxrwx+ 3 runner runner 4096 Dec 16 15:01 ..
+drwxrwxrwx+ 3 runner runner 4096 Dec 16 15:01 Data
+ls: cannot access '/opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin': No such file or directory
+NKSP_MISSING
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   58G   87G  41% /

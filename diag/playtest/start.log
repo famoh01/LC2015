@@ -6,45 +6,45 @@ start Login/LoginServer
 start Gameserver/GameServer
 ---- ตรวจสถานะ ----
 == โปรเซส ==
-   9522 Messenger       ./Messenger
-   9533 Helper          ./Helper
-   9544 SubHelper       ./SubHelper
-   9559 Connector       ./Connector
-   9571 LoginServer     ./LoginServer
-   9589 GameServer      ./GameServer
+   9580 Messenger       ./Messenger
+   9592 Helper          ./Helper
+   9603 SubHelper       ./SubHelper
+   9617 Connector       ./Connector
+   9628 LoginServer     ./LoginServer
+   9643 GameServer      ./GameServer
 == พอร์ตที่ฟัง ==
-tcp   LISTEN 0      4096              127.0.0.1:50401      0.0.0.0:*    users:(("SubHelper",pid=9544,fd=9))       
-tcp   LISTEN 0      4096              127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9571,fd=5))     
-tcp   LISTEN 0      4096              127.0.0.1:4006       0.0.0.0:*    users:(("Connector",pid=9559,fd=9))       
-tcp   LISTEN 0      4096              127.0.0.1:3000       0.0.0.0:*    users:(("Helper",pid=9533,fd=8))          
-tcp   LISTEN 0      4096              127.0.0.1:4112       0.0.0.0:*    users:(("Messenger",pid=9522,fd=7))       
+tcp   LISTEN 0      4096              127.0.0.1:4006       0.0.0.0:*    users:(("Connector",pid=9617,fd=9))       
+tcp   LISTEN 0      4096              127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9628,fd=5))     
+tcp   LISTEN 0      4096              127.0.0.1:3000       0.0.0.0:*    users:(("Helper",pid=9592,fd=8))          
+tcp   LISTEN 0      4096              127.0.0.1:50401      0.0.0.0:*    users:(("SubHelper",pid=9603,fd=9))       
+tcp   LISTEN 0      4096              127.0.0.1:4112       0.0.0.0:*    users:(("Messenger",pid=9580,fd=7))       
 == log ล่าสุด ==
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Connector/LogFiles/Connector_1.log
-2026-12-16 14:51:53,530 ERROR [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   448] - bnf connect failed - ip :  : unique id : 0000000006 : reason : Connection refused
-2026-12-16 14:51:53,530 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   681] - bnf closed - ip :  : unique id : 0000000006
-2026-12-16 14:51:53,530 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    44] - bnf - delete timer. handle: 2000004
-2026-12-16 14:51:53,530 INFO  [/home/runner/work/LC-/LC-/src/Connector/BillingClient_TLD.cpp :   366] - Can't connected to billing server : ip[127.0.0.1] port[8888]
-2026-12-16 14:51:53,530 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000005, start_msec: 2000, period_msec: 2000
+2026-12-16 15:01:34,856 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    44] - bnf - delete timer. handle: 2000004
+2026-12-16 15:01:34,857 ERROR [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   448] - bnf connect failed - ip :  : unique id : 0000000006 : reason : Connection refused
+2026-12-16 15:01:34,857 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   681] - bnf closed - ip :  : unique id : 0000000006
+2026-12-16 15:01:34,857 INFO  [/home/runner/work/LC-/LC-/src/Connector/BillingClient_TLD.cpp :   366] - Can't connected to billing server : ip[127.0.0.1] port[8888]
+2026-12-16 15:01:34,857 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000005, start_msec: 2000, period_msec: 2000
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Gameserver/LogFiles/Gameserver_1_1.log
-2026-12-16 14:51:53,295 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - WAR CASTLE : SAVE NEXT WAR TIME >  : UNIX : 1797706800 : TIME : 2026 : 12 : 19 : 19
-2026-12-16 14:51:53,296 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 4 : 
-2026-12-16 14:51:53,296 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - WAR CASTLE : SAVE NEXT WAR TIME >  : UNIX : 1797710400 : TIME : 2026 : 12 : 19 : 20
-2026-12-16 14:51:53,296 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Load TitleSystem Data
-2026-12-16 14:51:53,297 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Load JewelNas Data
+2026-12-16 15:01:34,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - WAR CASTLE : SAVE NEXT WAR TIME >  : UNIX : 1797706800 : TIME : 2026 : 12 : 19 : 19
+2026-12-16 15:01:34,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - LOADING CASTLE DATA > ZONE : 4 : 
+2026-12-16 15:01:34,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - WAR CASTLE : SAVE NEXT WAR TIME >  : UNIX : 1797710400 : TIME : 2026 : 12 : 19 : 20
+2026-12-16 15:01:34,687 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Load TitleSystem Data
+2026-12-16 15:01:34,688 INFO  [/home/runner/work/LC-/LC-/src/GameServer/Log.cpp :   148] - SYSTEM > Load JewelNas Data
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Gameserver/LogFiles/GameServer.stdout.log
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Messenger/LogFiles/Messenger.log
-2026-12-16 14:51:45,982 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000001
-2026-12-16 14:51:45,982 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
-2026-12-16 14:51:49,530 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000004
-2026-12-16 14:51:49,530 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
-2026-12-16 14:51:49,531 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Descriptor.cpp :   114] - CONNECTED 127.0.0.1 600 999 0 0
+2026-12-16 15:01:27,122 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000001
+2026-12-16 15:01:27,122 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Server.cpp :   136] - CLIENT CONNECTED... IP[127.0.0.1]
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000004
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/Messenger/Descriptor.cpp :   114] - CONNECTED 127.0.0.1 600 999 0 0
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Login/LogFiles/Login.log
-2026-12-16 14:51:49,531 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
-2026-12-16 14:51:49,531 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/MessengerInLogin.cpp :    78] - connected to Messenger server (127.0.0.1 : 4112)
-2026-12-16 14:51:49,531 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1169] - connected to Connector server (127.0.0.1 : 4006)
-2026-12-16 14:51:49,531 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
-2026-12-16 14:51:49,531 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1169] - connected to Connector server (127.0.0.1 : 4006)
+2026-12-16 15:01:30,857 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/MessengerInLogin.cpp :    78] - connected to Messenger server (127.0.0.1 : 4112)
+2026-12-16 15:01:30,857 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+2026-12-16 15:01:30,857 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
 --- /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/../ServerRelease/Login/LogFiles/LoginServer.stdout.log
 4101 up after 20s
-LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9571,fd=5))     
-LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9589,fd=22))     
+LISTEN 0      4096       127.0.0.1:4001       0.0.0.0:*    users:(("LoginServer",pid=9628,fd=5))     
+LISTEN 0      4096       127.0.0.1:4101       0.0.0.0:*    users:(("GameServer",pid=9643,fd=22))     

@@ -1,3 +1,1 @@
-Application could not be started, or no application associated with the specified file.
-ShellExecuteEx failed: File not found.
-
+wine: failed to open "/opt/lc/cl/FamHawaii_Complete_TH2018/client_game/Bin/Nksp.exe": c0000135
