@@ -93,18 +93,18 @@ jobs:
           export GIT_TERMINAL_PROMPT=0
           cd /tmp/boot/run
           cat > /tmp/throwhook.cpp <<'HBEOF'
-#include <execinfo.h>
-#include <stdio.h>
-#include <dlfcn.h>
-extern "C" void __cxa_throw(void* ex, void* tinfo, void(*dest)(void*)) {
-  static void(*real)(void*,void*,void(*)(void*)) = 0;
-  if (!real) real = (void(*)(void*,void*,void(*)(void*)))dlsym(RTLD_NEXT, "__cxa_throw");
-  void* bt[40]; int n = backtrace(bt, 40);
-  fprintf(stderr, "=== THROW backtrace ===\n");
-  backtrace_symbols_fd(bt, n, 2);
-  real(ex, tinfo, dest);
-}
-HBEOF
+          #include <execinfo.h>
+          #include <stdio.h>
+          #include <dlfcn.h>
+          extern "C" void __cxa_throw(void* ex, void* tinfo, void(*dest)(void*)) {
+            static void(*real)(void*,void*,void(*)(void*)) = 0;
+            if (!real) real = (void(*)(void*,void*,void(*)(void*)))dlsym(RTLD_NEXT, "__cxa_throw");
+            void* bt[40]; int n = backtrace(bt, 40);
+            fprintf(stderr, "=== THROW backtrace ===\n");
+            backtrace_symbols_fd(bt, n, 2);
+            real(ex, tinfo, dest);
+          }
+          HBEOF
           g++ -shared -fPIC -O2 -o /tmp/boot/throwhook.so /tmp/throwhook.cpp -ldl && echo "throwhook built"
           start() {
             d="$1"; b="$2"
