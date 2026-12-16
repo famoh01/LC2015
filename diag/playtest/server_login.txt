@@ -1,63 +1,63 @@
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Login/LogFiles/Login.log <==
-Hugetlb:               0 kB
-DirectMap4k:      154032 kB
-DirectMap2M:     5838848 kB
-DirectMap1G:    10485760 kB
+DirectMap1G:    14680064 kB
 
-2026-12-16 13:48:28,559 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/PrintExcuteInfo.cpp :    94] - MYSQL CLIENT VERSION : 10.11.14-MariaDB
-2026-12-16 13:48:28,559 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   195] - Load setting file....
-2026-12-16 13:48:28,560 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - SYSTEM > Client Version Loading...
-2026-12-16 13:48:28,560 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4006 : unique id : 0000000001
-2026-12-16 13:48:28,560 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - SYSTEM > Entering Login Server...
-2026-12-16 13:48:28,560 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/LoginServer.cpp :    57] - Login Server Running...
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :    83] - bnf - open listen socket. ip: 127.0.0.1, port: 4001, fd: 5, handle: 4000000
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000000, start_msec: 1000, period_msec: 1000
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000001, start_sec: 32, period_sec: 60
-2026-12-16 13:48:28,561 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4112 : unique id : 0000000003
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1169] - connected to Connector server (127.0.0.1 : 4006)
-2026-12-16 13:48:28,561 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/MessengerInLogin.cpp :    78] - connected to Messenger server (127.0.0.1 : 4112)
-2026-12-16 13:48:28,561 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
-2026-12-16 13:48:28,561 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
-2026-12-16 13:48:32,683 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:48:38,561 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:48:48,562 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:48:58,563 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:08,563 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:18,563 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:28,564 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:38,564 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:48,569 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:49:55,891 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000002
-2026-12-16 13:49:55,894 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - LOGIN > test : 127.0.0.1
-2026-12-16 13:49:55,894 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1077] - LOGIN OK / id[test]
-2026-12-16 13:49:55,908 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   463] - bnf HandleReadHeader error - ip : 127.0.0.1 : unique id : 0000000002 : reason : End of file
-2026-12-16 13:49:55,908 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   681] - bnf closed - ip : 127.0.0.1 : unique id : 0000000002
-2026-12-16 13:49:58,570 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:08,574 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:18,574 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:28,572 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:38,574 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:48,578 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:50:58,580 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:08,582 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:18,579 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:28,582 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:38,590 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:48,590 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:51:58,588 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:08,590 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:18,597 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:28,597 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:38,597 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:48,598 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:52:58,599 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
-2026-12-16 13:53:08,602 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:04,330 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/PrintExcuteInfo.cpp :    94] - MYSQL CLIENT VERSION : 10.11.14-MariaDB
+2026-12-16 13:58:04,330 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   195] - Load setting file....
+2026-12-16 13:58:04,331 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - SYSTEM > Client Version Loading...
+2026-12-16 13:58:04,332 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4006 : unique id : 0000000001
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - SYSTEM > Entering Login Server...
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/LoginServer.cpp :    57] - Login Server Running...
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :    83] - bnf - open listen socket. ip: 127.0.0.1, port: 4001, fd: 5, handle: 4000000
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    39] - bnf - create timer. handle: 2000000, start_msec: 1000, period_msec: 1000
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/timer_session.cpp :    70] - bnf - create timer. handle: 2000001, start_sec: 56, period_sec: 60
+2026-12-16 13:58:04,332 DEBUG [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :    83] - bnf async connecting - ip(to) :  127.0.0.1 : port : 4112 : unique id : 0000000003
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000001
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   429] - bnf connected - ip : 127.0.0.1 : unique id : 0000000003
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   235] - bnf - start worker therad.
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/bnf.cpp :   238] - bnf - running.
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1169] - connected to Connector server (127.0.0.1 : 4006)
+2026-12-16 13:58:04,332 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/MessengerInLogin.cpp :    78] - connected to Messenger server (127.0.0.1 : 4112)
+2026-12-16 13:58:04,333 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+2026-12-16 13:58:04,333 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[-1] / ip[] / port[0]
+2026-12-16 13:58:09,710 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:14,334 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:24,335 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:34,335 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:44,336 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:58:54,336 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:04,337 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:14,337 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:24,340 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[0] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:32,337 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/listen_sessionTcp.cpp :   105] - bnf accepted - ip : 127.0.0.1 : unique id : 0000000002
+2026-12-16 13:59:32,338 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Log.cpp :    90] - LOGIN > test : 127.0.0.1
+2026-12-16 13:59:32,339 INFO  [/home/runner/work/LC-/LC-/src/LoginServer/Descriptor.cpp :  1077] - LOGIN OK / id[test]
+2026-12-16 13:59:32,339 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   463] - bnf HandleReadHeader error - ip : 127.0.0.1 : unique id : 0000000002 : reason : End of file
+2026-12-16 13:59:32,339 INFO  [/home/runner/work/LC-/LC-/src/ShareLib/rnsocketioserviceTcp.cpp :   681] - bnf closed - ip : 127.0.0.1 : unique id : 0000000002
+2026-12-16 13:59:34,338 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:44,346 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 13:59:54,350 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:04,352 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:14,354 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:24,358 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:34,360 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:44,363 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:00:54,366 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:04,366 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:14,370 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:24,370 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:34,380 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:44,383 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:01:54,387 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:04,398 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:14,396 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:24,395 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:34,397 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:44,400 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:02:54,398 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:03:04,399 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
+2026-12-16 14:03:14,400 TRACE [/home/runner/work/LC-/LC-/src/LoginServer/Server.cpp :   558] - receivce player info : subNo[1] / player[1] / ip[127.0.0.1] / port[4101]
 
 ==> /opt/lc/srv/release/pkg/LastChaos_TH2018_SERVER/ServerRelease/Login/LogFiles/LoginServer.stdout.log <==

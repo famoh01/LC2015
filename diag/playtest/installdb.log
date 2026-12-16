@@ -1,5 +1,5 @@
 Installing MariaDB/MySQL system tables in '/var/lib/mysql' ...
-2026-12-16 13:48:11 0 [Warning] You need to use --log-bin to make --expire-logs-days or --binlog-expire-logs-seconds work.
+2026-12-16 13:57:45 0 [Warning] You need to use --log-bin to make --expire-logs-days or --binlog-expire-logs-seconds work.
 OK
 
 To start mariadbd at boot time you have to copy
