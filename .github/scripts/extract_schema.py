@@ -119,6 +119,7 @@ FILE_TABLES = {
     "Affinity.cpp": ["t_affinity", "t_affinity_work", "t_affinity_npc"],
     "DratanCastle.cpp": ["t_castle_guard", "t_castle_tower"],
     "WarCastle.cpp": ["t_castle"],
+    "TitleSystem.cpp": ["t_title"],
     "SSkill.cpp": ["t_special_skill"],
     "Quest.cpp": ["t_quest"],
     "Skill.cpp": ["t_magic", "t_magiclevel", "t_skill"],
@@ -310,8 +311,14 @@ OVERRIDE = {
     "t_zonedata": {"a_zone_index", "a_canusemempos", "a_cansummonpet",
                    "a_canmountpet", "a_poscount", "a_posylayer", "a_posleft",
                    "a_postop", "a_posright", "a_posbottom", "a_continent_no"},
+    # title system: MoveFirst -> false; dynamic a_option_index0-4 / a_option_level0-4 (MAX_TITLE_OPTION=5)
+    "INSERT IGNORE INTO `t_title` (`a_enable`) VALUES (1);",
     # DratanCastle t_castle_tower GetRecs are non-a_ columns (rowid/status)
     "t_castle_tower": {"a_zone_num", "rowid", "status"},
+    # CTitleProtoList::Load GetRecs (TitleSystem.cpp)
+    "t_title": {"a_index", "a_time", "a_item_index", "a_castle_num",
+                *[f"a_option_index{i}" for i in range(5)],
+                *[f"a_option_level{i}" for i in range(5)]},
     # CMoonStoneRewardData::Load GetRecs (Server.cpp)
     "t_moonstone_reward": {"a_type", "a_giftindex", "a_giftcount", "a_giftflag", "a_giftprob"},
 }
